@@ -1,0 +1,30 @@
+# Architecture
+
+## Entry points and shared interfaces
+
+| Area | File | Contract |
+| --- | --- | --- |
+| Config and map | `config.py`, `configs/base.json`, `assets/maps/` | A validated board with a map ID and SHA-256, reward settings, episode limit, and training and pilot seeds. |
+| Environment | `environment.py` | `reset(seed=...) -> State` and `step(action) -> StepResult`. A result carries the next state, reward, terminal status, time-limit status, and success. |
+| Planning model | `environment.py` | `states()` enumerates states. `transitions(state, action)` returns the finite distribution of game outcomes for an action. |
+| Policies | `agents/__init__.py` | `policy(state, rng) -> Action`. Greedy and stochastic policies use the same evaluation interface. |
+| Agent training | `agents/` and `training.py` | Each method owns its training signature and returns a policy, a named convergence series, and elapsed training seconds. |
+| Evaluation | `evaluation.py` | `evaluate(env, policy, seeds=..., max_steps=...)` runs a frozen policy and returns episode records, mean total return, and success rate. |
+| Preview and demo | `rendering.py` | Pygame is loaded only when running the separate preview command. Member 6 will add gameplay and policy replay against the headless API. |
+
+Python modules are under `src/haunted/`. Headless checks use `python -m haunted check`. The map preview uses `python -m haunted.rendering`.
+
+## Environment and planner agreement
+
+Member 1 will implement one game rule function that produces the probability, next state, reward, and terminal outcome for each possible result. The planning model enumerates that function's outcomes. The simulator samples those same outcomes with its seeded RNG and applies the episode step limit separately. Probabilities sum to one for nonterminal state-actions. Terminal states expose no outgoing decisions and have zero continuation value. Planner results have `truncated=False`.
+
+The draft treats the episode limit as an external rollout cap. `step()` will report success or hazard failure as termination, and an otherwise unfinished episode at the cap as truncation. A terminal outcome on the last permitted action takes precedence. Reset before taking a step after either condition. Value Iteration plans the discounted game without a countdown state. The team should record the resulting planning/evaluation horizon difference. If time becomes part of the task itself, add it to `State` and to both model and simulator rules before training.
+
+Member 2 verifies the agreement by comparing model outcomes with the simulator on a small map. Start with deterministic transitions, then add seeded sampling parity if the team introduces random dynamics.
+
+## Training and evaluation flow
+
+1. Load a committed configuration and map. Each trainer produces a policy and method-specific convergence series.
+2. Use training seeds for rollouts and pilot seeds for tuning. Freeze the code, config, policies, hyperparameters and action-selection rule before releasing the shared final seeds.
+3. Evaluate frozen policies with fresh seeded resets and a separate policy RNG. Use the same final seed list, episode cap, rewards, and start rules for every method. The evaluator requires the environment to signal termination or truncation by the cap.
+4. Write run records for trained policies, metrics and convergence. Record planner sweeps and Bellman residuals for Value Iteration, and episode returns for Q-learning and REINFORCE. See [the experiment protocol](../experiments/README.md).

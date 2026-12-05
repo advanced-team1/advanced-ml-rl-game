@@ -1,0 +1,19 @@
+{
+  "map": {
+    "id": "manor-v1-draft",
+    "path": "../assets/maps/manor_v1.txt"
+  },
+  "rewards": {
+    "step": -0.05,
+    "blocked_move": -0.20,
+    "collectible": 1.0,
+    "hazard": -5.0,
+    "exit": 10.0
+  },
+  "max_steps": 80,
+  "evaluation": {
+    "training_seeds": [101, 102, 103],
+    "pilot_seeds": [201, 202, 203],
+    "final_episode_count": 30
+  }
+}

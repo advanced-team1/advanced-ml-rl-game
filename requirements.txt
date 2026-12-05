@@ -1,0 +1,2 @@
+# Optional dependency for the map preview. Headless checks use the standard library.
+pygame==2.6.1
