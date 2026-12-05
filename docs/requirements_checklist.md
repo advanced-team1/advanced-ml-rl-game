@@ -6,11 +6,11 @@ The status describes the evidence that exists in this checkout. Confirm the rema
 
 | Handout requirement | Owner(s) | Acceptance evidence | Status |
 | --- | --- | --- | --- |
-| 1.1 Original 2D game in Python | 1 | Game description and a working haunted-house gridworld | Design draft |
-| 1.2 State, actions, transitions, rewards, terminal conditions and assumptions | 1, 2 | Game design specification and simulator/model agreement tests | Design draft |
-| 1.3 Obstacles, reward collectibles and a high-reward goal | 1 | Validated map and gameplay checks covering each mechanic | Map validation ready |
-| 1.4 Design illustration and pseudocode or flowchart | 1 | Labeled grid, legend, and environment pseudocode in `game_design.md` | Draft ready |
-| 2.1 Working environment with reset, step, next state, reward, and episode completion | 1 | Headless interface tests for successful, failed, and truncated episodes | Interface defined |
+| 1.1 Original 2D game in Python | 1 | Game description and a working haunted-house gridworld | Headless game implemented |
+| 1.2 State, actions, transitions, rewards, terminal conditions and assumptions | 1, 2 | Game design specification and simulator/model agreement tests | Rules implemented and documented. Planner agreement tests pending. |
+| 1.3 Obstacles, reward collectibles and a high-reward goal | 1 | Validated map and gameplay checks covering each mechanic | Map and rules tested |
+| 1.4 Design illustration and pseudocode or flowchart | 1 | Labeled grid, legend, and environment pseudocode in `game_design.md` | Grid and simulator pseudocode documented |
+| 2.1 Working environment with reset, step, next state, reward, and episode completion | 1 | Headless interface tests for successful, failed, and truncated episodes | Implemented and tested |
 | 2.2 Three from-scratch RL methods | 2, 3, 4 | Implementations and checked updates for Value Iteration, Q-learning, and REINFORCE | Stubs |
 | 2.3 Shared game and rewards with comparable conditions | 1, 3, 5 | Versioned config, common policy evaluation, and a documented method-specific setup | Protocol drafted |
 | 2.4 Readable code, comments, and run instructions | 1–6 | Clean-clone verification, documented modules, and clear comments on rules, updates, and experiments | Setup and check ready |

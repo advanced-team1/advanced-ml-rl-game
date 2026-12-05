@@ -1,47 +1,49 @@
-# Haunted House Escape game design draft
+# Haunted House Escape game design
 
-The agent explores a haunted house, collects valuables for positive reward, avoids ghosts and walls, and seeks a high-reward exit. The draft is a deterministic four-direction gridworld.
+The agent must collect the key and reach the exit while avoiding ghosts and spending as few actions as possible. Movement is deterministic.
 
-## Draft map
+## Manor grid
 
 ```text
 #########
 #S..#..E#
 #.#.#.#.#
-#..C....#
+#.......#
 #.###G#.#
-#C......#
+#C..G...#
 #########
 ```
 
-`S` is the start, `E` the exit, `#` a wall, `G` a ghost hazard, `C` a collectible, and `.` clear floor. The checked-in map is [manor_v1.txt](../assets/maps/manor_v1.txt). The loader verifies that the exit and every collectible have a route from the start that avoids walls and hazards.
+`S` marks the agent's starting cell, `E` the locked exit, `#` a wall, `G` a ghost, `C` the collectible key, and `.` clear floor. The loader checks that the exit has a safe route from the start and that all keys are accessible without crossing the exit. [Map file](../assets/maps/manor_v1.txt)
+
+A safe route goes down four times to the key, up twice to the middle corridor, right six times, and up twice to escape. It takes 14 actions and earns a total of +116.
 
 ## State and actions
 
-| Element | Draft rule |
+| Element | Rule |
 | --- | --- |
-| State | Zero-based row and column, a collectible bit mask, and a hazard phase. Collectibles get stable bits in row-major order. The mask is initially zero. |
-| Hazards | Ghosts are fixed in the draft and the hazard phase is always zero. Moving ghosts need enough phase or position information in the state to determine the next-outcome distribution. |
-| Actions | Up, right, down, and left move one orthogonal cell. A wall or out-of-bounds attempt keeps the same position. |
-| Goal | Entering the exit succeeds. Collectibles reward exploration and are optional in the draft. |
-| Failure and cap | Entering a ghost tile terminates with failure. An otherwise running episode truncates at the configured step limit. |
-| Initial conditions | Begin at `S` with all collectibles available and the hazard phase reset. Use the supplied seed for any future random reset or transition choices. |
+| State | Zero-based `(row, col)`, a collectible bit mask, and a hazard phase. Key bits are assigned in row-major order. |
+| Initial conditions | Reset seeds the environment RNG and restores the fixed start at `S`, an empty key mask, hazard phase zero, and a fresh action budget. |
+| Actions | Up, right, down, and left attempt one orthogonal move. Walls, grid boundaries, and the locked exit keep the agent in its current cell. |
+| Key and exit | The first visit to a key cell sets its bit and awards the pickup bonus. Any collected key unlocks the exit. Entering the unlocked exit ends the episode in success. |
+| Ghosts | Ghosts occupy fixed cells and the hazard phase is always zero. Entering a ghost cell ends the episode in failure. |
+| Cap | The 80th action truncates a still-active episode. Success or ghost failure on that action takes precedence. The action count lives outside the planning state. |
 
-## Draft rewards
+## Rewards
 
-Start each action with the step reward. Add a blocked-move event when appropriate, or apply the event for landing on a ghost, an uncollected item, or the exit. The map uses one symbol per tile.
+Every action costs 1 point, including blocked and terminal actions. A move can also add one event reward.
 
-| Event | Draft value |
-| --- | ---: |
-| Step | -0.05 |
-| Blocked move | -0.20 |
-| First pickup of each collectible | +1.00 |
-| Ghost collision | -5.00 |
-| Reach exit | +10.00 |
+| Event | Event reward | Total for the action |
+| --- | ---: | ---: |
+| Ordinary move or key revisit | 0 | -1 |
+| Wall, boundary, or locked exit | -10 | -11 |
+| First key pickup | +30 | +29 |
+| Ghost collision | -30 | -31 |
+| Enter unlocked exit | +100 | +99 |
 
-The episode limit is 80 actions. Values live in [base.json](../configs/base.json) and can change during pilot testing.
+The rewards and action limit are set in [base.json](../configs/base.json).
 
-## Proposed environment pseudocode
+## Environment pseudocode
 
 ```text
 reset(seed)
@@ -50,30 +52,23 @@ reset(seed)
     set step_count = 0 and episode_finished = false
     return state
 
-game_outcomes(state, action)
-    resolve the cardinal move, or stay if a wall or boundary blocks it
+resolve_action(state, action)
+    find the destination for the cardinal move
     start reward at step_reward
-    if blocked, add blocked_move reward
+    if a wall, boundary, or locked exit blocks movement
+        keep the current state and add blocked_move reward
+        return the outcome
+    move to the destination
     if landing on a ghost, add hazard reward and mark terminal failure
-    if landing on a new collectible, set its bit and add collectible reward
-    if landing on the exit, add exit reward and mark terminal success
-    return the outcome distribution (one outcome with probability 1 in the draft)
+    if landing on a new key, set its bit and add collectible reward
+    if landing on the unlocked exit, add exit reward and mark terminal success
+    return the outcome
 
 step(action)
     require a reset episode that has not finished
-    sample game_outcomes(state, action) with the environment RNG
+    resolve_action on the current state
     increment step_count
     truncate if the limit is reached and the outcome is nonterminal
     update state and the finished flag
     return next state, reward, terminated, truncated, success
-
-planner_transitions(state, action)
-    return the game_outcomes distribution for nonterminal states
 ```
-
-## Decisions for team agreement
-
-- Confirm the map layout, reward values, 80-action cap, and whether exit access requires collecting any or all items.
-- Decide whether ghosts stay fixed and cause immediate failure. If ghosts move, agree on the update order, collision rule, and the state needed to model them.
-- Decide whether the limit stays an external rollout cap or becomes an explicit finite-horizon game rule.
-- Confirm whether the final evaluation uses the fixed start or a shared seeded start distribution and record that decision before tuning.

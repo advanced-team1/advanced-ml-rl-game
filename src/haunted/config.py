@@ -75,7 +75,9 @@ def load_map(path: Path, map_id: str) -> GridMap:
     if exits[0] not in reachable:
         raise ConfigurationError(f"{path}: exit needs a route avoiding walls and hazards")
     if not set(grid.positions("C")) <= reachable:
-        raise ConfigurationError(f"{path}: each collectible needs a safe route from the start")
+        raise ConfigurationError(
+            f"{path}: each collectible needs a safe route from the start without crossing the exit"
+        )
     return grid
 
 
@@ -84,6 +86,8 @@ def _reachable_safe_cells(grid: GridMap, start: Position) -> set[Position]:
     pending = [start]
     while pending:
         row, col = pending.pop()
+        if grid.rows[row][col] == "E":
+            continue
         for neighbor in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
             y, x = neighbor
             if (
