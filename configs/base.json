@@ -1,14 +1,14 @@
 {
   "map": {
-    "id": "manor-v1-draft",
+    "id": "manor-v1",
     "path": "../assets/maps/manor_v1.txt"
   },
   "rewards": {
-    "step": -0.05,
-    "blocked_move": -0.20,
-    "collectible": 1.0,
-    "hazard": -5.0,
-    "exit": 10.0
+    "step": -1,
+    "blocked_move": -10,
+    "collectible": 30,
+    "hazard": -30,
+    "exit": 100
   },
   "max_steps": 80,
   "evaluation": {

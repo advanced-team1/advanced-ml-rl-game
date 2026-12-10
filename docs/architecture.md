@@ -5,7 +5,7 @@
 | Area | File | Contract |
 | --- | --- | --- |
 | Config and map | `config.py`, `configs/base.json`, `assets/maps/` | A validated board with a map ID and SHA-256, reward settings, episode limit, and training and pilot seeds. |
-| Environment | `environment.py` | `reset(seed=...) -> State` and `step(action) -> StepResult`. A result carries the next state, reward, terminal status, time-limit status, and success. |
+| Environment | `environment.py` | Construct `HauntedHouseEnv(config)`, then use `reset(seed=...) -> State` and `step(action) -> StepResult`. A result carries the next state, reward, terminal status, time-limit status, and success. |
 | Planning model | `environment.py` | `states()` enumerates states. `transitions(state, action)` returns the finite distribution of game outcomes for an action. |
 | Policies | `agents/__init__.py` | `policy(state, rng) -> Action`. Greedy and stochastic policies use the same evaluation interface. |
 | Agent training | `agents/` and `training.py` | Each method owns its training signature and returns a policy, a named convergence series, and elapsed training seconds. |
@@ -16,9 +16,9 @@ Python modules are under `src/haunted/`. Headless checks use `python -m haunted 
 
 ## Environment and planner agreement
 
-Member 1 will implement one game rule function that produces the probability, next state, reward, and terminal outcome for each possible result. The planning model enumerates that function's outcomes. The simulator samples those same outcomes with its seeded RNG and applies the episode step limit separately. Probabilities sum to one for nonterminal state-actions. Terminal states expose no outgoing decisions and have zero continuation value. Planner results have `truncated=False`.
+`HauntedHouseEnv.resolve_action(state, action)` supplies the deterministic next state, reward, and terminal flags. The simulator calls it before applying the action limit. For the planner handoff, wrap each active state's result in a single `Transition` with probability 1. Ghost cells and the unlocked exit are terminal states with zero continuation value and no outgoing decisions.
 
-The draft treats the episode limit as an external rollout cap. `step()` will report success or hazard failure as termination, and an otherwise unfinished episode at the cap as truncation. A terminal outcome on the last permitted action takes precedence. Reset before taking a step after either condition. Value Iteration plans the discounted game without a countdown state. The team should record the resulting planning/evaluation horizon difference. If time becomes part of the task itself, add it to `State` and to both model and simulator rules before training.
+The episode limit is an external rollout cap. `step()` reports success or ghost failure as termination, and an otherwise unfinished episode at the cap as truncation. A terminal outcome on the last permitted action takes precedence. Reset before taking a step after either condition. Value Iteration plans the discounted game without a countdown state. The team should record the resulting planning/evaluation horizon difference. If time becomes part of the task itself, add it to `State` and to both model and simulator rules before training.
 
 Member 2 verifies the agreement by comparing model outcomes with the simulator on a small map. Start with deterministic transitions, then add seeded sampling parity if the team introduces random dynamics.
 

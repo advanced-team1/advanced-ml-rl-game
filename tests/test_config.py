@@ -15,6 +15,8 @@ class ConfigTests(unittest.TestCase):
         self.assertGreater(config.max_steps, 0)
         self.assertEqual(len(config.grid.positions("S")), 1)
         self.assertEqual(len(config.grid.positions("E")), 1)
+        self.assertEqual(len(config.grid.positions("C")), 1)
+        self.assertTrue(config.grid.positions("G"))
         self.assertEqual(len(config.grid.digest), 64)
         self.assertTrue(set(config.evaluation.training_seeds).isdisjoint(config.evaluation.pilot_seeds))
 
@@ -43,6 +45,7 @@ class ConfigTests(unittest.TestCase):
             "exactly one start and one exit": "######\n#SSCE#\n######",
             "exit needs a route": "#######\n#SC#E##\n#######",
             "each collectible needs a safe route": "#######\n#SE#C##\n#######",
+            "without crossing the exit": "#####\n#SEC#\n#####",
         }
         with TemporaryDirectory() as directory:
             path = Path(directory) / "map.txt"
