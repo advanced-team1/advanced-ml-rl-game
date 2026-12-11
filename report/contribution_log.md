@@ -6,7 +6,7 @@ Each member adds one row per completed task with specific work, verification, an
 | --- | --- | --- | --- | --- | --- |
 | Member 1 | 2026-12-05 | Phase 1 game environment | Designed the manor grid and implemented seeded reset, key-gated escape, ghost collisions, movement rewards, and the episode cap. | Verified the 14-action escape, wall and locked exit handling, ghost failure, truncation, and reset. | [Environment](../src/haunted/environment.py), [design](../docs/game_design.md), [tests](../tests/test_environment.py) |
 | Member 2 | | | | | |
-| Member 3 | | | | | |
+| Member 3 | 2026-12-11 | Phase 2 Q-learning & shared runner (PR #2) | Implemented the Tabular Q-Learning agent, JSON policy serialization, shared training runner, unit tests, and trained artifacts on `manor-v1`. | Passed 8/8 unit tests (`0.102s`) and trained 3,000 episodes (`0.2739s`), achieving `+116.00` pilot mean return and `100%` success in 14 steps. | [Q-Learning](../src/haunted/agents/q_learning.py), [runner](../src/haunted/training.py), [tests](../tests/test_q_learning.py), [policy](../artifacts/q_learning_policy.json), [log](../artifacts/q_learning_training.json) |
 | Member 4 | | | | | |
 | Member 5 | | | | | |
 | Member 6 | | | | | |
