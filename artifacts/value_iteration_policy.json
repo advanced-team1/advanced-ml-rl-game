@@ -1,0 +1,557 @@
+{
+  "agent": "value_iteration",
+  "map_id": "manor-v1",
+  "map_digest": "fb21dbe2c476bf64a0992de1526bda0f82542b049267534698980c7ba34815ac",
+  "policy": [
+    {
+      "state": {
+        "position": [
+          1,
+          1
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          1,
+          1
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          1,
+          2
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "LEFT"
+    },
+    {
+      "state": {
+        "position": [
+          1,
+          2
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          1,
+          3
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          1,
+          3
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          1,
+          5
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          1,
+          5
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          1,
+          6
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "LEFT"
+    },
+    {
+      "state": {
+        "position": [
+          1,
+          6
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          1,
+          7
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          2,
+          1
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          2,
+          1
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          2,
+          3
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          2,
+          3
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          2,
+          5
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          2,
+          5
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          2,
+          7
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          2,
+          7
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          1
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          1
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          2
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "LEFT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          2
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          3
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "LEFT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          3
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          4
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "LEFT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          4
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          5
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "LEFT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          5
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          6
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "LEFT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          6
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          7
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "LEFT"
+    },
+    {
+      "state": {
+        "position": [
+          3,
+          7
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          4,
+          1
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "DOWN"
+    },
+    {
+      "state": {
+        "position": [
+          4,
+          1
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          4,
+          5
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          4,
+          5
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          4,
+          7
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          4,
+          7
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          1
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          2
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "LEFT"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          3
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "LEFT"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          4
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          4
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          5
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          5
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          6
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          6
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "RIGHT"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          7
+        ],
+        "collected_mask": 0,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    },
+    {
+      "state": {
+        "position": [
+          5,
+          7
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "action": "UP"
+    }
+  ]
+}
