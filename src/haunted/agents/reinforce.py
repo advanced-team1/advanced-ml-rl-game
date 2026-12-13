@@ -88,6 +88,24 @@ class ReinforceAgent:
 
         return self.actions[-1]
 
+    def calculate_discounted_returns(
+        self,
+        rewards: list[float],
+    ) -> list[float]:
+        """Calculate Monte Carlo discounted returns."""
+
+        returns = []
+        discounted_return = 0.0
+
+        for reward in reversed(rewards):
+            discounted_return = (
+                reward + self.params.gamma * discounted_return
+            )
+            returns.append(discounted_return)
+
+        returns.reverse()
+        return returns
+
     def __call__(self, state: State, rng: Random, /) -> Action:
         return self.choose_action(state, rng)
 
@@ -101,16 +119,8 @@ class ReinforceAgent:
             raise ValueError("trajectory must not be empty")
 
         # 1. Calculate discounted returns.
-        returns = []
-        discounted_return = 0.0
-
-        for _, _, reward in reversed(trajectory):
-            discounted_return = (
-                reward + self.params.gamma * discounted_return
-            )
-            returns.append(discounted_return)
-
-        returns.reverse()
+        rewards = [reward for _, _, reward in trajectory]
+        returns = self.calculate_discounted_returns(rewards)
 
         # 2. Track state visits.
         for state, _, _ in trajectory:
@@ -231,6 +241,61 @@ class ReinforceAgent:
             json.dumps(data, indent=2),
             encoding="utf-8",
         )
+
+    @classmethod
+    def load(cls, path: str | Path) -> "ReinforceAgent":
+        """Load a saved tabular REINFORCE policy."""
+
+        source = Path(path)
+        data = json.loads(source.read_text(encoding="utf-8"))
+
+        params = ReinforceHyperparameters(
+            **data["hyperparameters"]
+        )
+
+        agent = cls(params=params)
+
+        def parse_state(state_key: str) -> State:
+            position_part, collected_mask, hazard_phase = (
+                state_key.split("|")
+            )
+
+            x, y = map(int, position_part.split(","))
+
+            return State(
+                position=(x, y),
+                collected_mask=int(collected_mask),
+                hazard_phase=int(hazard_phase),
+            )
+
+        # Restore policy logits.
+        for state_key, action_values in data["logits"].items():
+            state = parse_state(state_key)
+
+            agent.logits[state] = {
+                action: float(action_values[action.name])
+                for action in agent.actions
+            }
+
+        # Restore state-dependent baselines.
+        agent.state_baselines = {
+            parse_state(state_key): float(value)
+            for state_key, value
+            in data["state_baselines"].items()
+        }
+
+        # Restore state visit counts.
+        agent.state_visits = {
+            parse_state(state_key): int(count)
+            for state_key, count
+            in data["state_visits"].items()
+        }
+
+        agent.return_baseline = float(
+            data["return_baseline"]
+        )
+
+        return agent
 
 
 def train(

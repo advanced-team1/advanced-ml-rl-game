@@ -1,0 +1,8060 @@
+{
+  "algorithm": "REINFORCE",
+  "baseline_type": "state_dependent",
+  "policy_type": "tabular_softmax",
+  "gradient_scaling": "averaged_by_trajectory_length",
+  "evaluation_type": "pilot",
+  "map_id": "manor-v1",
+  "map_digest": "fb21dbe2c476bf64a0992de1526bda0f82542b049267534698980c7ba34815ac",
+  "hyperparameters": {
+    "learning_rate": 0.001,
+    "gamma": 0.99,
+    "baseline_decay": 0.9
+  },
+  "episodes": 2000,
+  "config_path": "configs/base.json",
+  "action_rng_seed": "reinforce:42",
+  "training_seed_schedule": "round_robin_by_episode",
+  "max_steps": 80,
+  "training_seeds": [
+    101,
+    102,
+    103
+  ],
+  "pilot_seeds": [
+    201,
+    202,
+    203
+  ],
+  "training_seconds": 1.6204291000030935,
+  "pilot_mean_return": -77.0,
+  "pilot_success_rate": 0,
+  "pilot_episodes": [
+    {
+      "seed": 201,
+      "return": -64.0,
+      "success": false,
+      "steps": 14,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 202,
+      "return": -83.0,
+      "success": false,
+      "steps": 23,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "seed": 203,
+      "return": -84.0,
+      "success": false,
+      "steps": 14,
+      "terminated": true,
+      "truncated": false
+    }
+  ],
+  "convergence": [
+    {
+      "episode": 1,
+      "return": -430.0
+    },
+    {
+      "episode": 2,
+      "return": -136.0
+    },
+    {
+      "episode": 3,
+      "return": -550.0
+    },
+    {
+      "episode": 4,
+      "return": -203.0
+    },
+    {
+      "episode": 5,
+      "return": -404.0
+    },
+    {
+      "episode": 6,
+      "return": -430.0
+    },
+    {
+      "episode": 7,
+      "return": -420.0
+    },
+    {
+      "episode": 8,
+      "return": -530.0
+    },
+    {
+      "episode": 9,
+      "return": -397.0
+    },
+    {
+      "episode": 10,
+      "return": -501.0
+    },
+    {
+      "episode": 11,
+      "return": -430.0
+    },
+    {
+      "episode": 12,
+      "return": -129.0
+    },
+    {
+      "episode": 13,
+      "return": -440.0
+    },
+    {
+      "episode": 14,
+      "return": -460.0
+    },
+    {
+      "episode": 15,
+      "return": -227.0
+    },
+    {
+      "episode": 16,
+      "return": -560.0
+    },
+    {
+      "episode": 17,
+      "return": -401.0
+    },
+    {
+      "episode": 18,
+      "return": -340.0
+    },
+    {
+      "episode": 19,
+      "return": -154.0
+    },
+    {
+      "episode": 20,
+      "return": -371.0
+    },
+    {
+      "episode": 21,
+      "return": -390.0
+    },
+    {
+      "episode": 22,
+      "return": -198.0
+    },
+    {
+      "episode": 23,
+      "return": -430.0
+    },
+    {
+      "episode": 24,
+      "return": -520.0
+    },
+    {
+      "episode": 25,
+      "return": -430.0
+    },
+    {
+      "episode": 26,
+      "return": -251.0
+    },
+    {
+      "episode": 27,
+      "return": -443.0
+    },
+    {
+      "episode": 28,
+      "return": -249.0
+    },
+    {
+      "episode": 29,
+      "return": -378.0
+    },
+    {
+      "episode": 30,
+      "return": -142.0
+    },
+    {
+      "episode": 31,
+      "return": -319.0
+    },
+    {
+      "episode": 32,
+      "return": -334.0
+    },
+    {
+      "episode": 33,
+      "return": -404.0
+    },
+    {
+      "episode": 34,
+      "return": -322.0
+    },
+    {
+      "episode": 35,
+      "return": -410.0
+    },
+    {
+      "episode": 36,
+      "return": -460.0
+    },
+    {
+      "episode": 37,
+      "return": -530.0
+    },
+    {
+      "episode": 38,
+      "return": -357.0
+    },
+    {
+      "episode": 39,
+      "return": -345.0
+    },
+    {
+      "episode": 40,
+      "return": -234.0
+    },
+    {
+      "episode": 41,
+      "return": -400.0
+    },
+    {
+      "episode": 42,
+      "return": -440.0
+    },
+    {
+      "episode": 43,
+      "return": -154.0
+    },
+    {
+      "episode": 44,
+      "return": -530.0
+    },
+    {
+      "episode": 45,
+      "return": -62.0
+    },
+    {
+      "episode": 46,
+      "return": -360.0
+    },
+    {
+      "episode": 47,
+      "return": -262.0
+    },
+    {
+      "episode": 48,
+      "return": -213.0
+    },
+    {
+      "episode": 49,
+      "return": -490.0
+    },
+    {
+      "episode": 50,
+      "return": -194.0
+    },
+    {
+      "episode": 51,
+      "return": -440.0
+    },
+    {
+      "episode": 52,
+      "return": -480.0
+    },
+    {
+      "episode": 53,
+      "return": -330.0
+    },
+    {
+      "episode": 54,
+      "return": -364.0
+    },
+    {
+      "episode": 55,
+      "return": -510.0
+    },
+    {
+      "episode": 56,
+      "return": -460.0
+    },
+    {
+      "episode": 57,
+      "return": -583.0
+    },
+    {
+      "episode": 58,
+      "return": -420.0
+    },
+    {
+      "episode": 59,
+      "return": -482.0
+    },
+    {
+      "episode": 60,
+      "return": -208.0
+    },
+    {
+      "episode": 61,
+      "return": -470.0
+    },
+    {
+      "episode": 62,
+      "return": -490.0
+    },
+    {
+      "episode": 63,
+      "return": -410.0
+    },
+    {
+      "episode": 64,
+      "return": -410.0
+    },
+    {
+      "episode": 65,
+      "return": -231.0
+    },
+    {
+      "episode": 66,
+      "return": -225.0
+    },
+    {
+      "episode": 67,
+      "return": -450.0
+    },
+    {
+      "episode": 68,
+      "return": -238.0
+    },
+    {
+      "episode": 69,
+      "return": -470.0
+    },
+    {
+      "episode": 70,
+      "return": -480.0
+    },
+    {
+      "episode": 71,
+      "return": -400.0
+    },
+    {
+      "episode": 72,
+      "return": -440.0
+    },
+    {
+      "episode": 73,
+      "return": -380.0
+    },
+    {
+      "episode": 74,
+      "return": -428.0
+    },
+    {
+      "episode": 75,
+      "return": -490.0
+    },
+    {
+      "episode": 76,
+      "return": -135.0
+    },
+    {
+      "episode": 77,
+      "return": -470.0
+    },
+    {
+      "episode": 78,
+      "return": -490.0
+    },
+    {
+      "episode": 79,
+      "return": -426.0
+    },
+    {
+      "episode": 80,
+      "return": -493.0
+    },
+    {
+      "episode": 81,
+      "return": -405.0
+    },
+    {
+      "episode": 82,
+      "return": -165.0
+    },
+    {
+      "episode": 83,
+      "return": -184.0
+    },
+    {
+      "episode": 84,
+      "return": -376.0
+    },
+    {
+      "episode": 85,
+      "return": -84.0
+    },
+    {
+      "episode": 86,
+      "return": -296.0
+    },
+    {
+      "episode": 87,
+      "return": -429.0
+    },
+    {
+      "episode": 88,
+      "return": -310.0
+    },
+    {
+      "episode": 89,
+      "return": -370.0
+    },
+    {
+      "episode": 90,
+      "return": -540.0
+    },
+    {
+      "episode": 91,
+      "return": -419.0
+    },
+    {
+      "episode": 92,
+      "return": -490.0
+    },
+    {
+      "episode": 93,
+      "return": -460.0
+    },
+    {
+      "episode": 94,
+      "return": -420.0
+    },
+    {
+      "episode": 95,
+      "return": -420.0
+    },
+    {
+      "episode": 96,
+      "return": -400.0
+    },
+    {
+      "episode": 97,
+      "return": -400.0
+    },
+    {
+      "episode": 98,
+      "return": -316.0
+    },
+    {
+      "episode": 99,
+      "return": -390.0
+    },
+    {
+      "episode": 100,
+      "return": -400.0
+    },
+    {
+      "episode": 101,
+      "return": -510.0
+    },
+    {
+      "episode": 102,
+      "return": -249.0
+    },
+    {
+      "episode": 103,
+      "return": -480.0
+    },
+    {
+      "episode": 104,
+      "return": -348.0
+    },
+    {
+      "episode": 105,
+      "return": -298.0
+    },
+    {
+      "episode": 106,
+      "return": -211.0
+    },
+    {
+      "episode": 107,
+      "return": -490.0
+    },
+    {
+      "episode": 108,
+      "return": -410.0
+    },
+    {
+      "episode": 109,
+      "return": -460.0
+    },
+    {
+      "episode": 110,
+      "return": -245.0
+    },
+    {
+      "episode": 111,
+      "return": -410.0
+    },
+    {
+      "episode": 112,
+      "return": -570.0
+    },
+    {
+      "episode": 113,
+      "return": -234.0
+    },
+    {
+      "episode": 114,
+      "return": -400.0
+    },
+    {
+      "episode": 115,
+      "return": -228.0
+    },
+    {
+      "episode": 116,
+      "return": -308.0
+    },
+    {
+      "episode": 117,
+      "return": -86.0
+    },
+    {
+      "episode": 118,
+      "return": -318.0
+    },
+    {
+      "episode": 119,
+      "return": -206.0
+    },
+    {
+      "episode": 120,
+      "return": -510.0
+    },
+    {
+      "episode": 121,
+      "return": -202.0
+    },
+    {
+      "episode": 122,
+      "return": -440.0
+    },
+    {
+      "episode": 123,
+      "return": -199.0
+    },
+    {
+      "episode": 124,
+      "return": -509.0
+    },
+    {
+      "episode": 125,
+      "return": -460.0
+    },
+    {
+      "episode": 126,
+      "return": -439.0
+    },
+    {
+      "episode": 127,
+      "return": -360.0
+    },
+    {
+      "episode": 128,
+      "return": -470.0
+    },
+    {
+      "episode": 129,
+      "return": -288.0
+    },
+    {
+      "episode": 130,
+      "return": -380.0
+    },
+    {
+      "episode": 131,
+      "return": -500.0
+    },
+    {
+      "episode": 132,
+      "return": -450.0
+    },
+    {
+      "episode": 133,
+      "return": -450.0
+    },
+    {
+      "episode": 134,
+      "return": -480.0
+    },
+    {
+      "episode": 135,
+      "return": -156.0
+    },
+    {
+      "episode": 136,
+      "return": -490.0
+    },
+    {
+      "episode": 137,
+      "return": -214.0
+    },
+    {
+      "episode": 138,
+      "return": -400.0
+    },
+    {
+      "episode": 139,
+      "return": -177.0
+    },
+    {
+      "episode": 140,
+      "return": -129.0
+    },
+    {
+      "episode": 141,
+      "return": -530.0
+    },
+    {
+      "episode": 142,
+      "return": -400.0
+    },
+    {
+      "episode": 143,
+      "return": -55.0
+    },
+    {
+      "episode": 144,
+      "return": -85.0
+    },
+    {
+      "episode": 145,
+      "return": -450.0
+    },
+    {
+      "episode": 146,
+      "return": -380.0
+    },
+    {
+      "episode": 147,
+      "return": -221.0
+    },
+    {
+      "episode": 148,
+      "return": -184.0
+    },
+    {
+      "episode": 149,
+      "return": -282.0
+    },
+    {
+      "episode": 150,
+      "return": -510.0
+    },
+    {
+      "episode": 151,
+      "return": -400.0
+    },
+    {
+      "episode": 152,
+      "return": -430.0
+    },
+    {
+      "episode": 153,
+      "return": -226.0
+    },
+    {
+      "episode": 154,
+      "return": -377.0
+    },
+    {
+      "episode": 155,
+      "return": -185.0
+    },
+    {
+      "episode": 156,
+      "return": -145.0
+    },
+    {
+      "episode": 157,
+      "return": -153.0
+    },
+    {
+      "episode": 158,
+      "return": -184.0
+    },
+    {
+      "episode": 159,
+      "return": -228.0
+    },
+    {
+      "episode": 160,
+      "return": -450.0
+    },
+    {
+      "episode": 161,
+      "return": -155.0
+    },
+    {
+      "episode": 162,
+      "return": -119.0
+    },
+    {
+      "episode": 163,
+      "return": -55.0
+    },
+    {
+      "episode": 164,
+      "return": -178.0
+    },
+    {
+      "episode": 165,
+      "return": -251.0
+    },
+    {
+      "episode": 166,
+      "return": -395.0
+    },
+    {
+      "episode": 167,
+      "return": -440.0
+    },
+    {
+      "episode": 168,
+      "return": -368.0
+    },
+    {
+      "episode": 169,
+      "return": -420.0
+    },
+    {
+      "episode": 170,
+      "return": -364.0
+    },
+    {
+      "episode": 171,
+      "return": -179.0
+    },
+    {
+      "episode": 172,
+      "return": -420.0
+    },
+    {
+      "episode": 173,
+      "return": -399.0
+    },
+    {
+      "episode": 174,
+      "return": -255.0
+    },
+    {
+      "episode": 175,
+      "return": -390.0
+    },
+    {
+      "episode": 176,
+      "return": -530.0
+    },
+    {
+      "episode": 177,
+      "return": -185.0
+    },
+    {
+      "episode": 178,
+      "return": -194.0
+    },
+    {
+      "episode": 179,
+      "return": -390.0
+    },
+    {
+      "episode": 180,
+      "return": -135.0
+    },
+    {
+      "episode": 181,
+      "return": -101.0
+    },
+    {
+      "episode": 182,
+      "return": -185.0
+    },
+    {
+      "episode": 183,
+      "return": -400.0
+    },
+    {
+      "episode": 184,
+      "return": -450.0
+    },
+    {
+      "episode": 185,
+      "return": -238.0
+    },
+    {
+      "episode": 186,
+      "return": -122.0
+    },
+    {
+      "episode": 187,
+      "return": -130.0
+    },
+    {
+      "episode": 188,
+      "return": -490.0
+    },
+    {
+      "episode": 189,
+      "return": -354.0
+    },
+    {
+      "episode": 190,
+      "return": -380.0
+    },
+    {
+      "episode": 191,
+      "return": -420.0
+    },
+    {
+      "episode": 192,
+      "return": -400.0
+    },
+    {
+      "episode": 193,
+      "return": -321.0
+    },
+    {
+      "episode": 194,
+      "return": -410.0
+    },
+    {
+      "episode": 195,
+      "return": -227.0
+    },
+    {
+      "episode": 196,
+      "return": -182.0
+    },
+    {
+      "episode": 197,
+      "return": -410.0
+    },
+    {
+      "episode": 198,
+      "return": -339.0
+    },
+    {
+      "episode": 199,
+      "return": -520.0
+    },
+    {
+      "episode": 200,
+      "return": -370.0
+    },
+    {
+      "episode": 201,
+      "return": -450.0
+    },
+    {
+      "episode": 202,
+      "return": -420.0
+    },
+    {
+      "episode": 203,
+      "return": -400.0
+    },
+    {
+      "episode": 204,
+      "return": -420.0
+    },
+    {
+      "episode": 205,
+      "return": -218.0
+    },
+    {
+      "episode": 206,
+      "return": -184.0
+    },
+    {
+      "episode": 207,
+      "return": -192.0
+    },
+    {
+      "episode": 208,
+      "return": -83.0
+    },
+    {
+      "episode": 209,
+      "return": -350.0
+    },
+    {
+      "episode": 210,
+      "return": -460.0
+    },
+    {
+      "episode": 211,
+      "return": -193.0
+    },
+    {
+      "episode": 212,
+      "return": -155.0
+    },
+    {
+      "episode": 213,
+      "return": -384.0
+    },
+    {
+      "episode": 214,
+      "return": -83.0
+    },
+    {
+      "episode": 215,
+      "return": -360.0
+    },
+    {
+      "episode": 216,
+      "return": -450.0
+    },
+    {
+      "episode": 217,
+      "return": -340.0
+    },
+    {
+      "episode": 218,
+      "return": -336.0
+    },
+    {
+      "episode": 219,
+      "return": -81.0
+    },
+    {
+      "episode": 220,
+      "return": -450.0
+    },
+    {
+      "episode": 221,
+      "return": -304.0
+    },
+    {
+      "episode": 222,
+      "return": -450.0
+    },
+    {
+      "episode": 223,
+      "return": -208.0
+    },
+    {
+      "episode": 224,
+      "return": -381.0
+    },
+    {
+      "episode": 225,
+      "return": -75.0
+    },
+    {
+      "episode": 226,
+      "return": -480.0
+    },
+    {
+      "episode": 227,
+      "return": -380.0
+    },
+    {
+      "episode": 228,
+      "return": -266.0
+    },
+    {
+      "episode": 229,
+      "return": -42.0
+    },
+    {
+      "episode": 230,
+      "return": -513.0
+    },
+    {
+      "episode": 231,
+      "return": -439.0
+    },
+    {
+      "episode": 232,
+      "return": -450.0
+    },
+    {
+      "episode": 233,
+      "return": -360.0
+    },
+    {
+      "episode": 234,
+      "return": -309.0
+    },
+    {
+      "episode": 235,
+      "return": -400.0
+    },
+    {
+      "episode": 236,
+      "return": -540.0
+    },
+    {
+      "episode": 237,
+      "return": -160.0
+    },
+    {
+      "episode": 238,
+      "return": -129.0
+    },
+    {
+      "episode": 239,
+      "return": -420.0
+    },
+    {
+      "episode": 240,
+      "return": -510.0
+    },
+    {
+      "episode": 241,
+      "return": -370.0
+    },
+    {
+      "episode": 242,
+      "return": -140.0
+    },
+    {
+      "episode": 243,
+      "return": -451.0
+    },
+    {
+      "episode": 244,
+      "return": -261.0
+    },
+    {
+      "episode": 245,
+      "return": -233.0
+    },
+    {
+      "episode": 246,
+      "return": -430.0
+    },
+    {
+      "episode": 247,
+      "return": -380.0
+    },
+    {
+      "episode": 248,
+      "return": -138.0
+    },
+    {
+      "episode": 249,
+      "return": -213.0
+    },
+    {
+      "episode": 250,
+      "return": -326.0
+    },
+    {
+      "episode": 251,
+      "return": -156.0
+    },
+    {
+      "episode": 252,
+      "return": -300.0
+    },
+    {
+      "episode": 253,
+      "return": -271.0
+    },
+    {
+      "episode": 254,
+      "return": -382.0
+    },
+    {
+      "episode": 255,
+      "return": -131.0
+    },
+    {
+      "episode": 256,
+      "return": -339.0
+    },
+    {
+      "episode": 257,
+      "return": -370.0
+    },
+    {
+      "episode": 258,
+      "return": -500.0
+    },
+    {
+      "episode": 259,
+      "return": -490.0
+    },
+    {
+      "episode": 260,
+      "return": -387.0
+    },
+    {
+      "episode": 261,
+      "return": -138.0
+    },
+    {
+      "episode": 262,
+      "return": -470.0
+    },
+    {
+      "episode": 263,
+      "return": -388.0
+    },
+    {
+      "episode": 264,
+      "return": -430.0
+    },
+    {
+      "episode": 265,
+      "return": -278.0
+    },
+    {
+      "episode": 266,
+      "return": -390.0
+    },
+    {
+      "episode": 267,
+      "return": -470.0
+    },
+    {
+      "episode": 268,
+      "return": -390.0
+    },
+    {
+      "episode": 269,
+      "return": -390.0
+    },
+    {
+      "episode": 270,
+      "return": -201.0
+    },
+    {
+      "episode": 271,
+      "return": -430.0
+    },
+    {
+      "episode": 272,
+      "return": -243.0
+    },
+    {
+      "episode": 273,
+      "return": -440.0
+    },
+    {
+      "episode": 274,
+      "return": -138.0
+    },
+    {
+      "episode": 275,
+      "return": -29.0
+    },
+    {
+      "episode": 276,
+      "return": -450.0
+    },
+    {
+      "episode": 277,
+      "return": -506.0
+    },
+    {
+      "episode": 278,
+      "return": -430.0
+    },
+    {
+      "episode": 279,
+      "return": -466.0
+    },
+    {
+      "episode": 280,
+      "return": -470.0
+    },
+    {
+      "episode": 281,
+      "return": -440.0
+    },
+    {
+      "episode": 282,
+      "return": -321.0
+    },
+    {
+      "episode": 283,
+      "return": -490.0
+    },
+    {
+      "episode": 284,
+      "return": -245.0
+    },
+    {
+      "episode": 285,
+      "return": -301.0
+    },
+    {
+      "episode": 286,
+      "return": -279.0
+    },
+    {
+      "episode": 287,
+      "return": -390.0
+    },
+    {
+      "episode": 288,
+      "return": -74.0
+    },
+    {
+      "episode": 289,
+      "return": -400.0
+    },
+    {
+      "episode": 290,
+      "return": -242.0
+    },
+    {
+      "episode": 291,
+      "return": -409.0
+    },
+    {
+      "episode": 292,
+      "return": -400.0
+    },
+    {
+      "episode": 293,
+      "return": -231.0
+    },
+    {
+      "episode": 294,
+      "return": -370.0
+    },
+    {
+      "episode": 295,
+      "return": -368.0
+    },
+    {
+      "episode": 296,
+      "return": -450.0
+    },
+    {
+      "episode": 297,
+      "return": -430.0
+    },
+    {
+      "episode": 298,
+      "return": -430.0
+    },
+    {
+      "episode": 299,
+      "return": -440.0
+    },
+    {
+      "episode": 300,
+      "return": -171.0
+    },
+    {
+      "episode": 301,
+      "return": -340.0
+    },
+    {
+      "episode": 302,
+      "return": -460.0
+    },
+    {
+      "episode": 303,
+      "return": -223.0
+    },
+    {
+      "episode": 304,
+      "return": -430.0
+    },
+    {
+      "episode": 305,
+      "return": -208.0
+    },
+    {
+      "episode": 306,
+      "return": -266.0
+    },
+    {
+      "episode": 307,
+      "return": -434.0
+    },
+    {
+      "episode": 308,
+      "return": -430.0
+    },
+    {
+      "episode": 309,
+      "return": -299.0
+    },
+    {
+      "episode": 310,
+      "return": -287.0
+    },
+    {
+      "episode": 311,
+      "return": -400.0
+    },
+    {
+      "episode": 312,
+      "return": -440.0
+    },
+    {
+      "episode": 313,
+      "return": -400.0
+    },
+    {
+      "episode": 314,
+      "return": -218.0
+    },
+    {
+      "episode": 315,
+      "return": -170.0
+    },
+    {
+      "episode": 316,
+      "return": -510.0
+    },
+    {
+      "episode": 317,
+      "return": -214.0
+    },
+    {
+      "episode": 318,
+      "return": -156.0
+    },
+    {
+      "episode": 319,
+      "return": -327.0
+    },
+    {
+      "episode": 320,
+      "return": -310.0
+    },
+    {
+      "episode": 321,
+      "return": -158.0
+    },
+    {
+      "episode": 322,
+      "return": -101.0
+    },
+    {
+      "episode": 323,
+      "return": -368.0
+    },
+    {
+      "episode": 324,
+      "return": -460.0
+    },
+    {
+      "episode": 325,
+      "return": -171.0
+    },
+    {
+      "episode": 326,
+      "return": -243.0
+    },
+    {
+      "episode": 327,
+      "return": -62.0
+    },
+    {
+      "episode": 328,
+      "return": -158.0
+    },
+    {
+      "episode": 329,
+      "return": -420.0
+    },
+    {
+      "episode": 330,
+      "return": -273.0
+    },
+    {
+      "episode": 331,
+      "return": -370.0
+    },
+    {
+      "episode": 332,
+      "return": -156.0
+    },
+    {
+      "episode": 333,
+      "return": -450.0
+    },
+    {
+      "episode": 334,
+      "return": -380.0
+    },
+    {
+      "episode": 335,
+      "return": -234.0
+    },
+    {
+      "episode": 336,
+      "return": -157.0
+    },
+    {
+      "episode": 337,
+      "return": -399.0
+    },
+    {
+      "episode": 338,
+      "return": -450.0
+    },
+    {
+      "episode": 339,
+      "return": -156.0
+    },
+    {
+      "episode": 340,
+      "return": -283.0
+    },
+    {
+      "episode": 341,
+      "return": -120.0
+    },
+    {
+      "episode": 342,
+      "return": -370.0
+    },
+    {
+      "episode": 343,
+      "return": -420.0
+    },
+    {
+      "episode": 344,
+      "return": -310.0
+    },
+    {
+      "episode": 345,
+      "return": -110.0
+    },
+    {
+      "episode": 346,
+      "return": -430.0
+    },
+    {
+      "episode": 347,
+      "return": -228.0
+    },
+    {
+      "episode": 348,
+      "return": -380.0
+    },
+    {
+      "episode": 349,
+      "return": -68.0
+    },
+    {
+      "episode": 350,
+      "return": -420.0
+    },
+    {
+      "episode": 351,
+      "return": -440.0
+    },
+    {
+      "episode": 352,
+      "return": -420.0
+    },
+    {
+      "episode": 353,
+      "return": -138.0
+    },
+    {
+      "episode": 354,
+      "return": -360.0
+    },
+    {
+      "episode": 355,
+      "return": -380.0
+    },
+    {
+      "episode": 356,
+      "return": -500.0
+    },
+    {
+      "episode": 357,
+      "return": -150.0
+    },
+    {
+      "episode": 358,
+      "return": -320.0
+    },
+    {
+      "episode": 359,
+      "return": -390.0
+    },
+    {
+      "episode": 360,
+      "return": -320.0
+    },
+    {
+      "episode": 361,
+      "return": -199.0
+    },
+    {
+      "episode": 362,
+      "return": -530.0
+    },
+    {
+      "episode": 363,
+      "return": -355.0
+    },
+    {
+      "episode": 364,
+      "return": -138.0
+    },
+    {
+      "episode": 365,
+      "return": -338.0
+    },
+    {
+      "episode": 366,
+      "return": -234.0
+    },
+    {
+      "episode": 367,
+      "return": -260.0
+    },
+    {
+      "episode": 368,
+      "return": -410.0
+    },
+    {
+      "episode": 369,
+      "return": -380.0
+    },
+    {
+      "episode": 370,
+      "return": -290.0
+    },
+    {
+      "episode": 371,
+      "return": -262.0
+    },
+    {
+      "episode": 372,
+      "return": -390.0
+    },
+    {
+      "episode": 373,
+      "return": -277.0
+    },
+    {
+      "episode": 374,
+      "return": -330.0
+    },
+    {
+      "episode": 375,
+      "return": -120.0
+    },
+    {
+      "episode": 376,
+      "return": -123.0
+    },
+    {
+      "episode": 377,
+      "return": -353.0
+    },
+    {
+      "episode": 378,
+      "return": -360.0
+    },
+    {
+      "episode": 379,
+      "return": -203.0
+    },
+    {
+      "episode": 380,
+      "return": -226.0
+    },
+    {
+      "episode": 381,
+      "return": -460.0
+    },
+    {
+      "episode": 382,
+      "return": -480.0
+    },
+    {
+      "episode": 383,
+      "return": -101.0
+    },
+    {
+      "episode": 384,
+      "return": -430.0
+    },
+    {
+      "episode": 385,
+      "return": -100.0
+    },
+    {
+      "episode": 386,
+      "return": -360.0
+    },
+    {
+      "episode": 387,
+      "return": -610.0
+    },
+    {
+      "episode": 388,
+      "return": -390.0
+    },
+    {
+      "episode": 389,
+      "return": -313.0
+    },
+    {
+      "episode": 390,
+      "return": -371.0
+    },
+    {
+      "episode": 391,
+      "return": -301.0
+    },
+    {
+      "episode": 392,
+      "return": -157.0
+    },
+    {
+      "episode": 393,
+      "return": -189.0
+    },
+    {
+      "episode": 394,
+      "return": -358.0
+    },
+    {
+      "episode": 395,
+      "return": -120.0
+    },
+    {
+      "episode": 396,
+      "return": -160.0
+    },
+    {
+      "episode": 397,
+      "return": -389.0
+    },
+    {
+      "episode": 398,
+      "return": -443.0
+    },
+    {
+      "episode": 399,
+      "return": -400.0
+    },
+    {
+      "episode": 400,
+      "return": -440.0
+    },
+    {
+      "episode": 401,
+      "return": -227.0
+    },
+    {
+      "episode": 402,
+      "return": -460.0
+    },
+    {
+      "episode": 403,
+      "return": -105.0
+    },
+    {
+      "episode": 404,
+      "return": -414.0
+    },
+    {
+      "episode": 405,
+      "return": -247.0
+    },
+    {
+      "episode": 406,
+      "return": -390.0
+    },
+    {
+      "episode": 407,
+      "return": -326.0
+    },
+    {
+      "episode": 408,
+      "return": -370.0
+    },
+    {
+      "episode": 409,
+      "return": -390.0
+    },
+    {
+      "episode": 410,
+      "return": -428.0
+    },
+    {
+      "episode": 411,
+      "return": -167.0
+    },
+    {
+      "episode": 412,
+      "return": -439.0
+    },
+    {
+      "episode": 413,
+      "return": -370.0
+    },
+    {
+      "episode": 414,
+      "return": -410.0
+    },
+    {
+      "episode": 415,
+      "return": -85.0
+    },
+    {
+      "episode": 416,
+      "return": -217.0
+    },
+    {
+      "episode": 417,
+      "return": -307.0
+    },
+    {
+      "episode": 418,
+      "return": -187.0
+    },
+    {
+      "episode": 419,
+      "return": -250.0
+    },
+    {
+      "episode": 420,
+      "return": -370.0
+    },
+    {
+      "episode": 421,
+      "return": -390.0
+    },
+    {
+      "episode": 422,
+      "return": -97.0
+    },
+    {
+      "episode": 423,
+      "return": -410.0
+    },
+    {
+      "episode": 424,
+      "return": -76.0
+    },
+    {
+      "episode": 425,
+      "return": -440.0
+    },
+    {
+      "episode": 426,
+      "return": -163.0
+    },
+    {
+      "episode": 427,
+      "return": -150.0
+    },
+    {
+      "episode": 428,
+      "return": -269.0
+    },
+    {
+      "episode": 429,
+      "return": -450.0
+    },
+    {
+      "episode": 430,
+      "return": -217.0
+    },
+    {
+      "episode": 431,
+      "return": -291.0
+    },
+    {
+      "episode": 432,
+      "return": -370.0
+    },
+    {
+      "episode": 433,
+      "return": -229.0
+    },
+    {
+      "episode": 434,
+      "return": -148.0
+    },
+    {
+      "episode": 435,
+      "return": -470.0
+    },
+    {
+      "episode": 436,
+      "return": -360.0
+    },
+    {
+      "episode": 437,
+      "return": -400.0
+    },
+    {
+      "episode": 438,
+      "return": -289.0
+    },
+    {
+      "episode": 439,
+      "return": -51.0
+    },
+    {
+      "episode": 440,
+      "return": -410.0
+    },
+    {
+      "episode": 441,
+      "return": -169.0
+    },
+    {
+      "episode": 442,
+      "return": -116.0
+    },
+    {
+      "episode": 443,
+      "return": -250.0
+    },
+    {
+      "episode": 444,
+      "return": -160.0
+    },
+    {
+      "episode": 445,
+      "return": -277.0
+    },
+    {
+      "episode": 446,
+      "return": -161.0
+    },
+    {
+      "episode": 447,
+      "return": -79.0
+    },
+    {
+      "episode": 448,
+      "return": -294.0
+    },
+    {
+      "episode": 449,
+      "return": -183.0
+    },
+    {
+      "episode": 450,
+      "return": -219.0
+    },
+    {
+      "episode": 451,
+      "return": -470.0
+    },
+    {
+      "episode": 452,
+      "return": -213.0
+    },
+    {
+      "episode": 453,
+      "return": -172.0
+    },
+    {
+      "episode": 454,
+      "return": -220.0
+    },
+    {
+      "episode": 455,
+      "return": -269.0
+    },
+    {
+      "episode": 456,
+      "return": -380.0
+    },
+    {
+      "episode": 457,
+      "return": -430.0
+    },
+    {
+      "episode": 458,
+      "return": -166.0
+    },
+    {
+      "episode": 459,
+      "return": -160.0
+    },
+    {
+      "episode": 460,
+      "return": -400.0
+    },
+    {
+      "episode": 461,
+      "return": -146.0
+    },
+    {
+      "episode": 462,
+      "return": -218.0
+    },
+    {
+      "episode": 463,
+      "return": -208.0
+    },
+    {
+      "episode": 464,
+      "return": -33.0
+    },
+    {
+      "episode": 465,
+      "return": -137.0
+    },
+    {
+      "episode": 466,
+      "return": -350.0
+    },
+    {
+      "episode": 467,
+      "return": -225.0
+    },
+    {
+      "episode": 468,
+      "return": -99.0
+    },
+    {
+      "episode": 469,
+      "return": -433.0
+    },
+    {
+      "episode": 470,
+      "return": -372.0
+    },
+    {
+      "episode": 471,
+      "return": -177.0
+    },
+    {
+      "episode": 472,
+      "return": -278.0
+    },
+    {
+      "episode": 473,
+      "return": -319.0
+    },
+    {
+      "episode": 474,
+      "return": -140.0
+    },
+    {
+      "episode": 475,
+      "return": -370.0
+    },
+    {
+      "episode": 476,
+      "return": -134.0
+    },
+    {
+      "episode": 477,
+      "return": -440.0
+    },
+    {
+      "episode": 478,
+      "return": -390.0
+    },
+    {
+      "episode": 479,
+      "return": -304.0
+    },
+    {
+      "episode": 480,
+      "return": -270.0
+    },
+    {
+      "episode": 481,
+      "return": -490.0
+    },
+    {
+      "episode": 482,
+      "return": -88.0
+    },
+    {
+      "episode": 483,
+      "return": -116.0
+    },
+    {
+      "episode": 484,
+      "return": -312.0
+    },
+    {
+      "episode": 485,
+      "return": -297.0
+    },
+    {
+      "episode": 486,
+      "return": -64.0
+    },
+    {
+      "episode": 487,
+      "return": -125.0
+    },
+    {
+      "episode": 488,
+      "return": -125.0
+    },
+    {
+      "episode": 489,
+      "return": -390.0
+    },
+    {
+      "episode": 490,
+      "return": -430.0
+    },
+    {
+      "episode": 491,
+      "return": -410.0
+    },
+    {
+      "episode": 492,
+      "return": -323.0
+    },
+    {
+      "episode": 493,
+      "return": -440.0
+    },
+    {
+      "episode": 494,
+      "return": -410.0
+    },
+    {
+      "episode": 495,
+      "return": -242.0
+    },
+    {
+      "episode": 496,
+      "return": -440.0
+    },
+    {
+      "episode": 497,
+      "return": -209.0
+    },
+    {
+      "episode": 498,
+      "return": -452.0
+    },
+    {
+      "episode": 499,
+      "return": -331.0
+    },
+    {
+      "episode": 500,
+      "return": -510.0
+    },
+    {
+      "episode": 501,
+      "return": -165.0
+    },
+    {
+      "episode": 502,
+      "return": -330.0
+    },
+    {
+      "episode": 503,
+      "return": -380.0
+    },
+    {
+      "episode": 504,
+      "return": -379.0
+    },
+    {
+      "episode": 505,
+      "return": -42.0
+    },
+    {
+      "episode": 506,
+      "return": -400.0
+    },
+    {
+      "episode": 507,
+      "return": -338.0
+    },
+    {
+      "episode": 508,
+      "return": -120.0
+    },
+    {
+      "episode": 509,
+      "return": -112.0
+    },
+    {
+      "episode": 510,
+      "return": -290.0
+    },
+    {
+      "episode": 511,
+      "return": -270.0
+    },
+    {
+      "episode": 512,
+      "return": -550.0
+    },
+    {
+      "episode": 513,
+      "return": -163.0
+    },
+    {
+      "episode": 514,
+      "return": -300.0
+    },
+    {
+      "episode": 515,
+      "return": -277.0
+    },
+    {
+      "episode": 516,
+      "return": -341.0
+    },
+    {
+      "episode": 517,
+      "return": -364.0
+    },
+    {
+      "episode": 518,
+      "return": -440.0
+    },
+    {
+      "episode": 519,
+      "return": -57.0
+    },
+    {
+      "episode": 520,
+      "return": -241.0
+    },
+    {
+      "episode": 521,
+      "return": -490.0
+    },
+    {
+      "episode": 522,
+      "return": -357.0
+    },
+    {
+      "episode": 523,
+      "return": -122.0
+    },
+    {
+      "episode": 524,
+      "return": -257.0
+    },
+    {
+      "episode": 525,
+      "return": -470.0
+    },
+    {
+      "episode": 526,
+      "return": -260.0
+    },
+    {
+      "episode": 527,
+      "return": -440.0
+    },
+    {
+      "episode": 528,
+      "return": -317.0
+    },
+    {
+      "episode": 529,
+      "return": -174.0
+    },
+    {
+      "episode": 530,
+      "return": -191.0
+    },
+    {
+      "episode": 531,
+      "return": -159.0
+    },
+    {
+      "episode": 532,
+      "return": -190.0
+    },
+    {
+      "episode": 533,
+      "return": -161.0
+    },
+    {
+      "episode": 534,
+      "return": -350.0
+    },
+    {
+      "episode": 535,
+      "return": -73.0
+    },
+    {
+      "episode": 536,
+      "return": -358.0
+    },
+    {
+      "episode": 537,
+      "return": -155.0
+    },
+    {
+      "episode": 538,
+      "return": -245.0
+    },
+    {
+      "episode": 539,
+      "return": -304.0
+    },
+    {
+      "episode": 540,
+      "return": -97.0
+    },
+    {
+      "episode": 541,
+      "return": -254.0
+    },
+    {
+      "episode": 542,
+      "return": -191.0
+    },
+    {
+      "episode": 543,
+      "return": -110.0
+    },
+    {
+      "episode": 544,
+      "return": -510.0
+    },
+    {
+      "episode": 545,
+      "return": -329.0
+    },
+    {
+      "episode": 546,
+      "return": -420.0
+    },
+    {
+      "episode": 547,
+      "return": -317.0
+    },
+    {
+      "episode": 548,
+      "return": -200.0
+    },
+    {
+      "episode": 549,
+      "return": -76.0
+    },
+    {
+      "episode": 550,
+      "return": -153.0
+    },
+    {
+      "episode": 551,
+      "return": -301.0
+    },
+    {
+      "episode": 552,
+      "return": -328.0
+    },
+    {
+      "episode": 553,
+      "return": -300.0
+    },
+    {
+      "episode": 554,
+      "return": -490.0
+    },
+    {
+      "episode": 555,
+      "return": -149.0
+    },
+    {
+      "episode": 556,
+      "return": -430.0
+    },
+    {
+      "episode": 557,
+      "return": -241.0
+    },
+    {
+      "episode": 558,
+      "return": -390.0
+    },
+    {
+      "episode": 559,
+      "return": -105.0
+    },
+    {
+      "episode": 560,
+      "return": -158.0
+    },
+    {
+      "episode": 561,
+      "return": -440.0
+    },
+    {
+      "episode": 562,
+      "return": -142.0
+    },
+    {
+      "episode": 563,
+      "return": -29.0
+    },
+    {
+      "episode": 564,
+      "return": -306.0
+    },
+    {
+      "episode": 565,
+      "return": -430.0
+    },
+    {
+      "episode": 566,
+      "return": -130.0
+    },
+    {
+      "episode": 567,
+      "return": -85.0
+    },
+    {
+      "episode": 568,
+      "return": -362.0
+    },
+    {
+      "episode": 569,
+      "return": -381.0
+    },
+    {
+      "episode": 570,
+      "return": -340.0
+    },
+    {
+      "episode": 571,
+      "return": -268.0
+    },
+    {
+      "episode": 572,
+      "return": -226.0
+    },
+    {
+      "episode": 573,
+      "return": -274.0
+    },
+    {
+      "episode": 574,
+      "return": -216.0
+    },
+    {
+      "episode": 575,
+      "return": -76.0
+    },
+    {
+      "episode": 576,
+      "return": -195.0
+    },
+    {
+      "episode": 577,
+      "return": -430.0
+    },
+    {
+      "episode": 578,
+      "return": -220.0
+    },
+    {
+      "episode": 579,
+      "return": -460.0
+    },
+    {
+      "episode": 580,
+      "return": -341.0
+    },
+    {
+      "episode": 581,
+      "return": -144.0
+    },
+    {
+      "episode": 582,
+      "return": -432.0
+    },
+    {
+      "episode": 583,
+      "return": -470.0
+    },
+    {
+      "episode": 584,
+      "return": -86.0
+    },
+    {
+      "episode": 585,
+      "return": -297.0
+    },
+    {
+      "episode": 586,
+      "return": -210.0
+    },
+    {
+      "episode": 587,
+      "return": -320.0
+    },
+    {
+      "episode": 588,
+      "return": -308.0
+    },
+    {
+      "episode": 589,
+      "return": -317.0
+    },
+    {
+      "episode": 590,
+      "return": -98.0
+    },
+    {
+      "episode": 591,
+      "return": -239.0
+    },
+    {
+      "episode": 592,
+      "return": -42.0
+    },
+    {
+      "episode": 593,
+      "return": -287.0
+    },
+    {
+      "episode": 594,
+      "return": -316.0
+    },
+    {
+      "episode": 595,
+      "return": -340.0
+    },
+    {
+      "episode": 596,
+      "return": -179.0
+    },
+    {
+      "episode": 597,
+      "return": -103.0
+    },
+    {
+      "episode": 598,
+      "return": -376.0
+    },
+    {
+      "episode": 599,
+      "return": -265.0
+    },
+    {
+      "episode": 600,
+      "return": -153.0
+    },
+    {
+      "episode": 601,
+      "return": -140.0
+    },
+    {
+      "episode": 602,
+      "return": -158.0
+    },
+    {
+      "episode": 603,
+      "return": -50.0
+    },
+    {
+      "episode": 604,
+      "return": -400.0
+    },
+    {
+      "episode": 605,
+      "return": -253.0
+    },
+    {
+      "episode": 606,
+      "return": -460.0
+    },
+    {
+      "episode": 607,
+      "return": -192.0
+    },
+    {
+      "episode": 608,
+      "return": -107.0
+    },
+    {
+      "episode": 609,
+      "return": -122.0
+    },
+    {
+      "episode": 610,
+      "return": -319.0
+    },
+    {
+      "episode": 611,
+      "return": -444.0
+    },
+    {
+      "episode": 612,
+      "return": -248.0
+    },
+    {
+      "episode": 613,
+      "return": -167.0
+    },
+    {
+      "episode": 614,
+      "return": -157.0
+    },
+    {
+      "episode": 615,
+      "return": -52.0
+    },
+    {
+      "episode": 616,
+      "return": -243.0
+    },
+    {
+      "episode": 617,
+      "return": -183.0
+    },
+    {
+      "episode": 618,
+      "return": -301.0
+    },
+    {
+      "episode": 619,
+      "return": -340.0
+    },
+    {
+      "episode": 620,
+      "return": -390.0
+    },
+    {
+      "episode": 621,
+      "return": -316.0
+    },
+    {
+      "episode": 622,
+      "return": -136.0
+    },
+    {
+      "episode": 623,
+      "return": -241.0
+    },
+    {
+      "episode": 624,
+      "return": -327.0
+    },
+    {
+      "episode": 625,
+      "return": -216.0
+    },
+    {
+      "episode": 626,
+      "return": -111.0
+    },
+    {
+      "episode": 627,
+      "return": -163.0
+    },
+    {
+      "episode": 628,
+      "return": -149.0
+    },
+    {
+      "episode": 629,
+      "return": -147.0
+    },
+    {
+      "episode": 630,
+      "return": -390.0
+    },
+    {
+      "episode": 631,
+      "return": -272.0
+    },
+    {
+      "episode": 632,
+      "return": -460.0
+    },
+    {
+      "episode": 633,
+      "return": -196.0
+    },
+    {
+      "episode": 634,
+      "return": -62.0
+    },
+    {
+      "episode": 635,
+      "return": -79.0
+    },
+    {
+      "episode": 636,
+      "return": -123.0
+    },
+    {
+      "episode": 637,
+      "return": -390.0
+    },
+    {
+      "episode": 638,
+      "return": -41.0
+    },
+    {
+      "episode": 639,
+      "return": -249.0
+    },
+    {
+      "episode": 640,
+      "return": -114.0
+    },
+    {
+      "episode": 641,
+      "return": -360.0
+    },
+    {
+      "episode": 642,
+      "return": -177.0
+    },
+    {
+      "episode": 643,
+      "return": -400.0
+    },
+    {
+      "episode": 644,
+      "return": -262.0
+    },
+    {
+      "episode": 645,
+      "return": -231.0
+    },
+    {
+      "episode": 646,
+      "return": -190.0
+    },
+    {
+      "episode": 647,
+      "return": -119.0
+    },
+    {
+      "episode": 648,
+      "return": -206.0
+    },
+    {
+      "episode": 649,
+      "return": -59.0
+    },
+    {
+      "episode": 650,
+      "return": -209.0
+    },
+    {
+      "episode": 651,
+      "return": -62.0
+    },
+    {
+      "episode": 652,
+      "return": -151.0
+    },
+    {
+      "episode": 653,
+      "return": -123.0
+    },
+    {
+      "episode": 654,
+      "return": -241.0
+    },
+    {
+      "episode": 655,
+      "return": -222.0
+    },
+    {
+      "episode": 656,
+      "return": -52.0
+    },
+    {
+      "episode": 657,
+      "return": -90.0
+    },
+    {
+      "episode": 658,
+      "return": -453.0
+    },
+    {
+      "episode": 659,
+      "return": -420.0
+    },
+    {
+      "episode": 660,
+      "return": -178.0
+    },
+    {
+      "episode": 661,
+      "return": -119.0
+    },
+    {
+      "episode": 662,
+      "return": -147.0
+    },
+    {
+      "episode": 663,
+      "return": -158.0
+    },
+    {
+      "episode": 664,
+      "return": -310.0
+    },
+    {
+      "episode": 665,
+      "return": -116.0
+    },
+    {
+      "episode": 666,
+      "return": -110.0
+    },
+    {
+      "episode": 667,
+      "return": -370.0
+    },
+    {
+      "episode": 668,
+      "return": -86.0
+    },
+    {
+      "episode": 669,
+      "return": -344.0
+    },
+    {
+      "episode": 670,
+      "return": -179.0
+    },
+    {
+      "episode": 671,
+      "return": -390.0
+    },
+    {
+      "episode": 672,
+      "return": -50.0
+    },
+    {
+      "episode": 673,
+      "return": -184.0
+    },
+    {
+      "episode": 674,
+      "return": -42.0
+    },
+    {
+      "episode": 675,
+      "return": -169.0
+    },
+    {
+      "episode": 676,
+      "return": -133.0
+    },
+    {
+      "episode": 677,
+      "return": -70.0
+    },
+    {
+      "episode": 678,
+      "return": -204.0
+    },
+    {
+      "episode": 679,
+      "return": -121.0
+    },
+    {
+      "episode": 680,
+      "return": -201.0
+    },
+    {
+      "episode": 681,
+      "return": -360.0
+    },
+    {
+      "episode": 682,
+      "return": -176.0
+    },
+    {
+      "episode": 683,
+      "return": -105.0
+    },
+    {
+      "episode": 684,
+      "return": -235.0
+    },
+    {
+      "episode": 685,
+      "return": -159.0
+    },
+    {
+      "episode": 686,
+      "return": -188.0
+    },
+    {
+      "episode": 687,
+      "return": -165.0
+    },
+    {
+      "episode": 688,
+      "return": -143.0
+    },
+    {
+      "episode": 689,
+      "return": -239.0
+    },
+    {
+      "episode": 690,
+      "return": -55.0
+    },
+    {
+      "episode": 691,
+      "return": -305.0
+    },
+    {
+      "episode": 692,
+      "return": -162.0
+    },
+    {
+      "episode": 693,
+      "return": -353.0
+    },
+    {
+      "episode": 694,
+      "return": -430.0
+    },
+    {
+      "episode": 695,
+      "return": -24.0
+    },
+    {
+      "episode": 696,
+      "return": -91.0
+    },
+    {
+      "episode": 697,
+      "return": -332.0
+    },
+    {
+      "episode": 698,
+      "return": -70.0
+    },
+    {
+      "episode": 699,
+      "return": -131.0
+    },
+    {
+      "episode": 700,
+      "return": -96.0
+    },
+    {
+      "episode": 701,
+      "return": -72.0
+    },
+    {
+      "episode": 702,
+      "return": -410.0
+    },
+    {
+      "episode": 703,
+      "return": -410.0
+    },
+    {
+      "episode": 704,
+      "return": -90.0
+    },
+    {
+      "episode": 705,
+      "return": -297.0
+    },
+    {
+      "episode": 706,
+      "return": -88.0
+    },
+    {
+      "episode": 707,
+      "return": -151.0
+    },
+    {
+      "episode": 708,
+      "return": -130.0
+    },
+    {
+      "episode": 709,
+      "return": -68.0
+    },
+    {
+      "episode": 710,
+      "return": -470.0
+    },
+    {
+      "episode": 711,
+      "return": -233.0
+    },
+    {
+      "episode": 712,
+      "return": -340.0
+    },
+    {
+      "episode": 713,
+      "return": -470.0
+    },
+    {
+      "episode": 714,
+      "return": -350.0
+    },
+    {
+      "episode": 715,
+      "return": -408.0
+    },
+    {
+      "episode": 716,
+      "return": -108.0
+    },
+    {
+      "episode": 717,
+      "return": -267.0
+    },
+    {
+      "episode": 718,
+      "return": -99.0
+    },
+    {
+      "episode": 719,
+      "return": -133.0
+    },
+    {
+      "episode": 720,
+      "return": -125.0
+    },
+    {
+      "episode": 721,
+      "return": -247.0
+    },
+    {
+      "episode": 722,
+      "return": -367.0
+    },
+    {
+      "episode": 723,
+      "return": -194.0
+    },
+    {
+      "episode": 724,
+      "return": -304.0
+    },
+    {
+      "episode": 725,
+      "return": -470.0
+    },
+    {
+      "episode": 726,
+      "return": -90.0
+    },
+    {
+      "episode": 727,
+      "return": -276.0
+    },
+    {
+      "episode": 728,
+      "return": -55.0
+    },
+    {
+      "episode": 729,
+      "return": -153.0
+    },
+    {
+      "episode": 730,
+      "return": -320.0
+    },
+    {
+      "episode": 731,
+      "return": -197.0
+    },
+    {
+      "episode": 732,
+      "return": -480.0
+    },
+    {
+      "episode": 733,
+      "return": -328.0
+    },
+    {
+      "episode": 734,
+      "return": -430.0
+    },
+    {
+      "episode": 735,
+      "return": -418.0
+    },
+    {
+      "episode": 736,
+      "return": -386.0
+    },
+    {
+      "episode": 737,
+      "return": -195.0
+    },
+    {
+      "episode": 738,
+      "return": -311.0
+    },
+    {
+      "episode": 739,
+      "return": -120.0
+    },
+    {
+      "episode": 740,
+      "return": -118.0
+    },
+    {
+      "episode": 741,
+      "return": -238.0
+    },
+    {
+      "episode": 742,
+      "return": -370.0
+    },
+    {
+      "episode": 743,
+      "return": -81.0
+    },
+    {
+      "episode": 744,
+      "return": -295.0
+    },
+    {
+      "episode": 745,
+      "return": -420.0
+    },
+    {
+      "episode": 746,
+      "return": -177.0
+    },
+    {
+      "episode": 747,
+      "return": -92.0
+    },
+    {
+      "episode": 748,
+      "return": -325.0
+    },
+    {
+      "episode": 749,
+      "return": -89.0
+    },
+    {
+      "episode": 750,
+      "return": -81.0
+    },
+    {
+      "episode": 751,
+      "return": -113.0
+    },
+    {
+      "episode": 752,
+      "return": -128.0
+    },
+    {
+      "episode": 753,
+      "return": -231.0
+    },
+    {
+      "episode": 754,
+      "return": -79.0
+    },
+    {
+      "episode": 755,
+      "return": -128.0
+    },
+    {
+      "episode": 756,
+      "return": -132.0
+    },
+    {
+      "episode": 757,
+      "return": -94.0
+    },
+    {
+      "episode": 758,
+      "return": -173.0
+    },
+    {
+      "episode": 759,
+      "return": -307.0
+    },
+    {
+      "episode": 760,
+      "return": -112.0
+    },
+    {
+      "episode": 761,
+      "return": -57.0
+    },
+    {
+      "episode": 762,
+      "return": -55.0
+    },
+    {
+      "episode": 763,
+      "return": -348.0
+    },
+    {
+      "episode": 764,
+      "return": -310.0
+    },
+    {
+      "episode": 765,
+      "return": -430.0
+    },
+    {
+      "episode": 766,
+      "return": -270.0
+    },
+    {
+      "episode": 767,
+      "return": -99.0
+    },
+    {
+      "episode": 768,
+      "return": -293.0
+    },
+    {
+      "episode": 769,
+      "return": -154.0
+    },
+    {
+      "episode": 770,
+      "return": -118.0
+    },
+    {
+      "episode": 771,
+      "return": -55.0
+    },
+    {
+      "episode": 772,
+      "return": -171.0
+    },
+    {
+      "episode": 773,
+      "return": -157.0
+    },
+    {
+      "episode": 774,
+      "return": -189.0
+    },
+    {
+      "episode": 775,
+      "return": -316.0
+    },
+    {
+      "episode": 776,
+      "return": -410.0
+    },
+    {
+      "episode": 777,
+      "return": -272.0
+    },
+    {
+      "episode": 778,
+      "return": -33.0
+    },
+    {
+      "episode": 779,
+      "return": -134.0
+    },
+    {
+      "episode": 780,
+      "return": -155.0
+    },
+    {
+      "episode": 781,
+      "return": -340.0
+    },
+    {
+      "episode": 782,
+      "return": -75.0
+    },
+    {
+      "episode": 783,
+      "return": -171.0
+    },
+    {
+      "episode": 784,
+      "return": -88.0
+    },
+    {
+      "episode": 785,
+      "return": -340.0
+    },
+    {
+      "episode": 786,
+      "return": -166.0
+    },
+    {
+      "episode": 787,
+      "return": -180.0
+    },
+    {
+      "episode": 788,
+      "return": -128.0
+    },
+    {
+      "episode": 789,
+      "return": -57.0
+    },
+    {
+      "episode": 790,
+      "return": -99.0
+    },
+    {
+      "episode": 791,
+      "return": -101.0
+    },
+    {
+      "episode": 792,
+      "return": -380.0
+    },
+    {
+      "episode": 793,
+      "return": -509.0
+    },
+    {
+      "episode": 794,
+      "return": -238.0
+    },
+    {
+      "episode": 795,
+      "return": -307.0
+    },
+    {
+      "episode": 796,
+      "return": -77.0
+    },
+    {
+      "episode": 797,
+      "return": -317.0
+    },
+    {
+      "episode": 798,
+      "return": -61.0
+    },
+    {
+      "episode": 799,
+      "return": -370.0
+    },
+    {
+      "episode": 800,
+      "return": -108.0
+    },
+    {
+      "episode": 801,
+      "return": -122.0
+    },
+    {
+      "episode": 802,
+      "return": -181.0
+    },
+    {
+      "episode": 803,
+      "return": -112.0
+    },
+    {
+      "episode": 804,
+      "return": -390.0
+    },
+    {
+      "episode": 805,
+      "return": -201.0
+    },
+    {
+      "episode": 806,
+      "return": -137.0
+    },
+    {
+      "episode": 807,
+      "return": -210.0
+    },
+    {
+      "episode": 808,
+      "return": -288.0
+    },
+    {
+      "episode": 809,
+      "return": -130.0
+    },
+    {
+      "episode": 810,
+      "return": -103.0
+    },
+    {
+      "episode": 811,
+      "return": -151.0
+    },
+    {
+      "episode": 812,
+      "return": -155.0
+    },
+    {
+      "episode": 813,
+      "return": -145.0
+    },
+    {
+      "episode": 814,
+      "return": -59.0
+    },
+    {
+      "episode": 815,
+      "return": -164.0
+    },
+    {
+      "episode": 816,
+      "return": -145.0
+    },
+    {
+      "episode": 817,
+      "return": -284.0
+    },
+    {
+      "episode": 818,
+      "return": -46.0
+    },
+    {
+      "episode": 819,
+      "return": -134.0
+    },
+    {
+      "episode": 820,
+      "return": -161.0
+    },
+    {
+      "episode": 821,
+      "return": -126.0
+    },
+    {
+      "episode": 822,
+      "return": -330.0
+    },
+    {
+      "episode": 823,
+      "return": -93.0
+    },
+    {
+      "episode": 824,
+      "return": -460.0
+    },
+    {
+      "episode": 825,
+      "return": -283.0
+    },
+    {
+      "episode": 826,
+      "return": -286.0
+    },
+    {
+      "episode": 827,
+      "return": -198.0
+    },
+    {
+      "episode": 828,
+      "return": -53.0
+    },
+    {
+      "episode": 829,
+      "return": -170.0
+    },
+    {
+      "episode": 830,
+      "return": -140.0
+    },
+    {
+      "episode": 831,
+      "return": -245.0
+    },
+    {
+      "episode": 832,
+      "return": -103.0
+    },
+    {
+      "episode": 833,
+      "return": -388.0
+    },
+    {
+      "episode": 834,
+      "return": -266.0
+    },
+    {
+      "episode": 835,
+      "return": -403.0
+    },
+    {
+      "episode": 836,
+      "return": -53.0
+    },
+    {
+      "episode": 837,
+      "return": -90.0
+    },
+    {
+      "episode": 838,
+      "return": -164.0
+    },
+    {
+      "episode": 839,
+      "return": -298.0
+    },
+    {
+      "episode": 840,
+      "return": -310.0
+    },
+    {
+      "episode": 841,
+      "return": -106.0
+    },
+    {
+      "episode": 842,
+      "return": -306.0
+    },
+    {
+      "episode": 843,
+      "return": -162.0
+    },
+    {
+      "episode": 844,
+      "return": -164.0
+    },
+    {
+      "episode": 845,
+      "return": -112.0
+    },
+    {
+      "episode": 846,
+      "return": -440.0
+    },
+    {
+      "episode": 847,
+      "return": -239.0
+    },
+    {
+      "episode": 848,
+      "return": -360.0
+    },
+    {
+      "episode": 849,
+      "return": -66.0
+    },
+    {
+      "episode": 850,
+      "return": -176.0
+    },
+    {
+      "episode": 851,
+      "return": -53.0
+    },
+    {
+      "episode": 852,
+      "return": -107.0
+    },
+    {
+      "episode": 853,
+      "return": -450.0
+    },
+    {
+      "episode": 854,
+      "return": -438.0
+    },
+    {
+      "episode": 855,
+      "return": -96.0
+    },
+    {
+      "episode": 856,
+      "return": -168.0
+    },
+    {
+      "episode": 857,
+      "return": -114.0
+    },
+    {
+      "episode": 858,
+      "return": -57.0
+    },
+    {
+      "episode": 859,
+      "return": -122.0
+    },
+    {
+      "episode": 860,
+      "return": -97.0
+    },
+    {
+      "episode": 861,
+      "return": -370.0
+    },
+    {
+      "episode": 862,
+      "return": -100.0
+    },
+    {
+      "episode": 863,
+      "return": -140.0
+    },
+    {
+      "episode": 864,
+      "return": -358.0
+    },
+    {
+      "episode": 865,
+      "return": -330.0
+    },
+    {
+      "episode": 866,
+      "return": -269.0
+    },
+    {
+      "episode": 867,
+      "return": -85.0
+    },
+    {
+      "episode": 868,
+      "return": -216.0
+    },
+    {
+      "episode": 869,
+      "return": -249.0
+    },
+    {
+      "episode": 870,
+      "return": -192.0
+    },
+    {
+      "episode": 871,
+      "return": -200.0
+    },
+    {
+      "episode": 872,
+      "return": -117.0
+    },
+    {
+      "episode": 873,
+      "return": -122.0
+    },
+    {
+      "episode": 874,
+      "return": -29.0
+    },
+    {
+      "episode": 875,
+      "return": -181.0
+    },
+    {
+      "episode": 876,
+      "return": -59.0
+    },
+    {
+      "episode": 877,
+      "return": -370.0
+    },
+    {
+      "episode": 878,
+      "return": -255.0
+    },
+    {
+      "episode": 879,
+      "return": -114.0
+    },
+    {
+      "episode": 880,
+      "return": -148.0
+    },
+    {
+      "episode": 881,
+      "return": -105.0
+    },
+    {
+      "episode": 882,
+      "return": -92.0
+    },
+    {
+      "episode": 883,
+      "return": -116.0
+    },
+    {
+      "episode": 884,
+      "return": -130.0
+    },
+    {
+      "episode": 885,
+      "return": -184.0
+    },
+    {
+      "episode": 886,
+      "return": -410.0
+    },
+    {
+      "episode": 887,
+      "return": -420.0
+    },
+    {
+      "episode": 888,
+      "return": -40.0
+    },
+    {
+      "episode": 889,
+      "return": -75.0
+    },
+    {
+      "episode": 890,
+      "return": -380.0
+    },
+    {
+      "episode": 891,
+      "return": -184.0
+    },
+    {
+      "episode": 892,
+      "return": -440.0
+    },
+    {
+      "episode": 893,
+      "return": -234.0
+    },
+    {
+      "episode": 894,
+      "return": -607.0
+    },
+    {
+      "episode": 895,
+      "return": -109.0
+    },
+    {
+      "episode": 896,
+      "return": -20.0
+    },
+    {
+      "episode": 897,
+      "return": -178.0
+    },
+    {
+      "episode": 898,
+      "return": -450.0
+    },
+    {
+      "episode": 899,
+      "return": -101.0
+    },
+    {
+      "episode": 900,
+      "return": -51.0
+    },
+    {
+      "episode": 901,
+      "return": -226.0
+    },
+    {
+      "episode": 902,
+      "return": -182.0
+    },
+    {
+      "episode": 903,
+      "return": -88.0
+    },
+    {
+      "episode": 904,
+      "return": -138.0
+    },
+    {
+      "episode": 905,
+      "return": -276.0
+    },
+    {
+      "episode": 906,
+      "return": -87.0
+    },
+    {
+      "episode": 907,
+      "return": -129.0
+    },
+    {
+      "episode": 908,
+      "return": -86.0
+    },
+    {
+      "episode": 909,
+      "return": -97.0
+    },
+    {
+      "episode": 910,
+      "return": -370.0
+    },
+    {
+      "episode": 911,
+      "return": -138.0
+    },
+    {
+      "episode": 912,
+      "return": -219.0
+    },
+    {
+      "episode": 913,
+      "return": -369.0
+    },
+    {
+      "episode": 914,
+      "return": -202.0
+    },
+    {
+      "episode": 915,
+      "return": -450.0
+    },
+    {
+      "episode": 916,
+      "return": -18.0
+    },
+    {
+      "episode": 917,
+      "return": -215.0
+    },
+    {
+      "episode": 918,
+      "return": -46.0
+    },
+    {
+      "episode": 919,
+      "return": -70.0
+    },
+    {
+      "episode": 920,
+      "return": -122.0
+    },
+    {
+      "episode": 921,
+      "return": -430.0
+    },
+    {
+      "episode": 922,
+      "return": -108.0
+    },
+    {
+      "episode": 923,
+      "return": -225.0
+    },
+    {
+      "episode": 924,
+      "return": -390.0
+    },
+    {
+      "episode": 925,
+      "return": -81.0
+    },
+    {
+      "episode": 926,
+      "return": -222.0
+    },
+    {
+      "episode": 927,
+      "return": -35.0
+    },
+    {
+      "episode": 928,
+      "return": -186.0
+    },
+    {
+      "episode": 929,
+      "return": -390.0
+    },
+    {
+      "episode": 930,
+      "return": -115.0
+    },
+    {
+      "episode": 931,
+      "return": -330.0
+    },
+    {
+      "episode": 932,
+      "return": -83.0
+    },
+    {
+      "episode": 933,
+      "return": -430.0
+    },
+    {
+      "episode": 934,
+      "return": -77.0
+    },
+    {
+      "episode": 935,
+      "return": -207.0
+    },
+    {
+      "episode": 936,
+      "return": -184.0
+    },
+    {
+      "episode": 937,
+      "return": -109.0
+    },
+    {
+      "episode": 938,
+      "return": -98.0
+    },
+    {
+      "episode": 939,
+      "return": -186.0
+    },
+    {
+      "episode": 940,
+      "return": -153.0
+    },
+    {
+      "episode": 941,
+      "return": -85.0
+    },
+    {
+      "episode": 942,
+      "return": -93.0
+    },
+    {
+      "episode": 943,
+      "return": -118.0
+    },
+    {
+      "episode": 944,
+      "return": -223.0
+    },
+    {
+      "episode": 945,
+      "return": -100.0
+    },
+    {
+      "episode": 946,
+      "return": -116.0
+    },
+    {
+      "episode": 947,
+      "return": -84.0
+    },
+    {
+      "episode": 948,
+      "return": -400.0
+    },
+    {
+      "episode": 949,
+      "return": -124.0
+    },
+    {
+      "episode": 950,
+      "return": -141.0
+    },
+    {
+      "episode": 951,
+      "return": -198.0
+    },
+    {
+      "episode": 952,
+      "return": -120.0
+    },
+    {
+      "episode": 953,
+      "return": -97.0
+    },
+    {
+      "episode": 954,
+      "return": -132.0
+    },
+    {
+      "episode": 955,
+      "return": -340.0
+    },
+    {
+      "episode": 956,
+      "return": -304.0
+    },
+    {
+      "episode": 957,
+      "return": -410.0
+    },
+    {
+      "episode": 958,
+      "return": -194.0
+    },
+    {
+      "episode": 959,
+      "return": -66.0
+    },
+    {
+      "episode": 960,
+      "return": -66.0
+    },
+    {
+      "episode": 961,
+      "return": -231.0
+    },
+    {
+      "episode": 962,
+      "return": -142.0
+    },
+    {
+      "episode": 963,
+      "return": -152.0
+    },
+    {
+      "episode": 964,
+      "return": -470.0
+    },
+    {
+      "episode": 965,
+      "return": -150.0
+    },
+    {
+      "episode": 966,
+      "return": -62.0
+    },
+    {
+      "episode": 967,
+      "return": -272.0
+    },
+    {
+      "episode": 968,
+      "return": -307.0
+    },
+    {
+      "episode": 969,
+      "return": -110.0
+    },
+    {
+      "episode": 970,
+      "return": -40.0
+    },
+    {
+      "episode": 971,
+      "return": -79.0
+    },
+    {
+      "episode": 972,
+      "return": -345.0
+    },
+    {
+      "episode": 973,
+      "return": -309.0
+    },
+    {
+      "episode": 974,
+      "return": -157.0
+    },
+    {
+      "episode": 975,
+      "return": -55.0
+    },
+    {
+      "episode": 976,
+      "return": -127.0
+    },
+    {
+      "episode": 977,
+      "return": -131.0
+    },
+    {
+      "episode": 978,
+      "return": -89.0
+    },
+    {
+      "episode": 979,
+      "return": -53.0
+    },
+    {
+      "episode": 980,
+      "return": -88.0
+    },
+    {
+      "episode": 981,
+      "return": -80.0
+    },
+    {
+      "episode": 982,
+      "return": -136.0
+    },
+    {
+      "episode": 983,
+      "return": -40.0
+    },
+    {
+      "episode": 984,
+      "return": -202.0
+    },
+    {
+      "episode": 985,
+      "return": -380.0
+    },
+    {
+      "episode": 986,
+      "return": -149.0
+    },
+    {
+      "episode": 987,
+      "return": -255.0
+    },
+    {
+      "episode": 988,
+      "return": -144.0
+    },
+    {
+      "episode": 989,
+      "return": -185.0
+    },
+    {
+      "episode": 990,
+      "return": -198.0
+    },
+    {
+      "episode": 991,
+      "return": -242.0
+    },
+    {
+      "episode": 992,
+      "return": -530.0
+    },
+    {
+      "episode": 993,
+      "return": -125.0
+    },
+    {
+      "episode": 994,
+      "return": -122.0
+    },
+    {
+      "episode": 995,
+      "return": -221.0
+    },
+    {
+      "episode": 996,
+      "return": -53.0
+    },
+    {
+      "episode": 997,
+      "return": -101.0
+    },
+    {
+      "episode": 998,
+      "return": -162.0
+    },
+    {
+      "episode": 999,
+      "return": -340.0
+    },
+    {
+      "episode": 1000,
+      "return": -33.0
+    },
+    {
+      "episode": 1001,
+      "return": -94.0
+    },
+    {
+      "episode": 1002,
+      "return": -236.0
+    },
+    {
+      "episode": 1003,
+      "return": -379.0
+    },
+    {
+      "episode": 1004,
+      "return": -31.0
+    },
+    {
+      "episode": 1005,
+      "return": -110.0
+    },
+    {
+      "episode": 1006,
+      "return": -61.0
+    },
+    {
+      "episode": 1007,
+      "return": -29.0
+    },
+    {
+      "episode": 1008,
+      "return": -315.0
+    },
+    {
+      "episode": 1009,
+      "return": -44.0
+    },
+    {
+      "episode": 1010,
+      "return": -192.0
+    },
+    {
+      "episode": 1011,
+      "return": -122.0
+    },
+    {
+      "episode": 1012,
+      "return": -86.0
+    },
+    {
+      "episode": 1013,
+      "return": -333.0
+    },
+    {
+      "episode": 1014,
+      "return": -105.0
+    },
+    {
+      "episode": 1015,
+      "return": -377.0
+    },
+    {
+      "episode": 1016,
+      "return": -68.0
+    },
+    {
+      "episode": 1017,
+      "return": -20.0
+    },
+    {
+      "episode": 1018,
+      "return": -410.0
+    },
+    {
+      "episode": 1019,
+      "return": -105.0
+    },
+    {
+      "episode": 1020,
+      "return": -271.0
+    },
+    {
+      "episode": 1021,
+      "return": -157.0
+    },
+    {
+      "episode": 1022,
+      "return": -55.0
+    },
+    {
+      "episode": 1023,
+      "return": -380.0
+    },
+    {
+      "episode": 1024,
+      "return": -85.0
+    },
+    {
+      "episode": 1025,
+      "return": -108.0
+    },
+    {
+      "episode": 1026,
+      "return": -164.0
+    },
+    {
+      "episode": 1027,
+      "return": -33.0
+    },
+    {
+      "episode": 1028,
+      "return": -150.0
+    },
+    {
+      "episode": 1029,
+      "return": -258.0
+    },
+    {
+      "episode": 1030,
+      "return": -72.0
+    },
+    {
+      "episode": 1031,
+      "return": -271.0
+    },
+    {
+      "episode": 1032,
+      "return": -295.0
+    },
+    {
+      "episode": 1033,
+      "return": -179.0
+    },
+    {
+      "episode": 1034,
+      "return": -222.0
+    },
+    {
+      "episode": 1035,
+      "return": -147.0
+    },
+    {
+      "episode": 1036,
+      "return": -266.0
+    },
+    {
+      "episode": 1037,
+      "return": -131.0
+    },
+    {
+      "episode": 1038,
+      "return": -288.0
+    },
+    {
+      "episode": 1039,
+      "return": -106.0
+    },
+    {
+      "episode": 1040,
+      "return": -168.0
+    },
+    {
+      "episode": 1041,
+      "return": -81.0
+    },
+    {
+      "episode": 1042,
+      "return": -506.0
+    },
+    {
+      "episode": 1043,
+      "return": -240.0
+    },
+    {
+      "episode": 1044,
+      "return": -270.0
+    },
+    {
+      "episode": 1045,
+      "return": -92.0
+    },
+    {
+      "episode": 1046,
+      "return": -132.0
+    },
+    {
+      "episode": 1047,
+      "return": -440.0
+    },
+    {
+      "episode": 1048,
+      "return": -119.0
+    },
+    {
+      "episode": 1049,
+      "return": -227.0
+    },
+    {
+      "episode": 1050,
+      "return": -92.0
+    },
+    {
+      "episode": 1051,
+      "return": -174.0
+    },
+    {
+      "episode": 1052,
+      "return": -376.0
+    },
+    {
+      "episode": 1053,
+      "return": -111.0
+    },
+    {
+      "episode": 1054,
+      "return": -133.0
+    },
+    {
+      "episode": 1055,
+      "return": -35.0
+    },
+    {
+      "episode": 1056,
+      "return": -131.0
+    },
+    {
+      "episode": 1057,
+      "return": -162.0
+    },
+    {
+      "episode": 1058,
+      "return": -161.0
+    },
+    {
+      "episode": 1059,
+      "return": -254.0
+    },
+    {
+      "episode": 1060,
+      "return": -131.0
+    },
+    {
+      "episode": 1061,
+      "return": -107.0
+    },
+    {
+      "episode": 1062,
+      "return": -105.0
+    },
+    {
+      "episode": 1063,
+      "return": -251.0
+    },
+    {
+      "episode": 1064,
+      "return": -264.0
+    },
+    {
+      "episode": 1065,
+      "return": -138.0
+    },
+    {
+      "episode": 1066,
+      "return": -189.0
+    },
+    {
+      "episode": 1067,
+      "return": -320.0
+    },
+    {
+      "episode": 1068,
+      "return": -66.0
+    },
+    {
+      "episode": 1069,
+      "return": -400.0
+    },
+    {
+      "episode": 1070,
+      "return": -79.0
+    },
+    {
+      "episode": 1071,
+      "return": -174.0
+    },
+    {
+      "episode": 1072,
+      "return": -116.0
+    },
+    {
+      "episode": 1073,
+      "return": -199.0
+    },
+    {
+      "episode": 1074,
+      "return": -59.0
+    },
+    {
+      "episode": 1075,
+      "return": -300.0
+    },
+    {
+      "episode": 1076,
+      "return": -50.0
+    },
+    {
+      "episode": 1077,
+      "return": -86.0
+    },
+    {
+      "episode": 1078,
+      "return": -212.0
+    },
+    {
+      "episode": 1079,
+      "return": -312.0
+    },
+    {
+      "episode": 1080,
+      "return": -293.0
+    },
+    {
+      "episode": 1081,
+      "return": -193.0
+    },
+    {
+      "episode": 1082,
+      "return": -59.0
+    },
+    {
+      "episode": 1083,
+      "return": -124.0
+    },
+    {
+      "episode": 1084,
+      "return": -55.0
+    },
+    {
+      "episode": 1085,
+      "return": -221.0
+    },
+    {
+      "episode": 1086,
+      "return": -352.0
+    },
+    {
+      "episode": 1087,
+      "return": -268.0
+    },
+    {
+      "episode": 1088,
+      "return": -335.0
+    },
+    {
+      "episode": 1089,
+      "return": -112.0
+    },
+    {
+      "episode": 1090,
+      "return": -64.0
+    },
+    {
+      "episode": 1091,
+      "return": -42.0
+    },
+    {
+      "episode": 1092,
+      "return": -226.0
+    },
+    {
+      "episode": 1093,
+      "return": -40.0
+    },
+    {
+      "episode": 1094,
+      "return": -118.0
+    },
+    {
+      "episode": 1095,
+      "return": -57.0
+    },
+    {
+      "episode": 1096,
+      "return": -153.0
+    },
+    {
+      "episode": 1097,
+      "return": -7.0
+    },
+    {
+      "episode": 1098,
+      "return": -184.0
+    },
+    {
+      "episode": 1099,
+      "return": -44.0
+    },
+    {
+      "episode": 1100,
+      "return": -422.0
+    },
+    {
+      "episode": 1101,
+      "return": -193.0
+    },
+    {
+      "episode": 1102,
+      "return": -84.0
+    },
+    {
+      "episode": 1103,
+      "return": -301.0
+    },
+    {
+      "episode": 1104,
+      "return": -61.0
+    },
+    {
+      "episode": 1105,
+      "return": -46.0
+    },
+    {
+      "episode": 1106,
+      "return": -89.0
+    },
+    {
+      "episode": 1107,
+      "return": -111.0
+    },
+    {
+      "episode": 1108,
+      "return": -123.0
+    },
+    {
+      "episode": 1109,
+      "return": -118.0
+    },
+    {
+      "episode": 1110,
+      "return": -430.0
+    },
+    {
+      "episode": 1111,
+      "return": -173.0
+    },
+    {
+      "episode": 1112,
+      "return": -142.0
+    },
+    {
+      "episode": 1113,
+      "return": -66.0
+    },
+    {
+      "episode": 1114,
+      "return": -301.0
+    },
+    {
+      "episode": 1115,
+      "return": -174.0
+    },
+    {
+      "episode": 1116,
+      "return": -327.0
+    },
+    {
+      "episode": 1117,
+      "return": -141.0
+    },
+    {
+      "episode": 1118,
+      "return": -153.0
+    },
+    {
+      "episode": 1119,
+      "return": -151.0
+    },
+    {
+      "episode": 1120,
+      "return": -157.0
+    },
+    {
+      "episode": 1121,
+      "return": -77.0
+    },
+    {
+      "episode": 1122,
+      "return": -234.0
+    },
+    {
+      "episode": 1123,
+      "return": -77.0
+    },
+    {
+      "episode": 1124,
+      "return": -337.0
+    },
+    {
+      "episode": 1125,
+      "return": -77.0
+    },
+    {
+      "episode": 1126,
+      "return": -53.0
+    },
+    {
+      "episode": 1127,
+      "return": -116.0
+    },
+    {
+      "episode": 1128,
+      "return": -20.0
+    },
+    {
+      "episode": 1129,
+      "return": -442.0
+    },
+    {
+      "episode": 1130,
+      "return": -92.0
+    },
+    {
+      "episode": 1131,
+      "return": -51.0
+    },
+    {
+      "episode": 1132,
+      "return": -35.0
+    },
+    {
+      "episode": 1133,
+      "return": -142.0
+    },
+    {
+      "episode": 1134,
+      "return": -111.0
+    },
+    {
+      "episode": 1135,
+      "return": -66.0
+    },
+    {
+      "episode": 1136,
+      "return": -168.0
+    },
+    {
+      "episode": 1137,
+      "return": -155.0
+    },
+    {
+      "episode": 1138,
+      "return": -262.0
+    },
+    {
+      "episode": 1139,
+      "return": -109.0
+    },
+    {
+      "episode": 1140,
+      "return": -44.0
+    },
+    {
+      "episode": 1141,
+      "return": -130.0
+    },
+    {
+      "episode": 1142,
+      "return": -351.0
+    },
+    {
+      "episode": 1143,
+      "return": -244.0
+    },
+    {
+      "episode": 1144,
+      "return": -179.0
+    },
+    {
+      "episode": 1145,
+      "return": -179.0
+    },
+    {
+      "episode": 1146,
+      "return": -210.0
+    },
+    {
+      "episode": 1147,
+      "return": -181.0
+    },
+    {
+      "episode": 1148,
+      "return": -360.0
+    },
+    {
+      "episode": 1149,
+      "return": -183.0
+    },
+    {
+      "episode": 1150,
+      "return": -138.0
+    },
+    {
+      "episode": 1151,
+      "return": -352.0
+    },
+    {
+      "episode": 1152,
+      "return": -18.0
+    },
+    {
+      "episode": 1153,
+      "return": -51.0
+    },
+    {
+      "episode": 1154,
+      "return": -103.0
+    },
+    {
+      "episode": 1155,
+      "return": -206.0
+    },
+    {
+      "episode": 1156,
+      "return": -136.0
+    },
+    {
+      "episode": 1157,
+      "return": -46.0
+    },
+    {
+      "episode": 1158,
+      "return": -42.0
+    },
+    {
+      "episode": 1159,
+      "return": -159.0
+    },
+    {
+      "episode": 1160,
+      "return": -415.0
+    },
+    {
+      "episode": 1161,
+      "return": -181.0
+    },
+    {
+      "episode": 1162,
+      "return": -101.0
+    },
+    {
+      "episode": 1163,
+      "return": -53.0
+    },
+    {
+      "episode": 1164,
+      "return": -198.0
+    },
+    {
+      "episode": 1165,
+      "return": -97.0
+    },
+    {
+      "episode": 1166,
+      "return": -77.0
+    },
+    {
+      "episode": 1167,
+      "return": -18.0
+    },
+    {
+      "episode": 1168,
+      "return": -199.0
+    },
+    {
+      "episode": 1169,
+      "return": -225.0
+    },
+    {
+      "episode": 1170,
+      "return": -76.0
+    },
+    {
+      "episode": 1171,
+      "return": -46.0
+    },
+    {
+      "episode": 1172,
+      "return": -354.0
+    },
+    {
+      "episode": 1173,
+      "return": -40.0
+    },
+    {
+      "episode": 1174,
+      "return": -372.0
+    },
+    {
+      "episode": 1175,
+      "return": -66.0
+    },
+    {
+      "episode": 1176,
+      "return": -173.0
+    },
+    {
+      "episode": 1177,
+      "return": -325.0
+    },
+    {
+      "episode": 1178,
+      "return": -96.0
+    },
+    {
+      "episode": 1179,
+      "return": -294.0
+    },
+    {
+      "episode": 1180,
+      "return": -182.0
+    },
+    {
+      "episode": 1181,
+      "return": -64.0
+    },
+    {
+      "episode": 1182,
+      "return": -18.0
+    },
+    {
+      "episode": 1183,
+      "return": -88.0
+    },
+    {
+      "episode": 1184,
+      "return": -11.0
+    },
+    {
+      "episode": 1185,
+      "return": -83.0
+    },
+    {
+      "episode": 1186,
+      "return": -195.0
+    },
+    {
+      "episode": 1187,
+      "return": -39.0
+    },
+    {
+      "episode": 1188,
+      "return": -64.0
+    },
+    {
+      "episode": 1189,
+      "return": -89.0
+    },
+    {
+      "episode": 1190,
+      "return": -45.0
+    },
+    {
+      "episode": 1191,
+      "return": -170.0
+    },
+    {
+      "episode": 1192,
+      "return": -312.0
+    },
+    {
+      "episode": 1193,
+      "return": -48.0
+    },
+    {
+      "episode": 1194,
+      "return": -92.0
+    },
+    {
+      "episode": 1195,
+      "return": -200.0
+    },
+    {
+      "episode": 1196,
+      "return": -57.0
+    },
+    {
+      "episode": 1197,
+      "return": -136.0
+    },
+    {
+      "episode": 1198,
+      "return": -65.0
+    },
+    {
+      "episode": 1199,
+      "return": -124.0
+    },
+    {
+      "episode": 1200,
+      "return": -70.0
+    },
+    {
+      "episode": 1201,
+      "return": -64.0
+    },
+    {
+      "episode": 1202,
+      "return": -279.0
+    },
+    {
+      "episode": 1203,
+      "return": -66.0
+    },
+    {
+      "episode": 1204,
+      "return": -248.0
+    },
+    {
+      "episode": 1205,
+      "return": -99.0
+    },
+    {
+      "episode": 1206,
+      "return": -46.0
+    },
+    {
+      "episode": 1207,
+      "return": -112.0
+    },
+    {
+      "episode": 1208,
+      "return": -161.0
+    },
+    {
+      "episode": 1209,
+      "return": -55.0
+    },
+    {
+      "episode": 1210,
+      "return": -400.0
+    },
+    {
+      "episode": 1211,
+      "return": -103.0
+    },
+    {
+      "episode": 1212,
+      "return": -101.0
+    },
+    {
+      "episode": 1213,
+      "return": -77.0
+    },
+    {
+      "episode": 1214,
+      "return": -171.0
+    },
+    {
+      "episode": 1215,
+      "return": -40.0
+    },
+    {
+      "episode": 1216,
+      "return": -331.0
+    },
+    {
+      "episode": 1217,
+      "return": -399.0
+    },
+    {
+      "episode": 1218,
+      "return": -105.0
+    },
+    {
+      "episode": 1219,
+      "return": -33.0
+    },
+    {
+      "episode": 1220,
+      "return": -190.0
+    },
+    {
+      "episode": 1221,
+      "return": -72.0
+    },
+    {
+      "episode": 1222,
+      "return": -420.0
+    },
+    {
+      "episode": 1223,
+      "return": -51.0
+    },
+    {
+      "episode": 1224,
+      "return": -126.0
+    },
+    {
+      "episode": 1225,
+      "return": -160.0
+    },
+    {
+      "episode": 1226,
+      "return": -64.0
+    },
+    {
+      "episode": 1227,
+      "return": -75.0
+    },
+    {
+      "episode": 1228,
+      "return": -275.0
+    },
+    {
+      "episode": 1229,
+      "return": -83.0
+    },
+    {
+      "episode": 1230,
+      "return": -127.0
+    },
+    {
+      "episode": 1231,
+      "return": -172.0
+    },
+    {
+      "episode": 1232,
+      "return": -406.0
+    },
+    {
+      "episode": 1233,
+      "return": -84.0
+    },
+    {
+      "episode": 1234,
+      "return": -68.0
+    },
+    {
+      "episode": 1235,
+      "return": -79.0
+    },
+    {
+      "episode": 1236,
+      "return": -144.0
+    },
+    {
+      "episode": 1237,
+      "return": -203.0
+    },
+    {
+      "episode": 1238,
+      "return": -72.0
+    },
+    {
+      "episode": 1239,
+      "return": -155.0
+    },
+    {
+      "episode": 1240,
+      "return": -77.0
+    },
+    {
+      "episode": 1241,
+      "return": -125.0
+    },
+    {
+      "episode": 1242,
+      "return": -312.0
+    },
+    {
+      "episode": 1243,
+      "return": -66.0
+    },
+    {
+      "episode": 1244,
+      "return": -320.0
+    },
+    {
+      "episode": 1245,
+      "return": -94.0
+    },
+    {
+      "episode": 1246,
+      "return": -255.0
+    },
+    {
+      "episode": 1247,
+      "return": -129.0
+    },
+    {
+      "episode": 1248,
+      "return": -66.0
+    },
+    {
+      "episode": 1249,
+      "return": -97.0
+    },
+    {
+      "episode": 1250,
+      "return": -360.0
+    },
+    {
+      "episode": 1251,
+      "return": -410.0
+    },
+    {
+      "episode": 1252,
+      "return": -66.0
+    },
+    {
+      "episode": 1253,
+      "return": -221.0
+    },
+    {
+      "episode": 1254,
+      "return": -66.0
+    },
+    {
+      "episode": 1255,
+      "return": -167.0
+    },
+    {
+      "episode": 1256,
+      "return": -55.0
+    },
+    {
+      "episode": 1257,
+      "return": -99.0
+    },
+    {
+      "episode": 1258,
+      "return": -51.0
+    },
+    {
+      "episode": 1259,
+      "return": -182.0
+    },
+    {
+      "episode": 1260,
+      "return": -51.0
+    },
+    {
+      "episode": 1261,
+      "return": -33.0
+    },
+    {
+      "episode": 1262,
+      "return": -77.0
+    },
+    {
+      "episode": 1263,
+      "return": -64.0
+    },
+    {
+      "episode": 1264,
+      "return": -112.0
+    },
+    {
+      "episode": 1265,
+      "return": -40.0
+    },
+    {
+      "episode": 1266,
+      "return": -142.0
+    },
+    {
+      "episode": 1267,
+      "return": -26.0
+    },
+    {
+      "episode": 1268,
+      "return": -20.0
+    },
+    {
+      "episode": 1269,
+      "return": -29.0
+    },
+    {
+      "episode": 1270,
+      "return": -92.0
+    },
+    {
+      "episode": 1271,
+      "return": -88.0
+    },
+    {
+      "episode": 1272,
+      "return": -66.0
+    },
+    {
+      "episode": 1273,
+      "return": -81.0
+    },
+    {
+      "episode": 1274,
+      "return": -42.0
+    },
+    {
+      "episode": 1275,
+      "return": -182.0
+    },
+    {
+      "episode": 1276,
+      "return": -9.0
+    },
+    {
+      "episode": 1277,
+      "return": -128.0
+    },
+    {
+      "episode": 1278,
+      "return": -105.0
+    },
+    {
+      "episode": 1279,
+      "return": -105.0
+    },
+    {
+      "episode": 1280,
+      "return": -42.0
+    },
+    {
+      "episode": 1281,
+      "return": -66.0
+    },
+    {
+      "episode": 1282,
+      "return": -81.0
+    },
+    {
+      "episode": 1283,
+      "return": -197.0
+    },
+    {
+      "episode": 1284,
+      "return": -55.0
+    },
+    {
+      "episode": 1285,
+      "return": -194.0
+    },
+    {
+      "episode": 1286,
+      "return": -103.0
+    },
+    {
+      "episode": 1287,
+      "return": -118.0
+    },
+    {
+      "episode": 1288,
+      "return": -77.0
+    },
+    {
+      "episode": 1289,
+      "return": -35.0
+    },
+    {
+      "episode": 1290,
+      "return": -460.0
+    },
+    {
+      "episode": 1291,
+      "return": -310.0
+    },
+    {
+      "episode": 1292,
+      "return": -31.0
+    },
+    {
+      "episode": 1293,
+      "return": -101.0
+    },
+    {
+      "episode": 1294,
+      "return": -148.0
+    },
+    {
+      "episode": 1295,
+      "return": -59.0
+    },
+    {
+      "episode": 1296,
+      "return": -152.0
+    },
+    {
+      "episode": 1297,
+      "return": -158.0
+    },
+    {
+      "episode": 1298,
+      "return": -168.0
+    },
+    {
+      "episode": 1299,
+      "return": -417.0
+    },
+    {
+      "episode": 1300,
+      "return": -68.0
+    },
+    {
+      "episode": 1301,
+      "return": -37.0
+    },
+    {
+      "episode": 1302,
+      "return": 3.0
+    },
+    {
+      "episode": 1303,
+      "return": -238.0
+    },
+    {
+      "episode": 1304,
+      "return": -181.0
+    },
+    {
+      "episode": 1305,
+      "return": -24.0
+    },
+    {
+      "episode": 1306,
+      "return": -369.0
+    },
+    {
+      "episode": 1307,
+      "return": -79.0
+    },
+    {
+      "episode": 1308,
+      "return": -85.0
+    },
+    {
+      "episode": 1309,
+      "return": -95.0
+    },
+    {
+      "episode": 1310,
+      "return": -123.0
+    },
+    {
+      "episode": 1311,
+      "return": -127.0
+    },
+    {
+      "episode": 1312,
+      "return": -120.0
+    },
+    {
+      "episode": 1313,
+      "return": -101.0
+    },
+    {
+      "episode": 1314,
+      "return": -137.0
+    },
+    {
+      "episode": 1315,
+      "return": -64.0
+    },
+    {
+      "episode": 1316,
+      "return": -209.0
+    },
+    {
+      "episode": 1317,
+      "return": -46.0
+    },
+    {
+      "episode": 1318,
+      "return": -130.0
+    },
+    {
+      "episode": 1319,
+      "return": -18.0
+    },
+    {
+      "episode": 1320,
+      "return": -42.0
+    },
+    {
+      "episode": 1321,
+      "return": -174.0
+    },
+    {
+      "episode": 1322,
+      "return": -62.0
+    },
+    {
+      "episode": 1323,
+      "return": -153.0
+    },
+    {
+      "episode": 1324,
+      "return": -46.0
+    },
+    {
+      "episode": 1325,
+      "return": -59.0
+    },
+    {
+      "episode": 1326,
+      "return": -166.0
+    },
+    {
+      "episode": 1327,
+      "return": -230.0
+    },
+    {
+      "episode": 1328,
+      "return": -123.0
+    },
+    {
+      "episode": 1329,
+      "return": -110.0
+    },
+    {
+      "episode": 1330,
+      "return": -85.0
+    },
+    {
+      "episode": 1331,
+      "return": -53.0
+    },
+    {
+      "episode": 1332,
+      "return": -109.0
+    },
+    {
+      "episode": 1333,
+      "return": -64.0
+    },
+    {
+      "episode": 1334,
+      "return": -520.0
+    },
+    {
+      "episode": 1335,
+      "return": -94.0
+    },
+    {
+      "episode": 1336,
+      "return": -218.0
+    },
+    {
+      "episode": 1337,
+      "return": -97.0
+    },
+    {
+      "episode": 1338,
+      "return": -101.0
+    },
+    {
+      "episode": 1339,
+      "return": -84.0
+    },
+    {
+      "episode": 1340,
+      "return": -141.0
+    },
+    {
+      "episode": 1341,
+      "return": -111.0
+    },
+    {
+      "episode": 1342,
+      "return": -500.0
+    },
+    {
+      "episode": 1343,
+      "return": -8.0
+    },
+    {
+      "episode": 1344,
+      "return": -420.0
+    },
+    {
+      "episode": 1345,
+      "return": -236.0
+    },
+    {
+      "episode": 1346,
+      "return": -350.0
+    },
+    {
+      "episode": 1347,
+      "return": -52.0
+    },
+    {
+      "episode": 1348,
+      "return": -141.0
+    },
+    {
+      "episode": 1349,
+      "return": -205.0
+    },
+    {
+      "episode": 1350,
+      "return": -245.0
+    },
+    {
+      "episode": 1351,
+      "return": -86.0
+    },
+    {
+      "episode": 1352,
+      "return": -106.0
+    },
+    {
+      "episode": 1353,
+      "return": -257.0
+    },
+    {
+      "episode": 1354,
+      "return": -79.0
+    },
+    {
+      "episode": 1355,
+      "return": -65.0
+    },
+    {
+      "episode": 1356,
+      "return": -50.0
+    },
+    {
+      "episode": 1357,
+      "return": -142.0
+    },
+    {
+      "episode": 1358,
+      "return": -126.0
+    },
+    {
+      "episode": 1359,
+      "return": -118.0
+    },
+    {
+      "episode": 1360,
+      "return": -83.0
+    },
+    {
+      "episode": 1361,
+      "return": -81.0
+    },
+    {
+      "episode": 1362,
+      "return": -51.0
+    },
+    {
+      "episode": 1363,
+      "return": -112.0
+    },
+    {
+      "episode": 1364,
+      "return": -92.0
+    },
+    {
+      "episode": 1365,
+      "return": -101.0
+    },
+    {
+      "episode": 1366,
+      "return": -44.0
+    },
+    {
+      "episode": 1367,
+      "return": -122.0
+    },
+    {
+      "episode": 1368,
+      "return": -223.0
+    },
+    {
+      "episode": 1369,
+      "return": -18.0
+    },
+    {
+      "episode": 1370,
+      "return": -40.0
+    },
+    {
+      "episode": 1371,
+      "return": -202.0
+    },
+    {
+      "episode": 1372,
+      "return": -97.0
+    },
+    {
+      "episode": 1373,
+      "return": -350.0
+    },
+    {
+      "episode": 1374,
+      "return": -103.0
+    },
+    {
+      "episode": 1375,
+      "return": -42.0
+    },
+    {
+      "episode": 1376,
+      "return": -480.0
+    },
+    {
+      "episode": 1377,
+      "return": -234.0
+    },
+    {
+      "episode": 1378,
+      "return": -42.0
+    },
+    {
+      "episode": 1379,
+      "return": -74.0
+    },
+    {
+      "episode": 1380,
+      "return": -254.0
+    },
+    {
+      "episode": 1381,
+      "return": -53.0
+    },
+    {
+      "episode": 1382,
+      "return": -112.0
+    },
+    {
+      "episode": 1383,
+      "return": -164.0
+    },
+    {
+      "episode": 1384,
+      "return": -109.0
+    },
+    {
+      "episode": 1385,
+      "return": -31.0
+    },
+    {
+      "episode": 1386,
+      "return": -236.0
+    },
+    {
+      "episode": 1387,
+      "return": -200.0
+    },
+    {
+      "episode": 1388,
+      "return": -44.0
+    },
+    {
+      "episode": 1389,
+      "return": -197.0
+    },
+    {
+      "episode": 1390,
+      "return": -62.0
+    },
+    {
+      "episode": 1391,
+      "return": -40.0
+    },
+    {
+      "episode": 1392,
+      "return": -186.0
+    },
+    {
+      "episode": 1393,
+      "return": -77.0
+    },
+    {
+      "episode": 1394,
+      "return": -245.0
+    },
+    {
+      "episode": 1395,
+      "return": -118.0
+    },
+    {
+      "episode": 1396,
+      "return": -159.0
+    },
+    {
+      "episode": 1397,
+      "return": -107.0
+    },
+    {
+      "episode": 1398,
+      "return": -158.0
+    },
+    {
+      "episode": 1399,
+      "return": -99.0
+    },
+    {
+      "episode": 1400,
+      "return": -204.0
+    },
+    {
+      "episode": 1401,
+      "return": -31.0
+    },
+    {
+      "episode": 1402,
+      "return": -222.0
+    },
+    {
+      "episode": 1403,
+      "return": -55.0
+    },
+    {
+      "episode": 1404,
+      "return": -129.0
+    },
+    {
+      "episode": 1405,
+      "return": -42.0
+    },
+    {
+      "episode": 1406,
+      "return": -76.0
+    },
+    {
+      "episode": 1407,
+      "return": -116.0
+    },
+    {
+      "episode": 1408,
+      "return": -139.0
+    },
+    {
+      "episode": 1409,
+      "return": -44.0
+    },
+    {
+      "episode": 1410,
+      "return": -68.0
+    },
+    {
+      "episode": 1411,
+      "return": -238.0
+    },
+    {
+      "episode": 1412,
+      "return": -18.0
+    },
+    {
+      "episode": 1413,
+      "return": -78.0
+    },
+    {
+      "episode": 1414,
+      "return": -59.0
+    },
+    {
+      "episode": 1415,
+      "return": -22.0
+    },
+    {
+      "episode": 1416,
+      "return": -70.0
+    },
+    {
+      "episode": 1417,
+      "return": -141.0
+    },
+    {
+      "episode": 1418,
+      "return": -68.0
+    },
+    {
+      "episode": 1419,
+      "return": -131.0
+    },
+    {
+      "episode": 1420,
+      "return": -184.0
+    },
+    {
+      "episode": 1421,
+      "return": -210.0
+    },
+    {
+      "episode": 1422,
+      "return": -64.0
+    },
+    {
+      "episode": 1423,
+      "return": -75.0
+    },
+    {
+      "episode": 1424,
+      "return": -196.0
+    },
+    {
+      "episode": 1425,
+      "return": -258.0
+    },
+    {
+      "episode": 1426,
+      "return": -77.0
+    },
+    {
+      "episode": 1427,
+      "return": -139.0
+    },
+    {
+      "episode": 1428,
+      "return": -42.0
+    },
+    {
+      "episode": 1429,
+      "return": -306.0
+    },
+    {
+      "episode": 1430,
+      "return": -90.0
+    },
+    {
+      "episode": 1431,
+      "return": -115.0
+    },
+    {
+      "episode": 1432,
+      "return": -57.0
+    },
+    {
+      "episode": 1433,
+      "return": -42.0
+    },
+    {
+      "episode": 1434,
+      "return": -98.0
+    },
+    {
+      "episode": 1435,
+      "return": -98.0
+    },
+    {
+      "episode": 1436,
+      "return": -48.0
+    },
+    {
+      "episode": 1437,
+      "return": -82.0
+    },
+    {
+      "episode": 1438,
+      "return": -51.0
+    },
+    {
+      "episode": 1439,
+      "return": -123.0
+    },
+    {
+      "episode": 1440,
+      "return": -64.0
+    },
+    {
+      "episode": 1441,
+      "return": -98.0
+    },
+    {
+      "episode": 1442,
+      "return": -33.0
+    },
+    {
+      "episode": 1443,
+      "return": -31.0
+    },
+    {
+      "episode": 1444,
+      "return": -92.0
+    },
+    {
+      "episode": 1445,
+      "return": -68.0
+    },
+    {
+      "episode": 1446,
+      "return": -29.0
+    },
+    {
+      "episode": 1447,
+      "return": -40.0
+    },
+    {
+      "episode": 1448,
+      "return": -175.0
+    },
+    {
+      "episode": 1449,
+      "return": -116.0
+    },
+    {
+      "episode": 1450,
+      "return": -137.0
+    },
+    {
+      "episode": 1451,
+      "return": -147.0
+    },
+    {
+      "episode": 1452,
+      "return": -61.0
+    },
+    {
+      "episode": 1453,
+      "return": -51.0
+    },
+    {
+      "episode": 1454,
+      "return": -237.0
+    },
+    {
+      "episode": 1455,
+      "return": -73.0
+    },
+    {
+      "episode": 1456,
+      "return": -66.0
+    },
+    {
+      "episode": 1457,
+      "return": -350.0
+    },
+    {
+      "episode": 1458,
+      "return": -40.0
+    },
+    {
+      "episode": 1459,
+      "return": -116.0
+    },
+    {
+      "episode": 1460,
+      "return": -55.0
+    },
+    {
+      "episode": 1461,
+      "return": -390.0
+    },
+    {
+      "episode": 1462,
+      "return": -68.0
+    },
+    {
+      "episode": 1463,
+      "return": -75.0
+    },
+    {
+      "episode": 1464,
+      "return": -310.0
+    },
+    {
+      "episode": 1465,
+      "return": -62.0
+    },
+    {
+      "episode": 1466,
+      "return": -40.0
+    },
+    {
+      "episode": 1467,
+      "return": -190.0
+    },
+    {
+      "episode": 1468,
+      "return": -105.0
+    },
+    {
+      "episode": 1469,
+      "return": -66.0
+    },
+    {
+      "episode": 1470,
+      "return": -61.0
+    },
+    {
+      "episode": 1471,
+      "return": -61.0
+    },
+    {
+      "episode": 1472,
+      "return": -40.0
+    },
+    {
+      "episode": 1473,
+      "return": -24.0
+    },
+    {
+      "episode": 1474,
+      "return": -59.0
+    },
+    {
+      "episode": 1475,
+      "return": -193.0
+    },
+    {
+      "episode": 1476,
+      "return": -98.0
+    },
+    {
+      "episode": 1477,
+      "return": -107.0
+    },
+    {
+      "episode": 1478,
+      "return": -90.0
+    },
+    {
+      "episode": 1479,
+      "return": -88.0
+    },
+    {
+      "episode": 1480,
+      "return": -64.0
+    },
+    {
+      "episode": 1481,
+      "return": -103.0
+    },
+    {
+      "episode": 1482,
+      "return": -265.0
+    },
+    {
+      "episode": 1483,
+      "return": -77.0
+    },
+    {
+      "episode": 1484,
+      "return": -52.0
+    },
+    {
+      "episode": 1485,
+      "return": -124.0
+    },
+    {
+      "episode": 1486,
+      "return": -125.0
+    },
+    {
+      "episode": 1487,
+      "return": -440.0
+    },
+    {
+      "episode": 1488,
+      "return": -257.0
+    },
+    {
+      "episode": 1489,
+      "return": -53.0
+    },
+    {
+      "episode": 1490,
+      "return": -90.0
+    },
+    {
+      "episode": 1491,
+      "return": -201.0
+    },
+    {
+      "episode": 1492,
+      "return": -73.0
+    },
+    {
+      "episode": 1493,
+      "return": -108.0
+    },
+    {
+      "episode": 1494,
+      "return": -31.0
+    },
+    {
+      "episode": 1495,
+      "return": -133.0
+    },
+    {
+      "episode": 1496,
+      "return": -57.0
+    },
+    {
+      "episode": 1497,
+      "return": -55.0
+    },
+    {
+      "episode": 1498,
+      "return": -31.0
+    },
+    {
+      "episode": 1499,
+      "return": -76.0
+    },
+    {
+      "episode": 1500,
+      "return": -114.0
+    },
+    {
+      "episode": 1501,
+      "return": -44.0
+    },
+    {
+      "episode": 1502,
+      "return": -112.0
+    },
+    {
+      "episode": 1503,
+      "return": -9.0
+    },
+    {
+      "episode": 1504,
+      "return": -77.0
+    },
+    {
+      "episode": 1505,
+      "return": -101.0
+    },
+    {
+      "episode": 1506,
+      "return": -62.0
+    },
+    {
+      "episode": 1507,
+      "return": -178.0
+    },
+    {
+      "episode": 1508,
+      "return": -53.0
+    },
+    {
+      "episode": 1509,
+      "return": -94.0
+    },
+    {
+      "episode": 1510,
+      "return": -77.0
+    },
+    {
+      "episode": 1511,
+      "return": -101.0
+    },
+    {
+      "episode": 1512,
+      "return": -158.0
+    },
+    {
+      "episode": 1513,
+      "return": -53.0
+    },
+    {
+      "episode": 1514,
+      "return": -92.0
+    },
+    {
+      "episode": 1515,
+      "return": -53.0
+    },
+    {
+      "episode": 1516,
+      "return": -490.0
+    },
+    {
+      "episode": 1517,
+      "return": -166.0
+    },
+    {
+      "episode": 1518,
+      "return": -48.0
+    },
+    {
+      "episode": 1519,
+      "return": -29.0
+    },
+    {
+      "episode": 1520,
+      "return": -140.0
+    },
+    {
+      "episode": 1521,
+      "return": -66.0
+    },
+    {
+      "episode": 1522,
+      "return": -125.0
+    },
+    {
+      "episode": 1523,
+      "return": -181.0
+    },
+    {
+      "episode": 1524,
+      "return": -79.0
+    },
+    {
+      "episode": 1525,
+      "return": -55.0
+    },
+    {
+      "episode": 1526,
+      "return": -176.0
+    },
+    {
+      "episode": 1527,
+      "return": -400.0
+    },
+    {
+      "episode": 1528,
+      "return": -92.0
+    },
+    {
+      "episode": 1529,
+      "return": -57.0
+    },
+    {
+      "episode": 1530,
+      "return": -400.0
+    },
+    {
+      "episode": 1531,
+      "return": -53.0
+    },
+    {
+      "episode": 1532,
+      "return": -53.0
+    },
+    {
+      "episode": 1533,
+      "return": -53.0
+    },
+    {
+      "episode": 1534,
+      "return": -250.0
+    },
+    {
+      "episode": 1535,
+      "return": -169.0
+    },
+    {
+      "episode": 1536,
+      "return": -151.0
+    },
+    {
+      "episode": 1537,
+      "return": -42.0
+    },
+    {
+      "episode": 1538,
+      "return": -200.0
+    },
+    {
+      "episode": 1539,
+      "return": -81.0
+    },
+    {
+      "episode": 1540,
+      "return": -92.0
+    },
+    {
+      "episode": 1541,
+      "return": -31.0
+    },
+    {
+      "episode": 1542,
+      "return": -66.0
+    },
+    {
+      "episode": 1543,
+      "return": -100.0
+    },
+    {
+      "episode": 1544,
+      "return": -53.0
+    },
+    {
+      "episode": 1545,
+      "return": -138.0
+    },
+    {
+      "episode": 1546,
+      "return": -81.0
+    },
+    {
+      "episode": 1547,
+      "return": -7.0
+    },
+    {
+      "episode": 1548,
+      "return": -48.0
+    },
+    {
+      "episode": 1549,
+      "return": -112.0
+    },
+    {
+      "episode": 1550,
+      "return": -101.0
+    },
+    {
+      "episode": 1551,
+      "return": -33.0
+    },
+    {
+      "episode": 1552,
+      "return": -18.0
+    },
+    {
+      "episode": 1553,
+      "return": -134.0
+    },
+    {
+      "episode": 1554,
+      "return": -155.0
+    },
+    {
+      "episode": 1555,
+      "return": -75.0
+    },
+    {
+      "episode": 1556,
+      "return": -55.0
+    },
+    {
+      "episode": 1557,
+      "return": -31.0
+    },
+    {
+      "episode": 1558,
+      "return": -53.0
+    },
+    {
+      "episode": 1559,
+      "return": -77.0
+    },
+    {
+      "episode": 1560,
+      "return": -64.0
+    },
+    {
+      "episode": 1561,
+      "return": -44.0
+    },
+    {
+      "episode": 1562,
+      "return": -122.0
+    },
+    {
+      "episode": 1563,
+      "return": -40.0
+    },
+    {
+      "episode": 1564,
+      "return": -400.0
+    },
+    {
+      "episode": 1565,
+      "return": -9.0
+    },
+    {
+      "episode": 1566,
+      "return": -184.0
+    },
+    {
+      "episode": 1567,
+      "return": -91.0
+    },
+    {
+      "episode": 1568,
+      "return": -77.0
+    },
+    {
+      "episode": 1569,
+      "return": -148.0
+    },
+    {
+      "episode": 1570,
+      "return": -131.0
+    },
+    {
+      "episode": 1571,
+      "return": -370.0
+    },
+    {
+      "episode": 1572,
+      "return": -37.0
+    },
+    {
+      "episode": 1573,
+      "return": -72.0
+    },
+    {
+      "episode": 1574,
+      "return": -70.0
+    },
+    {
+      "episode": 1575,
+      "return": -162.0
+    },
+    {
+      "episode": 1576,
+      "return": -77.0
+    },
+    {
+      "episode": 1577,
+      "return": -29.0
+    },
+    {
+      "episode": 1578,
+      "return": -29.0
+    },
+    {
+      "episode": 1579,
+      "return": -214.0
+    },
+    {
+      "episode": 1580,
+      "return": -120.0
+    },
+    {
+      "episode": 1581,
+      "return": -18.0
+    },
+    {
+      "episode": 1582,
+      "return": -410.0
+    },
+    {
+      "episode": 1583,
+      "return": -40.0
+    },
+    {
+      "episode": 1584,
+      "return": -123.0
+    },
+    {
+      "episode": 1585,
+      "return": -75.0
+    },
+    {
+      "episode": 1586,
+      "return": -162.0
+    },
+    {
+      "episode": 1587,
+      "return": -42.0
+    },
+    {
+      "episode": 1588,
+      "return": -57.0
+    },
+    {
+      "episode": 1589,
+      "return": -33.0
+    },
+    {
+      "episode": 1590,
+      "return": -44.0
+    },
+    {
+      "episode": 1591,
+      "return": -55.0
+    },
+    {
+      "episode": 1592,
+      "return": -40.0
+    },
+    {
+      "episode": 1593,
+      "return": -79.0
+    },
+    {
+      "episode": 1594,
+      "return": -18.0
+    },
+    {
+      "episode": 1595,
+      "return": -72.0
+    },
+    {
+      "episode": 1596,
+      "return": -13.0
+    },
+    {
+      "episode": 1597,
+      "return": -72.0
+    },
+    {
+      "episode": 1598,
+      "return": -72.0
+    },
+    {
+      "episode": 1599,
+      "return": -195.0
+    },
+    {
+      "episode": 1600,
+      "return": -57.0
+    },
+    {
+      "episode": 1601,
+      "return": -81.0
+    },
+    {
+      "episode": 1602,
+      "return": -50.0
+    },
+    {
+      "episode": 1603,
+      "return": -42.0
+    },
+    {
+      "episode": 1604,
+      "return": -39.0
+    },
+    {
+      "episode": 1605,
+      "return": -96.0
+    },
+    {
+      "episode": 1606,
+      "return": -44.0
+    },
+    {
+      "episode": 1607,
+      "return": -165.0
+    },
+    {
+      "episode": 1608,
+      "return": -44.0
+    },
+    {
+      "episode": 1609,
+      "return": -90.0
+    },
+    {
+      "episode": 1610,
+      "return": -53.0
+    },
+    {
+      "episode": 1611,
+      "return": -460.0
+    },
+    {
+      "episode": 1612,
+      "return": -31.0
+    },
+    {
+      "episode": 1613,
+      "return": -42.0
+    },
+    {
+      "episode": 1614,
+      "return": -107.0
+    },
+    {
+      "episode": 1615,
+      "return": -175.0
+    },
+    {
+      "episode": 1616,
+      "return": -42.0
+    },
+    {
+      "episode": 1617,
+      "return": -72.0
+    },
+    {
+      "episode": 1618,
+      "return": -66.0
+    },
+    {
+      "episode": 1619,
+      "return": -57.0
+    },
+    {
+      "episode": 1620,
+      "return": -197.0
+    },
+    {
+      "episode": 1621,
+      "return": -40.0
+    },
+    {
+      "episode": 1622,
+      "return": -64.0
+    },
+    {
+      "episode": 1623,
+      "return": -40.0
+    },
+    {
+      "episode": 1624,
+      "return": -95.0
+    },
+    {
+      "episode": 1625,
+      "return": -29.0
+    },
+    {
+      "episode": 1626,
+      "return": -9.0
+    },
+    {
+      "episode": 1627,
+      "return": -55.0
+    },
+    {
+      "episode": 1628,
+      "return": -164.0
+    },
+    {
+      "episode": 1629,
+      "return": -77.0
+    },
+    {
+      "episode": 1630,
+      "return": -73.0
+    },
+    {
+      "episode": 1631,
+      "return": -320.0
+    },
+    {
+      "episode": 1632,
+      "return": -40.0
+    },
+    {
+      "episode": 1633,
+      "return": -187.0
+    },
+    {
+      "episode": 1634,
+      "return": -123.0
+    },
+    {
+      "episode": 1635,
+      "return": -124.0
+    },
+    {
+      "episode": 1636,
+      "return": -46.0
+    },
+    {
+      "episode": 1637,
+      "return": -70.0
+    },
+    {
+      "episode": 1638,
+      "return": -99.0
+    },
+    {
+      "episode": 1639,
+      "return": -77.0
+    },
+    {
+      "episode": 1640,
+      "return": -90.0
+    },
+    {
+      "episode": 1641,
+      "return": -149.0
+    },
+    {
+      "episode": 1642,
+      "return": -134.0
+    },
+    {
+      "episode": 1643,
+      "return": -81.0
+    },
+    {
+      "episode": 1644,
+      "return": -42.0
+    },
+    {
+      "episode": 1645,
+      "return": -99.0
+    },
+    {
+      "episode": 1646,
+      "return": -366.0
+    },
+    {
+      "episode": 1647,
+      "return": -29.0
+    },
+    {
+      "episode": 1648,
+      "return": -68.0
+    },
+    {
+      "episode": 1649,
+      "return": -77.0
+    },
+    {
+      "episode": 1650,
+      "return": -171.0
+    },
+    {
+      "episode": 1651,
+      "return": -42.0
+    },
+    {
+      "episode": 1652,
+      "return": -170.0
+    },
+    {
+      "episode": 1653,
+      "return": -88.0
+    },
+    {
+      "episode": 1654,
+      "return": -65.0
+    },
+    {
+      "episode": 1655,
+      "return": -94.0
+    },
+    {
+      "episode": 1656,
+      "return": -255.0
+    },
+    {
+      "episode": 1657,
+      "return": -31.0
+    },
+    {
+      "episode": 1658,
+      "return": -103.0
+    },
+    {
+      "episode": 1659,
+      "return": -29.0
+    },
+    {
+      "episode": 1660,
+      "return": -246.0
+    },
+    {
+      "episode": 1661,
+      "return": -79.0
+    },
+    {
+      "episode": 1662,
+      "return": -29.0
+    },
+    {
+      "episode": 1663,
+      "return": -186.0
+    },
+    {
+      "episode": 1664,
+      "return": -29.0
+    },
+    {
+      "episode": 1665,
+      "return": -18.0
+    },
+    {
+      "episode": 1666,
+      "return": -131.0
+    },
+    {
+      "episode": 1667,
+      "return": -42.0
+    },
+    {
+      "episode": 1668,
+      "return": -124.0
+    },
+    {
+      "episode": 1669,
+      "return": -161.0
+    },
+    {
+      "episode": 1670,
+      "return": -94.0
+    },
+    {
+      "episode": 1671,
+      "return": -29.0
+    },
+    {
+      "episode": 1672,
+      "return": -42.0
+    },
+    {
+      "episode": 1673,
+      "return": -64.0
+    },
+    {
+      "episode": 1674,
+      "return": -42.0
+    },
+    {
+      "episode": 1675,
+      "return": -151.0
+    },
+    {
+      "episode": 1676,
+      "return": -35.0
+    },
+    {
+      "episode": 1677,
+      "return": -42.0
+    },
+    {
+      "episode": 1678,
+      "return": -77.0
+    },
+    {
+      "episode": 1679,
+      "return": -59.0
+    },
+    {
+      "episode": 1680,
+      "return": -64.0
+    },
+    {
+      "episode": 1681,
+      "return": -75.0
+    },
+    {
+      "episode": 1682,
+      "return": -121.0
+    },
+    {
+      "episode": 1683,
+      "return": -64.0
+    },
+    {
+      "episode": 1684,
+      "return": -72.0
+    },
+    {
+      "episode": 1685,
+      "return": -77.0
+    },
+    {
+      "episode": 1686,
+      "return": -79.0
+    },
+    {
+      "episode": 1687,
+      "return": -148.0
+    },
+    {
+      "episode": 1688,
+      "return": -55.0
+    },
+    {
+      "episode": 1689,
+      "return": -88.0
+    },
+    {
+      "episode": 1690,
+      "return": -131.0
+    },
+    {
+      "episode": 1691,
+      "return": -59.0
+    },
+    {
+      "episode": 1692,
+      "return": -360.0
+    },
+    {
+      "episode": 1693,
+      "return": -40.0
+    },
+    {
+      "episode": 1694,
+      "return": -79.0
+    },
+    {
+      "episode": 1695,
+      "return": -20.0
+    },
+    {
+      "episode": 1696,
+      "return": -188.0
+    },
+    {
+      "episode": 1697,
+      "return": -51.0
+    },
+    {
+      "episode": 1698,
+      "return": -42.0
+    },
+    {
+      "episode": 1699,
+      "return": -22.0
+    },
+    {
+      "episode": 1700,
+      "return": -42.0
+    },
+    {
+      "episode": 1701,
+      "return": -9.0
+    },
+    {
+      "episode": 1702,
+      "return": -134.0
+    },
+    {
+      "episode": 1703,
+      "return": -94.0
+    },
+    {
+      "episode": 1704,
+      "return": -129.0
+    },
+    {
+      "episode": 1705,
+      "return": -31.0
+    },
+    {
+      "episode": 1706,
+      "return": -9.0
+    },
+    {
+      "episode": 1707,
+      "return": -120.0
+    },
+    {
+      "episode": 1708,
+      "return": -99.0
+    },
+    {
+      "episode": 1709,
+      "return": -29.0
+    },
+    {
+      "episode": 1710,
+      "return": -68.0
+    },
+    {
+      "episode": 1711,
+      "return": -66.0
+    },
+    {
+      "episode": 1712,
+      "return": -42.0
+    },
+    {
+      "episode": 1713,
+      "return": -129.0
+    },
+    {
+      "episode": 1714,
+      "return": -270.0
+    },
+    {
+      "episode": 1715,
+      "return": -400.0
+    },
+    {
+      "episode": 1716,
+      "return": -85.0
+    },
+    {
+      "episode": 1717,
+      "return": -20.0
+    },
+    {
+      "episode": 1718,
+      "return": -107.0
+    },
+    {
+      "episode": 1719,
+      "return": -18.0
+    },
+    {
+      "episode": 1720,
+      "return": -84.0
+    },
+    {
+      "episode": 1721,
+      "return": -33.0
+    },
+    {
+      "episode": 1722,
+      "return": -162.0
+    },
+    {
+      "episode": 1723,
+      "return": -134.0
+    },
+    {
+      "episode": 1724,
+      "return": -44.0
+    },
+    {
+      "episode": 1725,
+      "return": -90.0
+    },
+    {
+      "episode": 1726,
+      "return": 66.0
+    },
+    {
+      "episode": 1727,
+      "return": -51.0
+    },
+    {
+      "episode": 1728,
+      "return": -29.0
+    },
+    {
+      "episode": 1729,
+      "return": -310.0
+    },
+    {
+      "episode": 1730,
+      "return": -288.0
+    },
+    {
+      "episode": 1731,
+      "return": -55.0
+    },
+    {
+      "episode": 1732,
+      "return": -155.0
+    },
+    {
+      "episode": 1733,
+      "return": -79.0
+    },
+    {
+      "episode": 1734,
+      "return": -53.0
+    },
+    {
+      "episode": 1735,
+      "return": -9.0
+    },
+    {
+      "episode": 1736,
+      "return": -77.0
+    },
+    {
+      "episode": 1737,
+      "return": -18.0
+    },
+    {
+      "episode": 1738,
+      "return": -84.0
+    },
+    {
+      "episode": 1739,
+      "return": -203.0
+    },
+    {
+      "episode": 1740,
+      "return": -7.0
+    },
+    {
+      "episode": 1741,
+      "return": -44.0
+    },
+    {
+      "episode": 1742,
+      "return": -163.0
+    },
+    {
+      "episode": 1743,
+      "return": -55.0
+    },
+    {
+      "episode": 1744,
+      "return": -42.0
+    },
+    {
+      "episode": 1745,
+      "return": -77.0
+    },
+    {
+      "episode": 1746,
+      "return": -29.0
+    },
+    {
+      "episode": 1747,
+      "return": -18.0
+    },
+    {
+      "episode": 1748,
+      "return": -86.0
+    },
+    {
+      "episode": 1749,
+      "return": -62.0
+    },
+    {
+      "episode": 1750,
+      "return": -206.0
+    },
+    {
+      "episode": 1751,
+      "return": -79.0
+    },
+    {
+      "episode": 1752,
+      "return": -59.0
+    },
+    {
+      "episode": 1753,
+      "return": -20.0
+    },
+    {
+      "episode": 1754,
+      "return": -42.0
+    },
+    {
+      "episode": 1755,
+      "return": -89.0
+    },
+    {
+      "episode": 1756,
+      "return": -103.0
+    },
+    {
+      "episode": 1757,
+      "return": -379.0
+    },
+    {
+      "episode": 1758,
+      "return": -90.0
+    },
+    {
+      "episode": 1759,
+      "return": -44.0
+    },
+    {
+      "episode": 1760,
+      "return": -88.0
+    },
+    {
+      "episode": 1761,
+      "return": -64.0
+    },
+    {
+      "episode": 1762,
+      "return": -113.0
+    },
+    {
+      "episode": 1763,
+      "return": -50.0
+    },
+    {
+      "episode": 1764,
+      "return": -91.0
+    },
+    {
+      "episode": 1765,
+      "return": -29.0
+    },
+    {
+      "episode": 1766,
+      "return": -295.0
+    },
+    {
+      "episode": 1767,
+      "return": -390.0
+    },
+    {
+      "episode": 1768,
+      "return": -53.0
+    },
+    {
+      "episode": 1769,
+      "return": -117.0
+    },
+    {
+      "episode": 1770,
+      "return": -108.0
+    },
+    {
+      "episode": 1771,
+      "return": -51.0
+    },
+    {
+      "episode": 1772,
+      "return": -22.0
+    },
+    {
+      "episode": 1773,
+      "return": -77.0
+    },
+    {
+      "episode": 1774,
+      "return": -53.0
+    },
+    {
+      "episode": 1775,
+      "return": -51.0
+    },
+    {
+      "episode": 1776,
+      "return": -59.0
+    },
+    {
+      "episode": 1777,
+      "return": -101.0
+    },
+    {
+      "episode": 1778,
+      "return": -48.0
+    },
+    {
+      "episode": 1779,
+      "return": -18.0
+    },
+    {
+      "episode": 1780,
+      "return": -109.0
+    },
+    {
+      "episode": 1781,
+      "return": -33.0
+    },
+    {
+      "episode": 1782,
+      "return": -48.0
+    },
+    {
+      "episode": 1783,
+      "return": -420.0
+    },
+    {
+      "episode": 1784,
+      "return": -44.0
+    },
+    {
+      "episode": 1785,
+      "return": -81.0
+    },
+    {
+      "episode": 1786,
+      "return": -51.0
+    },
+    {
+      "episode": 1787,
+      "return": -163.0
+    },
+    {
+      "episode": 1788,
+      "return": -172.0
+    },
+    {
+      "episode": 1789,
+      "return": -416.0
+    },
+    {
+      "episode": 1790,
+      "return": -22.0
+    },
+    {
+      "episode": 1791,
+      "return": -51.0
+    },
+    {
+      "episode": 1792,
+      "return": -108.0
+    },
+    {
+      "episode": 1793,
+      "return": -40.0
+    },
+    {
+      "episode": 1794,
+      "return": -40.0
+    },
+    {
+      "episode": 1795,
+      "return": -75.0
+    },
+    {
+      "episode": 1796,
+      "return": -366.0
+    },
+    {
+      "episode": 1797,
+      "return": -87.0
+    },
+    {
+      "episode": 1798,
+      "return": -40.0
+    },
+    {
+      "episode": 1799,
+      "return": -140.0
+    },
+    {
+      "episode": 1800,
+      "return": -42.0
+    },
+    {
+      "episode": 1801,
+      "return": -68.0
+    },
+    {
+      "episode": 1802,
+      "return": -44.0
+    },
+    {
+      "episode": 1803,
+      "return": -20.0
+    },
+    {
+      "episode": 1804,
+      "return": -79.0
+    },
+    {
+      "episode": 1805,
+      "return": -30.0
+    },
+    {
+      "episode": 1806,
+      "return": -31.0
+    },
+    {
+      "episode": 1807,
+      "return": -120.0
+    },
+    {
+      "episode": 1808,
+      "return": -29.0
+    },
+    {
+      "episode": 1809,
+      "return": -53.0
+    },
+    {
+      "episode": 1810,
+      "return": -116.0
+    },
+    {
+      "episode": 1811,
+      "return": -50.0
+    },
+    {
+      "episode": 1812,
+      "return": -33.0
+    },
+    {
+      "episode": 1813,
+      "return": -57.0
+    },
+    {
+      "episode": 1814,
+      "return": -320.0
+    },
+    {
+      "episode": 1815,
+      "return": -18.0
+    },
+    {
+      "episode": 1816,
+      "return": -214.0
+    },
+    {
+      "episode": 1817,
+      "return": -66.0
+    },
+    {
+      "episode": 1818,
+      "return": -15.0
+    },
+    {
+      "episode": 1819,
+      "return": -116.0
+    },
+    {
+      "episode": 1820,
+      "return": -95.0
+    },
+    {
+      "episode": 1821,
+      "return": -53.0
+    },
+    {
+      "episode": 1822,
+      "return": -106.0
+    },
+    {
+      "episode": 1823,
+      "return": -46.0
+    },
+    {
+      "episode": 1824,
+      "return": -167.0
+    },
+    {
+      "episode": 1825,
+      "return": -62.0
+    },
+    {
+      "episode": 1826,
+      "return": -416.0
+    },
+    {
+      "episode": 1827,
+      "return": -157.0
+    },
+    {
+      "episode": 1828,
+      "return": -101.0
+    },
+    {
+      "episode": 1829,
+      "return": -51.0
+    },
+    {
+      "episode": 1830,
+      "return": -18.0
+    },
+    {
+      "episode": 1831,
+      "return": -79.0
+    },
+    {
+      "episode": 1832,
+      "return": -40.0
+    },
+    {
+      "episode": 1833,
+      "return": -29.0
+    },
+    {
+      "episode": 1834,
+      "return": -81.0
+    },
+    {
+      "episode": 1835,
+      "return": -59.0
+    },
+    {
+      "episode": 1836,
+      "return": -83.0
+    },
+    {
+      "episode": 1837,
+      "return": -69.0
+    },
+    {
+      "episode": 1838,
+      "return": -83.0
+    },
+    {
+      "episode": 1839,
+      "return": -40.0
+    },
+    {
+      "episode": 1840,
+      "return": -102.0
+    },
+    {
+      "episode": 1841,
+      "return": -81.0
+    },
+    {
+      "episode": 1842,
+      "return": -9.0
+    },
+    {
+      "episode": 1843,
+      "return": -44.0
+    },
+    {
+      "episode": 1844,
+      "return": -57.0
+    },
+    {
+      "episode": 1845,
+      "return": -7.0
+    },
+    {
+      "episode": 1846,
+      "return": -96.0
+    },
+    {
+      "episode": 1847,
+      "return": -62.0
+    },
+    {
+      "episode": 1848,
+      "return": -101.0
+    },
+    {
+      "episode": 1849,
+      "return": -53.0
+    },
+    {
+      "episode": 1850,
+      "return": -31.0
+    },
+    {
+      "episode": 1851,
+      "return": -40.0
+    },
+    {
+      "episode": 1852,
+      "return": -66.0
+    },
+    {
+      "episode": 1853,
+      "return": -29.0
+    },
+    {
+      "episode": 1854,
+      "return": -91.0
+    },
+    {
+      "episode": 1855,
+      "return": -88.0
+    },
+    {
+      "episode": 1856,
+      "return": -20.0
+    },
+    {
+      "episode": 1857,
+      "return": -84.0
+    },
+    {
+      "episode": 1858,
+      "return": -51.0
+    },
+    {
+      "episode": 1859,
+      "return": -44.0
+    },
+    {
+      "episode": 1860,
+      "return": -148.0
+    },
+    {
+      "episode": 1861,
+      "return": -151.0
+    },
+    {
+      "episode": 1862,
+      "return": -152.0
+    },
+    {
+      "episode": 1863,
+      "return": -169.0
+    },
+    {
+      "episode": 1864,
+      "return": -90.0
+    },
+    {
+      "episode": 1865,
+      "return": -120.0
+    },
+    {
+      "episode": 1866,
+      "return": -171.0
+    },
+    {
+      "episode": 1867,
+      "return": -33.0
+    },
+    {
+      "episode": 1868,
+      "return": -138.0
+    },
+    {
+      "episode": 1869,
+      "return": -64.0
+    },
+    {
+      "episode": 1870,
+      "return": -66.0
+    },
+    {
+      "episode": 1871,
+      "return": -170.0
+    },
+    {
+      "episode": 1872,
+      "return": -96.0
+    },
+    {
+      "episode": 1873,
+      "return": -64.0
+    },
+    {
+      "episode": 1874,
+      "return": -18.0
+    },
+    {
+      "episode": 1875,
+      "return": -33.0
+    },
+    {
+      "episode": 1876,
+      "return": -61.0
+    },
+    {
+      "episode": 1877,
+      "return": -33.0
+    },
+    {
+      "episode": 1878,
+      "return": -51.0
+    },
+    {
+      "episode": 1879,
+      "return": -90.0
+    },
+    {
+      "episode": 1880,
+      "return": -31.0
+    },
+    {
+      "episode": 1881,
+      "return": -40.0
+    },
+    {
+      "episode": 1882,
+      "return": -370.0
+    },
+    {
+      "episode": 1883,
+      "return": -40.0
+    },
+    {
+      "episode": 1884,
+      "return": -18.0
+    },
+    {
+      "episode": 1885,
+      "return": -68.0
+    },
+    {
+      "episode": 1886,
+      "return": -73.0
+    },
+    {
+      "episode": 1887,
+      "return": -64.0
+    },
+    {
+      "episode": 1888,
+      "return": -40.0
+    },
+    {
+      "episode": 1889,
+      "return": -9.0
+    },
+    {
+      "episode": 1890,
+      "return": -99.0
+    },
+    {
+      "episode": 1891,
+      "return": -50.0
+    },
+    {
+      "episode": 1892,
+      "return": -172.0
+    },
+    {
+      "episode": 1893,
+      "return": -9.0
+    },
+    {
+      "episode": 1894,
+      "return": -18.0
+    },
+    {
+      "episode": 1895,
+      "return": -66.0
+    },
+    {
+      "episode": 1896,
+      "return": -7.0
+    },
+    {
+      "episode": 1897,
+      "return": -29.0
+    },
+    {
+      "episode": 1898,
+      "return": -51.0
+    },
+    {
+      "episode": 1899,
+      "return": -162.0
+    },
+    {
+      "episode": 1900,
+      "return": -7.0
+    },
+    {
+      "episode": 1901,
+      "return": -24.0
+    },
+    {
+      "episode": 1902,
+      "return": -90.0
+    },
+    {
+      "episode": 1903,
+      "return": -29.0
+    },
+    {
+      "episode": 1904,
+      "return": -273.0
+    },
+    {
+      "episode": 1905,
+      "return": -62.0
+    },
+    {
+      "episode": 1906,
+      "return": -42.0
+    },
+    {
+      "episode": 1907,
+      "return": -31.0
+    },
+    {
+      "episode": 1908,
+      "return": -64.0
+    },
+    {
+      "episode": 1909,
+      "return": -44.0
+    },
+    {
+      "episode": 1910,
+      "return": -22.0
+    },
+    {
+      "episode": 1911,
+      "return": -209.0
+    },
+    {
+      "episode": 1912,
+      "return": -95.0
+    },
+    {
+      "episode": 1913,
+      "return": -51.0
+    },
+    {
+      "episode": 1914,
+      "return": -123.0
+    },
+    {
+      "episode": 1915,
+      "return": -33.0
+    },
+    {
+      "episode": 1916,
+      "return": -35.0
+    },
+    {
+      "episode": 1917,
+      "return": -72.0
+    },
+    {
+      "episode": 1918,
+      "return": -74.0
+    },
+    {
+      "episode": 1919,
+      "return": -64.0
+    },
+    {
+      "episode": 1920,
+      "return": -55.0
+    },
+    {
+      "episode": 1921,
+      "return": -70.0
+    },
+    {
+      "episode": 1922,
+      "return": -39.0
+    },
+    {
+      "episode": 1923,
+      "return": -146.0
+    },
+    {
+      "episode": 1924,
+      "return": -31.0
+    },
+    {
+      "episode": 1925,
+      "return": -33.0
+    },
+    {
+      "episode": 1926,
+      "return": -123.0
+    },
+    {
+      "episode": 1927,
+      "return": -7.0
+    },
+    {
+      "episode": 1928,
+      "return": -40.0
+    },
+    {
+      "episode": 1929,
+      "return": -44.0
+    },
+    {
+      "episode": 1930,
+      "return": -73.0
+    },
+    {
+      "episode": 1931,
+      "return": -20.0
+    },
+    {
+      "episode": 1932,
+      "return": -101.0
+    },
+    {
+      "episode": 1933,
+      "return": -44.0
+    },
+    {
+      "episode": 1934,
+      "return": -101.0
+    },
+    {
+      "episode": 1935,
+      "return": -121.0
+    },
+    {
+      "episode": 1936,
+      "return": -29.0
+    },
+    {
+      "episode": 1937,
+      "return": -31.0
+    },
+    {
+      "episode": 1938,
+      "return": -29.0
+    },
+    {
+      "episode": 1939,
+      "return": -77.0
+    },
+    {
+      "episode": 1940,
+      "return": -110.0
+    },
+    {
+      "episode": 1941,
+      "return": -63.0
+    },
+    {
+      "episode": 1942,
+      "return": -55.0
+    },
+    {
+      "episode": 1943,
+      "return": -77.0
+    },
+    {
+      "episode": 1944,
+      "return": -109.0
+    },
+    {
+      "episode": 1945,
+      "return": -18.0
+    },
+    {
+      "episode": 1946,
+      "return": -44.0
+    },
+    {
+      "episode": 1947,
+      "return": -88.0
+    },
+    {
+      "episode": 1948,
+      "return": -20.0
+    },
+    {
+      "episode": 1949,
+      "return": -62.0
+    },
+    {
+      "episode": 1950,
+      "return": -31.0
+    },
+    {
+      "episode": 1951,
+      "return": -11.0
+    },
+    {
+      "episode": 1952,
+      "return": -123.0
+    },
+    {
+      "episode": 1953,
+      "return": -129.0
+    },
+    {
+      "episode": 1954,
+      "return": -18.0
+    },
+    {
+      "episode": 1955,
+      "return": -90.0
+    },
+    {
+      "episode": 1956,
+      "return": -31.0
+    },
+    {
+      "episode": 1957,
+      "return": -66.0
+    },
+    {
+      "episode": 1958,
+      "return": -97.0
+    },
+    {
+      "episode": 1959,
+      "return": -18.0
+    },
+    {
+      "episode": 1960,
+      "return": -112.0
+    },
+    {
+      "episode": 1961,
+      "return": -31.0
+    },
+    {
+      "episode": 1962,
+      "return": -54.0
+    },
+    {
+      "episode": 1963,
+      "return": -46.0
+    },
+    {
+      "episode": 1964,
+      "return": -29.0
+    },
+    {
+      "episode": 1965,
+      "return": -55.0
+    },
+    {
+      "episode": 1966,
+      "return": -42.0
+    },
+    {
+      "episode": 1967,
+      "return": -62.0
+    },
+    {
+      "episode": 1968,
+      "return": -35.0
+    },
+    {
+      "episode": 1969,
+      "return": -81.0
+    },
+    {
+      "episode": 1970,
+      "return": -107.0
+    },
+    {
+      "episode": 1971,
+      "return": -18.0
+    },
+    {
+      "episode": 1972,
+      "return": -18.0
+    },
+    {
+      "episode": 1973,
+      "return": -20.0
+    },
+    {
+      "episode": 1974,
+      "return": -29.0
+    },
+    {
+      "episode": 1975,
+      "return": -86.0
+    },
+    {
+      "episode": 1976,
+      "return": -7.0
+    },
+    {
+      "episode": 1977,
+      "return": -116.0
+    },
+    {
+      "episode": 1978,
+      "return": -33.0
+    },
+    {
+      "episode": 1979,
+      "return": -55.0
+    },
+    {
+      "episode": 1980,
+      "return": -46.0
+    },
+    {
+      "episode": 1981,
+      "return": -18.0
+    },
+    {
+      "episode": 1982,
+      "return": -18.0
+    },
+    {
+      "episode": 1983,
+      "return": -18.0
+    },
+    {
+      "episode": 1984,
+      "return": -111.0
+    },
+    {
+      "episode": 1985,
+      "return": -37.0
+    },
+    {
+      "episode": 1986,
+      "return": -44.0
+    },
+    {
+      "episode": 1987,
+      "return": -18.0
+    },
+    {
+      "episode": 1988,
+      "return": -55.0
+    },
+    {
+      "episode": 1989,
+      "return": -11.0
+    },
+    {
+      "episode": 1990,
+      "return": -110.0
+    },
+    {
+      "episode": 1991,
+      "return": -18.0
+    },
+    {
+      "episode": 1992,
+      "return": -403.0
+    },
+    {
+      "episode": 1993,
+      "return": -33.0
+    },
+    {
+      "episode": 1994,
+      "return": -33.0
+    },
+    {
+      "episode": 1995,
+      "return": -66.0
+    },
+    {
+      "episode": 1996,
+      "return": -75.0
+    },
+    {
+      "episode": 1997,
+      "return": -319.0
+    },
+    {
+      "episode": 1998,
+      "return": -59.0
+    },
+    {
+      "episode": 1999,
+      "return": -18.0
+    },
+    {
+      "episode": 2000,
+      "return": -310.0
+    }
+  ]
+}
