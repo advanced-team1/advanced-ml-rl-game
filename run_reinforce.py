@@ -138,6 +138,7 @@ def main():
                 "return": item.episode_return,
                 "success": item.success,
                 "steps": item.steps,
+                "elapsed_seconds": item.elapsed_seconds,
                 "terminated": item.terminated,
                 "truncated": item.truncated,
             }
