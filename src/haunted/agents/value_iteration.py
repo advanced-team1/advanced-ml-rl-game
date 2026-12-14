@@ -1,6 +1,8 @@
 
 """Value Iteration with Bellman residual tracking."""
 
+import json
+from pathlib import Path
 from random import Random
 from time import perf_counter
 
@@ -39,6 +41,10 @@ def train(
     start_time = perf_counter()
 
     states = tuple(model.states())
+
+    if not states:
+        raise ValueError("Transition model contains no states.")
+
     actions = tuple(Action)
 
     values = {state: 0.0 for state in states}
@@ -67,6 +73,7 @@ def train(
 
         return expected_value
 
+    # Value Iteration
     for sweep in range(1, max_sweeps + 1):
         updated_values = {}
 
@@ -113,6 +120,35 @@ def train(
             policy_actions[state] = best_action
 
     elapsed = perf_counter() - start_time
+
+    # Save convergence results.
+    out_dir = Path("artifacts")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    log_payload = {
+        "algorithm": "Value Iteration",
+        "convergence_metric": "bellman_residual",
+        "hyperparameters": {
+            "discount": discount,
+            "tolerance": tolerance,
+            "max_sweeps": max_sweeps,
+        },
+        "training_seconds": round(elapsed, 6),
+        "total_sweeps": len(convergence),
+        "converged": convergence[-1].value <= tolerance,
+        "convergence": [
+            {
+                "index": point.index,
+                "value": point.value,
+            }
+            for point in convergence
+        ],
+    }
+
+    (out_dir / "value_iteration_results.json").write_text(
+        json.dumps(log_payload, indent=2),
+        encoding="utf-8",
+    )
 
     return TrainingResult(
         policy=ValueIterationPolicy(policy_actions),
