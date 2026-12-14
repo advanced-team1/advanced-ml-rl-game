@@ -3,11 +3,30 @@ from random import Random
 
 import pytest
 
-from haunted.environment import Action, State
+from haunted.environment import Action, State, StepResult
 from haunted.agents.reinforce import (
     ReinforceAgent,
     ReinforceHyperparameters,
+    train,
 )
+
+
+def test_training_cycles_through_the_configured_environment_seeds():
+    class RecordingEnv:
+        def __init__(self):
+            self.seeds = []
+
+        def reset(self, *, seed):
+            self.seeds.append(seed)
+            return State((0, 0))
+
+        def step(self, action):
+            return StepResult(State((0, 1)), reward=1.0, terminated=True)
+
+    env = RecordingEnv()
+    result = train(env, seed=101, episodes=5, training_seeds=(101, 102, 103))
+    assert env.seeds == [101, 102, 103, 101, 102]
+    assert len(result.convergence) == 5
 
 
 def test_probabilities_sum_to_one():

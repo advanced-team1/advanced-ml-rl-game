@@ -12,8 +12,6 @@ This document describes how the three methods are compared and what the Phase 3 
 | `experiments/reinforce_pilot_sweep.py` | Pilot-seed diagnostic for REINFORCE (see findings). |
 | `tests/test_comparison.py` | 28 checks on seeds, statistics, records, tables, figures and the freeze. |
 
-No existing file was changed.
-
 ## Run order
 
 From the repository root. Replace `pilot` with `final` for the final run.
@@ -25,11 +23,11 @@ $env:PYTHONPATH = (Resolve-Path .\src).Path
 & .\.venv\Scripts\python.exe -B -m haunted.comparison report --phase pilot
 ```
 
-For the final run, release the seed list once, then pass it to the evaluate stage:
+When the team agrees on the final settings, train and freeze the policies, release the seed list once, then pass it to the evaluate stage:
 
 ```text
-& .\.venv\Scripts\python.exe -B -m haunted.comparison seeds
 & .\.venv\Scripts\python.exe -B -m haunted.comparison train --phase final
+& .\.venv\Scripts\python.exe -B -m haunted.comparison seeds
 & .\.venv\Scripts\python.exe -B -m haunted.comparison evaluate --phase final --seeds experiments\final_seeds.json
 & .\.venv\Scripts\python.exe -B -m haunted.comparison report --phase final
 ```
@@ -55,23 +53,20 @@ The final seed list is released once by `seeds` (default 301 to 330). The comman
 
 ## Findings from the pilot rehearsal
 
-The rehearsal used the pilot seeds (201 to 203) and a Linux sandbox, so its timings are not the team's. Re-run on the team machine before quoting any time.
+The rehearsal used the pilot seeds (201 to 203). The generated report records the machine used for its timing measurements.
 
 1. **Value Iteration and Q-learning solve the game.** All three solves of Value Iteration gave one identical policy with return 116. All three Q-learning runs gave return 116 in 14 steps, from three different policies.
 2. **REINFORCE does not solve it with the current settings.** All three runs scored 0% success on the pilot seeds, matching Member 4's own result (mean return -77, 0%). Its training curve is still rising at episode 2000.
 3. **More training or a larger learning rate does not fix it.** `experiments/reinforce_pilot_sweep.py` tries learning rates 0.001 to 1.0 at 2000 and 10,000 episodes. No run succeeded on any pilot episode. At rates 0.01 and 0.1 the policies settle on returns of -7 or -37, which are the two cheapest ways to die to a ghost (with the key, and without it). At 0.5 and above they time out.
-4. **Likely cause.** A uniformly random policy reaches the exit in about 0.9% of episodes, so the +100 reward is rare early on. Meanwhile, dying to a ghost with the key (-7) scores better than wandering until the step cap (best -50). This is the ordering noted in `docs/phase1_validation.md`. A policy that explores little ends at the ghost. Options for Member 4 to test on the pilot seeds, none of which I have tried: an entropy bonus, a longer exploration phase, or reporting REINFORCE as it is.
+4. **Likely cause.** A uniformly random policy reaches the exit in about 0.9% of episodes, so the +100 reward is rare early on. Meanwhile, dying to a ghost with the key (-7) scores better than wandering until the step cap (best -50). This is the ordering noted in `docs/phase1_validation.md`. A policy that explores little ends at the ghost. The [convergence handoff](phase3_convergence.md) records the decision to report the existing REINFORCE baseline.
 
 ## Other issues found
 
 | Issue | Evidence | Suggested owner |
 | --- | --- | --- |
-| `tests/test_reinforce.py` imports `pytest`, which is not in `requirements.txt`. | The README's `unittest discover` command fails with `ModuleNotFoundError` in a fresh environment. With pytest installed, `unittest` still does not run its plain test functions. | Member 4, or Member 6 |
-| `reinforce.train` and `q_learning.train` reset the environment with `seed + episode`, so training seeds span the pilot and final values. | For seed 101 and 2000 episodes the seeds run from 102 to 2101. | Members 3 and 4 |
 | Held-out seeds add no variation for greedy policies. | The environment never uses its RNG (`test_outcomes_do_not_depend_on_the_seed`), and every Q-learning evaluation episode was identical. | Report text |
-| `experiments/README.md` says no measurements exist yet. | Quoted from the file. | Member 5, after the final run |
 
-The seed issue has no effect today because the environment ignores its seed. It would break the disjoint-seed rule if randomness is added. The harness avoids it for Q-learning by using `training.train_q_learning`, which cycles through the configured training seeds, but REINFORCE still uses the offset.
+The shared comparison and REINFORCE pilot diagnostic now cycle through the configured training seeds. The run seed controls each learner's action RNG. The README uses pytest for all tests, and `requirements.txt` declares pytest and matplotlib so the suite and PNG exports can run on a clean setup.
 
 ## Limits to state in the report
 

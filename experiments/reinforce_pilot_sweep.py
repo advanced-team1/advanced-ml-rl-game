@@ -43,8 +43,11 @@ def main() -> None:
         for episodes in BUDGETS:
             success, returns, seconds = [], [], []
             for seed in config.evaluation.training_seeds:
-                result = train(HauntedHouseEnv(config), seed=seed, episodes=episodes,
-                               params=ReinforceHyperparameters(learning_rate=lr))
+                result = train(
+                    HauntedHouseEnv(config), seed=seed, episodes=episodes,
+                    params=ReinforceHyperparameters(learning_rate=lr),
+                    training_seeds=config.evaluation.training_seeds,
+                )
                 scored = evaluate(HauntedHouseEnv(config), result.policy, seeds=pilot,
                                   max_steps=config.max_steps)
                 success.append(round(scored.success_rate, 2))

@@ -1,12 +1,17 @@
 {
   "algorithm": "Value Iteration",
   "convergence_metric": "bellman_residual",
+  "phase": "pilot",
+  "map_id": "manor-v1",
+  "git_commit": "f4610e96bfb84fc4efeb6bec6e2daac2dfc9edec",
+  "source": "experiments/results/pilot/series_summary.json",
   "hyperparameters": {
-    "discount": 0.95,
-    "tolerance": 0.0001,
-    "max_sweeps": 1000
+    "discount": 0.99,
+    "tolerance": 1e-08,
+    "max_sweeps": 10000
   },
-  "training_seconds": 0.02884,
+  "training_seconds": 0.009890500009836009,
+  "model_build_seconds": 0.008083199985170117,
   "total_sweeps": 23,
   "converged": true,
   "convergence": [
@@ -16,87 +21,87 @@
     },
     {
       "index": 2,
-      "value": 94.05
+      "value": 98.01
     },
     {
       "index": 3,
-      "value": 89.3475
+      "value": 97.0299
     },
     {
       "index": 4,
-      "value": 84.88012499999999
+      "value": 96.059601
     },
     {
       "index": 5,
-      "value": 80.63611874999998
+      "value": 95.09900499
     },
     {
       "index": 6,
-      "value": 76.60431281249998
+      "value": 94.1480149401
     },
     {
       "index": 7,
-      "value": 72.77409717187497
+      "value": 93.206534790699
     },
     {
       "index": 8,
-      "value": 69.13539231328122
+      "value": 92.27446944279201
     },
     {
       "index": 9,
-      "value": 65.67862269761716
+      "value": 91.35172474836409
     },
     {
       "index": 10,
-      "value": 62.3946915627363
+      "value": 90.43820750088045
     },
     {
       "index": 11,
-      "value": 59.274956984599484
+      "value": 89.53382542587164
     },
     {
       "index": 12,
-      "value": 56.31120913536951
+      "value": 88.63848717161294
     },
     {
       "index": 13,
-      "value": 53.49564867860103
+      "value": 87.75210229989679
     },
     {
       "index": 14,
-      "value": 50.82086624467098
+      "value": 86.87458127689783
     },
     {
       "index": 15,
-      "value": 48.27982293243743
+      "value": 86.00583546412885
     },
     {
       "index": 16,
-      "value": 45.86583178581556
+      "value": 85.14577710948755
     },
     {
       "index": 17,
-      "value": 43.57254019652478
+      "value": 84.29431933839268
     },
     {
       "index": 18,
-      "value": 41.39391318669854
+      "value": 83.45137614500877
     },
     {
       "index": 19,
-      "value": 39.324217527363615
+      "value": 82.61686238355867
     },
     {
       "index": 20,
-      "value": 37.35800665099543
+      "value": 81.79069375972308
     },
     {
       "index": 21,
-      "value": 35.490106318445655
+      "value": 80.97278682212585
     },
     {
       "index": 22,
-      "value": 33.71560100252337
+      "value": 80.1630589539046
     },
     {
       "index": 23,

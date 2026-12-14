@@ -1,2 +1,4 @@
-# Optional dependency for the map preview. Headless checks use the standard library.
+# Test suite, Pygame preview, and optional PNG convergence export.
+pytest==9.2.0
 pygame==2.6.1
+matplotlib==3.11.2

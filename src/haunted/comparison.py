@@ -302,7 +302,10 @@ def _train_one(method: str, config: ProjectConfig, plan: dict, run_dir: Path, se
         budget = {"episodes": len(trained.convergence)}
     else:
         params = ReinforceHyperparameters(**spec["hyperparameters"])
-        trained = train_reinforce(env, seed=seed, episodes=spec["episodes"], params=params)
+        trained = train_reinforce(
+            env, seed=seed, episodes=spec["episodes"], params=params,
+            training_seeds=config.evaluation.training_seeds,
+        )
         budget = {"episodes": spec["episodes"]}
     trained.policy.save(policy_file)
     return {
@@ -592,6 +595,23 @@ def _md_table(headers: list[str], rows: list[list]) -> str:
     return "\n".join(lines)
 
 
+def metric_leaders(summary: dict) -> list[str]:
+    """Describe the best observed means, preserving ties."""
+    methods = list(summary["methods"].values())
+    metrics = (
+        ("Mean return", "mean_return", max, ".2f"),
+        ("Success rate", "success_rate", max, ".1%"),
+        ("End-to-end training cost", "end_to_end_seconds", min, ".4f"),
+    )
+    lines = []
+    for label, key, best_of, format_spec in metrics:
+        best = best_of(method[key]["mean"] for method in methods)
+        leaders = [method["label"] for method in methods if method[key]["mean"] == best]
+        unit = " s" if key == "end_to_end_seconds" else ""
+        lines.append(f"- **{label}** — {', '.join(leaders)} ({best:{format_spec}}{unit}).")
+    return lines
+
+
 def results_markdown(summary: dict) -> str:
     phase, rows = summary["phase"], table_rows(summary)
     seeds = summary["evaluation_seeds"]
@@ -642,6 +662,13 @@ def results_markdown(summary: dict) -> str:
               r["timeouts"], r["evaluation_action_rule"]] for r in rows],
         ),
         "",
+        "## Leaders by metric",
+        "",
+        *metric_leaders(summary),
+        "",
+        "End-to-end time includes Value Iteration model construction. The methods use different "
+        "training budgets, so these timings describe this experiment.",
+        "",
         "## Reading the variability",
         "",
     ]
@@ -659,7 +686,7 @@ def results_markdown(summary: dict) -> str:
             )
         elif m["all_runs_identical_episodes"]:
             out.append(
-                f"- {m['label']}: every evaluation episode in every run was identical, so the held-out "
+                f"- {m['label']}: every evaluation episode in every run was identical, so the evaluation "
                 "seeds add no variation. Variability comes from the independent training runs."
             )
     out += [

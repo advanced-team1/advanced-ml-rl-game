@@ -1,7 +1,9 @@
 
 """Tabular REINFORCE implementation for Haunted House Escape."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
+from itertools import count, cycle
 from math import exp
 from pathlib import Path
 from random import Random
@@ -304,12 +306,16 @@ def train(
     seed: int,
     episodes: int,
     params: ReinforceHyperparameters = ReinforceHyperparameters(),
+    training_seeds: Sequence[int] | None = None,
 ) -> TrainingResult:
-    """Train REINFORCE and record episode returns and training time."""
+    """Train and record episode returns using the supplied environment seed stream."""
 
     if episodes < 1:
         raise ValueError("episodes must be positive")
+    if training_seeds is not None and not training_seeds:
+        raise ValueError("training_seeds must not be empty")
 
+    env_seeds = count(seed + 1) if training_seeds is None else cycle(training_seeds)
     rng = Random(f"reinforce:{seed}")
     agent = ReinforceAgent(params=params)
 
@@ -317,7 +323,7 @@ def train(
     start_time = time.perf_counter()
 
     for episode in range(1, episodes + 1):
-        state = env.reset(seed=seed + episode)
+        state = env.reset(seed=next(env_seeds))
 
         trajectory = []
         total_reward = 0.0

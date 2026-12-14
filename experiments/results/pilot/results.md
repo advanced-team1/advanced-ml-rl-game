@@ -33,10 +33,18 @@ Timer boundaries: Value Iteration: training_seconds is the Bellman sweeps only. 
 | Q-learning | 3 of 3 | 0 | 0 | greedy over the Q-table; ties broken with the policy RNG |
 | REINFORCE | 3 of 3 | 9 | 0 | sampled from the softmax action probabilities |
 
+## Leaders by metric
+
+- **Mean return** — Value Iteration, Q-learning (116.00).
+- **Success rate** — Value Iteration, Q-learning (100.0%).
+- **End-to-end training cost** — Value Iteration (0.0180 s).
+
+End-to-end time includes Value Iteration model construction. The methods use different training budgets, so these timings describe this experiment.
+
 ## Reading the variability
 
 - Value Iteration is deterministic: 3 solves produced one identical policy, so return and success do not vary across runs and the repeats only supply timing variability.
-- Q-learning: every evaluation episode in every run was identical, so the held-out seeds add no variation. Variability comes from the independent training runs.
+- Q-learning: every evaluation episode in every run was identical, so the evaluation seeds add no variation. Variability comes from the independent training runs.
 
 ## Figures
 

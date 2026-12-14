@@ -155,6 +155,16 @@ class StatisticsTests(unittest.TestCase):
         self.assertAlmostEqual(vi["end_to_end_seconds"]["mean"], 0.003)
         self.assertIsNone(vi["mean_return"]["sd"])
 
+    def test_metric_leaders_report_ties_and_count_model_build_time(self):
+        vi = fake_record("value_iteration", 1, returns=[116], steps=[14],
+                         success=[1], ending_flags=[True], seconds=0.1, build=2.0)
+        q = fake_record("q_learning", 1, returns=[116], steps=[14],
+                        success=[1], ending_flags=[True], seconds=1.0)
+        lines = cmp.metric_leaders(cmp.summarize([vi, q]))
+        self.assertIn("Value Iteration, Q-learning (116.00)", lines[0])
+        self.assertIn("Value Iteration, Q-learning (100.0%)", lines[1])
+        self.assertIn("Q-learning (1.0000 s)", lines[2])
+
     def test_summary_requires_evaluated_runs(self):
         record = fake_record("q_learning", 1, returns=[1], steps=[1], success=[1],
                              ending_flags=[True], seconds=1.0)
