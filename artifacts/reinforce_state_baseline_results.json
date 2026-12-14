@@ -26,7 +26,7 @@
     202,
     203
   ],
-  "training_seconds": 1.6204291000030935,
+  "training_seconds": 1.745185700012371,
   "pilot_mean_return": -77.0,
   "pilot_success_rate": 0,
   "pilot_episodes": [
@@ -35,6 +35,7 @@
       "return": -64.0,
       "success": false,
       "steps": 14,
+      "elapsed_seconds": 0.00015300000086426735,
       "terminated": true,
       "truncated": false
     },
@@ -43,6 +44,7 @@
       "return": -83.0,
       "success": false,
       "steps": 23,
+      "elapsed_seconds": 0.00021840003319084644,
       "terminated": true,
       "truncated": false
     },
@@ -51,6 +53,7 @@
       "return": -84.0,
       "success": false,
       "steps": 14,
+      "elapsed_seconds": 0.00012600002810359,
       "terminated": true,
       "truncated": false
     }

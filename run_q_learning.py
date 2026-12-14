@@ -4,6 +4,8 @@
 from dataclasses import asdict
 import json
 from pathlib import Path
+from random import Random
+import time
 
 from haunted.config import load_config
 from haunted.environment import HauntedHouseEnv
@@ -13,9 +15,6 @@ from haunted.agents.q_learning import (
     QLearningAgent,
     QLearningHyperparameters,
 )
-
-from random import Random
-import time
 
 
 def main():
@@ -139,6 +138,7 @@ def main():
                 "return": item.episode_return,
                 "success": item.success,
                 "steps": item.steps,
+                "elapsed_seconds": item.elapsed_seconds,
                 "terminated": item.terminated,
                 "truncated": item.truncated,
             }
