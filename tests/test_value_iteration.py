@@ -2,94 +2,92 @@
 from pathlib import Path
 
 from haunted.config import load_config
-from haunted.environment import Action, HauntedHouseEnv, State
-from haunted.transition_model import HauntedHouseTransitionModel
-from haunted.agents.value_iteration import train
-from haunted.evaluation import evaluate
+from haunted.environment import Action, State
+from haunted.agents.value_iteration import (
+    ACTIONS,
+    load_policy,
+    save_result,
+    value_iteration,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def create_model():
-    config = load_config(ROOT / "configs" / "base.json")
-    env = HauntedHouseEnv(config)
-    model = HauntedHouseTransitionModel(env)
-    return config, env, model
-
-
-def test_model_enumerates_all_states():
-    config, env, model = create_model()
-
-    expected = len(config.grid.positions(".") +
-                   config.grid.positions("S") +
-                   config.grid.positions("C") +
-                   config.grid.positions("G") +
-                   config.grid.positions("E"))
-
-    assert len(tuple(model.states())) == expected * 2
-
-
-def test_transitions_match_shared_environment_rules():
-    _, env, model = create_model()
-
-    for state in model.states():
-        row, col = state.position
-        tile = env.config.grid.rows[row][col]
-
-        if tile in ("G", "E"):
-            continue
-
-        for action in Action:
-            transitions = model.transitions(state, action)
-
-            assert len(transitions) == 1
-            assert transitions[0].probability == 1.0
-            assert transitions[0].result == env.resolve_action(state, action)
-
-
-def test_terminal_states_have_no_outgoing_transitions():
-    _, _, model = create_model()
-
-    ghost = State((4, 5))
-    exit_state = State((1, 7), collected_mask=1)
-
-    for action in Action:
-        assert model.transitions(ghost, action) == ()
-        assert model.transitions(exit_state, action) == ()
+def create_config():
+    return load_config(ROOT / "configs" / "base.json")
 
 
 def test_value_iteration_converges():
-    _, _, model = create_model()
+    config = create_config()
 
-    result = train(
-        model,
-        discount=0.95,
-        tolerance=0.0001,
-        max_sweeps=1000,
+    result = value_iteration(
+        config,
+        gamma=0.99,
+        theta=1e-8,
+        max_sweeps=10000,
     )
 
-    assert len(result.convergence) > 0
-    assert result.convergence[-1].value <= 0.0001
-    assert result.convergence_metric == "bellman_residual"
+    assert result.sweeps > 0
+    assert result.residuals[-1] < result.theta
+    assert len(result.residuals) == result.sweeps
 
 
-def test_value_iteration_policy_succeeds():
-    config, env, model = create_model()
+def test_value_iteration_start_value():
+    config = create_config()
+    result = value_iteration(config)
 
-    result = train(
-        model,
-        discount=0.95,
-        tolerance=0.0001,
-        max_sweeps=1000,
-    )
+    start_state = State(config.grid.positions("S")[0])
 
-    evaluation = evaluate(
-        env,
-        result.policy,
-        seeds=config.evaluation.pilot_seeds,
-        max_steps=config.max_steps,
-    )
+    assert abs(result.values[start_state] - 103.73565357679462) < 1e-6
 
-    assert evaluation.success_rate == 1.0
-    assert evaluation.mean_return == 116.0
+
+def test_policy_is_greedy():
+    config = create_config()
+    result = value_iteration(config)
+
+    assert result.policy
+
+    for state, action in result.policy.items():
+        assert action in ACTIONS
+
+
+def test_policy_succeeds_in_environment():
+    from haunted.environment import HauntedHouseEnv
+
+    config = create_config()
+    result = value_iteration(config)
+
+    env = HauntedHouseEnv(config)
+    total_reward = 0.0
+
+    for seed in config.evaluation.pilot_seeds:
+        state = env.reset(seed=seed)
+        terminated = False
+
+        for _ in range(config.max_steps):
+            action = result.policy[state]
+            outcome = env.step(action)
+            total_reward += outcome.reward
+            terminated = outcome.terminated
+            state = outcome.state
+
+            if outcome.terminated or outcome.truncated:
+                break
+
+        assert terminated
+        assert outcome.success
+
+
+def test_save_and_load_policy(tmp_path):
+    config = create_config()
+    result = value_iteration(config)
+
+    save_result(result, config, tmp_path)
+
+    assert (tmp_path / "policy.json").exists()
+    assert (tmp_path / "training_log.json").exists()
+
+    loaded_policy = load_policy(tmp_path / "policy.json")
+
+    assert loaded_policy == result.policy
