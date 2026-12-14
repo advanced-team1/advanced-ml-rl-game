@@ -1,0 +1,106 @@
+{
+  "algorithm": "Value Iteration",
+  "convergence_metric": "bellman_residual",
+  "hyperparameters": {
+    "discount": 0.95,
+    "tolerance": 0.0001,
+    "max_sweeps": 1000
+  },
+  "training_seconds": 0.02884,
+  "total_sweeps": 23,
+  "converged": true,
+  "convergence": [
+    {
+      "index": 1,
+      "value": 99.0
+    },
+    {
+      "index": 2,
+      "value": 94.05
+    },
+    {
+      "index": 3,
+      "value": 89.3475
+    },
+    {
+      "index": 4,
+      "value": 84.88012499999999
+    },
+    {
+      "index": 5,
+      "value": 80.63611874999998
+    },
+    {
+      "index": 6,
+      "value": 76.60431281249998
+    },
+    {
+      "index": 7,
+      "value": 72.77409717187497
+    },
+    {
+      "index": 8,
+      "value": 69.13539231328122
+    },
+    {
+      "index": 9,
+      "value": 65.67862269761716
+    },
+    {
+      "index": 10,
+      "value": 62.3946915627363
+    },
+    {
+      "index": 11,
+      "value": 59.274956984599484
+    },
+    {
+      "index": 12,
+      "value": 56.31120913536951
+    },
+    {
+      "index": 13,
+      "value": 53.49564867860103
+    },
+    {
+      "index": 14,
+      "value": 50.82086624467098
+    },
+    {
+      "index": 15,
+      "value": 48.27982293243743
+    },
+    {
+      "index": 16,
+      "value": 45.86583178581556
+    },
+    {
+      "index": 17,
+      "value": 43.57254019652478
+    },
+    {
+      "index": 18,
+      "value": 41.39391318669854
+    },
+    {
+      "index": 19,
+      "value": 39.324217527363615
+    },
+    {
+      "index": 20,
+      "value": 37.35800665099543
+    },
+    {
+      "index": 21,
+      "value": 35.490106318445655
+    },
+    {
+      "index": 22,
+      "value": 33.71560100252337
+    },
+    {
+      "index": 23,
+      "value": 0.0
+    }
+  ]
+}
