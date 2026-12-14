@@ -1,0 +1,32 @@
+{
+  "description": "Frozen inputs for python -m haunted.comparison. Members 3 and 4 edit hyperparameters here while tuning on the pilot seeds. Member 5 freezes the file by running the train stage.",
+  "schema_version": 1,
+  "methods": {
+    "value_iteration": {
+      "solves": 3,
+      "hyperparameters": {
+        "gamma": 0.99,
+        "theta": 1e-08
+      }
+    },
+    "q_learning": {
+      "hyperparameters": {
+        "alpha": 0.1,
+        "gamma": 0.99,
+        "epsilon_start": 1.0,
+        "epsilon_decay": 0.995,
+        "min_epsilon": 0.01,
+        "episodes_per_seed": 1000
+      }
+    },
+    "reinforce": {
+      "episodes": 2000,
+      "evaluation_action_rule": "sampled",
+      "hyperparameters": {
+        "learning_rate": 0.001,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      }
+    }
+  }
+}
