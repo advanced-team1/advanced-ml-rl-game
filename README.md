@@ -2,28 +2,30 @@
 
 AIE322 Advanced Machine Learning project. In this 2D gridworld, an agent collects a key and reaches the exit while avoiding ghosts and walls. The planned experiment compares Value Iteration, Q-learning, and tabular REINFORCE on the same game.
 
-The headless environment provides seeded reset, movement, rewards, and episode completion. The repository also provides a shared evaluation interface and an optional Pygame map preview.
+The headless environment provides seeded reset, movement, rewards, and episode completion. The repository also provides a shared evaluation interface and a Pygame state preview.
 
 ## Setup and verification
 
-Use Python 3.12 and run these commands from the repository root. The headless commands use the standard library.
+Use Python 3.12 and run these commands from the repository root. The headless game and evaluation harness use the standard library. The setup below also installs the test suite, Pygame, and the PNG plotting tool.
 
 ### Windows PowerShell
 
 ```powershell
 py -3.12 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 $env:PYTHONPATH = (Resolve-Path .\src).Path
 & .\.venv\Scripts\python.exe -B -m haunted check --config .\configs\base.json
-& .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+& .\.venv\Scripts\python.exe -B -m pytest -q
 ```
 
 ### macOS or Linux
 
 ```sh
 python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 export PYTHONPATH="$PWD/src"
 .venv/bin/python -B -m haunted check --config configs/base.json
-.venv/bin/python -B -m unittest discover -s tests -v
+.venv/bin/python -B -m pytest -q
 ```
 
 ### Run the headless environment
@@ -51,11 +53,10 @@ for action in route:
 On Windows, keep `PYTHONPATH` from the setup above and run:
 
 ```powershell
-& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 & .\.venv\Scripts\python.exe -B -m haunted.rendering --config .\configs\base.json
 ```
 
-On macOS or Linux, use `.venv/bin/python` in place of the PowerShell executable invocation. Press Esc or close the window to exit. The preview shows the map, start, collectibles, hazards, and exit. Player controls and policy replay are assigned to Member 6. [Pygame package and installation reference](https://pypi.org/project/pygame/2.6.1/).
+On macOS or Linux, use `.venv/bin/python` in place of the PowerShell executable invocation. Press Esc or close the window to exit. The preview draws the starting state. `GameRenderer.draw(screen, outcome.state, outcome=outcome)` also draws movement, collected keys, exit status, and episode endings for callers that drive the environment. Member 6 owns the keyboard and policy-replay controls. [Pygame package and installation reference](https://pypi.org/project/pygame/2.6.1/).
 
 ## Project guide
 
@@ -64,6 +65,7 @@ On macOS or Linux, use `.venv/bin/python` in place of the PowerShell executable 
 - [Team ownership and integration handoffs](docs/team_ownership.md)
 - [Handout requirements and acceptance evidence](docs/requirements_checklist.md)
 - [Experiment protocol and run records](experiments/README.md)
+- [Phase 3 convergence analysis and PNG exports](docs/phase3_convergence.md)
 - [Report outline](report/README.md) and [contribution log](report/contribution_log.md)
 
 Edit `configs/base.json` to change the rewards, step limit, or map. Map paths are relative to the config file. Track small configuration and map revisions together. Local run data lives under `experiments/runs/` and generated figures, checkpoints, and videos live under `artifacts/`.
