@@ -1,351 +1,222 @@
 
-"""Value Iteration with Bellman residual tracking."""
+"""Value Iteration agent with Bellman residual tracking.
 
-import ast
+Solves the haunted-house MDP using the planner transition model.
+"""
+
+import argparse
 import json
-import re
+from dataclasses import dataclass
 from pathlib import Path
-from random import Random
 from time import perf_counter
 
-from ..config import ProjectConfig
-from ..environment import Action, HauntedHouseEnv, State, TransitionModel
-from ..transition_model import HauntedHouseTransitionModel
-from ..training import ConvergencePoint, TrainingResult
+from ..config import ProjectConfig, load_config
+from ..environment import Action, State
+from ..planner import HauntedPlanner
 
 
 ACTIONS = tuple(Action)
 
 
-class ValueIterationPolicy:
-    """Greedy policy extracted from the learned state values."""
-
-    def __init__(self, actions: dict[State, Action]) -> None:
-        self.actions = actions
-
-    def __call__(self, state: State, rng: Random, /) -> Action:
-        return self.actions.get(state, Action.UP)
-
-
+@dataclass(frozen=True)
 class ValueIterationResult:
-    def __init__(
-        self,
-        policy,
-        values,
-        residuals,
-        sweeps,
-        gamma,
-        theta,
-        num_states,
-    ) -> None:
-        self.policy = policy
-        self.values = values
-        self.residuals = residuals
-        self.sweeps = sweeps
-        self.gamma = gamma
-        self.theta = theta
-        self.num_states = num_states
+    policy: dict[State, Action]
+    values: dict[State, float]
+    residuals: tuple[float, ...]
+    sweeps: int
+    gamma: float
+    theta: float
+    num_states: int
+    model_seconds: float
+    solve_seconds: float
 
 
 def value_iteration(
     config: ProjectConfig,
+    *,
     gamma: float = 0.99,
     theta: float = 1e-8,
-    max_sweeps: int = 10000,
+    max_sweeps: int = 10_000,
 ) -> ValueIterationResult:
-    """Run synchronous value iteration for a project configuration."""
-
-    if not 0 <= gamma < 1:
-        raise ValueError("gamma must be between 0 and 1")
+    if not 0.0 < gamma <= 1.0:
+        raise ValueError("gamma must be in (0, 1]")
     if theta <= 0:
         raise ValueError("theta must be positive")
     if max_sweeps < 1:
         raise ValueError("max_sweeps must be at least 1")
 
-    env = HauntedHouseEnv(config)
-    model = HauntedHouseTransitionModel(env)
-    states = tuple(model.states())
+    started = perf_counter()
+    planner = HauntedPlanner(config)
+    states = planner.states()
+    index = planner.state_index
 
-    if not states:
-        raise ValueError("Transition model contains no states.")
+    table = [
+        [
+            tuple(
+                (
+                    t.probability,
+                    index[t.result.state],
+                    t.result.reward,
+                )
+                for t in planner.transitions(state, action)
+            )
+            for action in ACTIONS
+        ]
+        for state in states
+    ]
+    model_seconds = perf_counter() - started
 
-    values = {state: 0.0 for state in states}
-    residuals: list[float] = []
+    def q_value(outcomes, values):
+        return sum(
+            probability * (reward + gamma * values[next_state])
+            for probability, next_state, reward in outcomes
+        )
 
-    for sweep in range(1, max_sweeps + 1):
-        updated_values: dict[State, float] = {}
+    started = perf_counter()
+    values = [0.0] * len(states)
+    residuals = []
 
-        for state in states:
-            action_values: list[float] = []
-
-            for action in ACTIONS:
-                outcomes = model.transitions(state, action)
-                expected_value = 0.0
-
-                for transition in outcomes:
-                    result = transition.result
-                    future_value = (
-                        0.0
-                        if result.terminated or result.truncated
-                        else values[result.state]
-                    )
-                    expected_value += transition.probability * (
-                        result.reward + gamma * future_value
-                    )
-
-                if outcomes:
-                    action_values.append(expected_value)
-
-            updated_values[state] = max(action_values) if action_values else 0.0
+    for _ in range(max_sweeps):
+        new_values = [
+            max(q_value(outcomes, values) for outcomes in row)
+            for row in table
+        ]
 
         residual = max(
-            abs(updated_values[state] - values[state])
-            for state in states
+            abs(new - old)
+            for new, old in zip(new_values, values)
         )
-        values = updated_values
+
+        values = new_values
         residuals.append(residual)
 
-        if residual <= theta:
+        if residual < theta:
             break
+    else:
+        raise RuntimeError(
+            f"Value Iteration did not converge in {max_sweeps} sweeps"
+        )
 
-    policy: dict[State, Action] = {}
+    solve_seconds = perf_counter() - started
 
-    for state in states:
-        best_action: Action | None = None
-        best_value = float("-inf")
+    policy = {}
 
-        for action in ACTIONS:
-            outcomes = model.transitions(state, action)
-            if not outcomes:
-                continue
-
-            action_value = sum(
-                transition.probability
-                * (
-                    transition.result.reward
-                    + gamma
-                    * (
-                        0.0
-                        if transition.result.terminated
-                        or transition.result.truncated
-                        else values[transition.result.state]
-                    )
-                )
-                for transition in outcomes
-            )
-
-            if action_value > best_value:
-                best_value = action_value
-                best_action = action
-
-        if best_action is not None:
-            policy[state] = best_action
+    for state, row in zip(states, table):
+        action_values = [
+            q_value(outcomes, values) for outcomes in row
+        ]
+        policy[state] = ACTIONS[action_values.index(max(action_values))]
 
     return ValueIterationResult(
         policy=policy,
-        values=values,
-        residuals=residuals,
+        values=dict(zip(states, values)),
+        residuals=tuple(residuals),
         sweeps=len(residuals),
         gamma=gamma,
         theta=theta,
         num_states=len(states),
+        model_seconds=model_seconds,
+        solve_seconds=solve_seconds,
     )
 
 
-def save_result(result: ValueIterationResult, config: ProjectConfig, out_dir) -> None:
-    """Save the learned policy and Bellman residual log."""
-
-    del config
-    out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    policy_data = {
-        str(state): action.name
-        for state, action in result.policy.items()
+def _state_to_json(state: State) -> dict:
+    return {
+        "position": list(state.position),
+        "collected_mask": state.collected_mask,
+        "hazard_phase": state.hazard_phase,
     }
 
-    (out_dir / "policy.json").write_text(
-        json.dumps(policy_data, indent=2),
-        encoding="utf-8",
-    )
 
-    log_data = {
-        "algorithm": "Value Iteration",
-        "gamma": result.gamma,
-        "theta": result.theta,
-        "sweeps": result.sweeps,
-        "num_states": result.num_states,
-        "converged": result.residuals[-1] <= result.theta,
-        "bellman_residuals": result.residuals,
-    }
-
-    (out_dir / "training_log.json").write_text(
-        json.dumps(log_data, indent=2),
-        encoding="utf-8",
-    )
-
-
-def load_policy(path) -> dict[State, Action]:
-    """Load a saved policy and restore State and Action objects."""
-
-    policy_data = json.loads(Path(path).read_text(encoding="utf-8"))
-    policy: dict[State, Action] = {}
-
-    for state_text, action_name in policy_data.items():
-        match = re.fullmatch(
-            r"State\(position=(.+), collected_mask=(\d+), hazard_phase=(\d+)\)",
-            state_text,
-        )
-        if match is None:
-            continue
-
-        position = ast.literal_eval(match.group(1))
-        state = State(
-            position=position,
-            collected_mask=int(match.group(2)),
-            hazard_phase=int(match.group(3)),
-        )
-        try:
-            policy[state] = Action[action_name]
-        except KeyError:
-            continue
-
-    return policy
-
-
-def train(
-    model: TransitionModel,
-    *,
-    discount: float,
-    tolerance: float,
-    max_sweeps: int,
-) -> TrainingResult:
-    """Run synchronous Value Iteration and record residual after each sweep."""
-
-    if not 0 <= discount < 1:
-        raise ValueError("discount must be between 0 and 1")
-
-    if tolerance <= 0:
-        raise ValueError("tolerance must be positive")
-
-    if max_sweeps < 1:
-        raise ValueError("max_sweeps must be at least 1")
-
-    start_time = perf_counter()
-
-    states = tuple(model.states())
-
-    if not states:
-        raise ValueError("Transition model contains no states.")
-
-    actions = tuple(Action)
-
-    values = {state: 0.0 for state in states}
-    convergence = []
-
-    def action_value(state: State, action: Action) -> float | None:
-        outcomes = model.transitions(state, action)
-
-        if not outcomes:
-            return None
-
-        expected_value = 0.0
-
-        for transition in outcomes:
-            result = transition.result
-
-            future_value = (
-                0.0
-                if result.terminated or result.truncated
-                else values[result.state]
-            )
-
-            expected_value += transition.probability * (
-                result.reward + discount * future_value
-            )
-
-        return expected_value
-
-    # Value Iteration
-    for sweep in range(1, max_sweeps + 1):
-        updated_values = {}
-
-        for state in states:
-            action_values = [
-                value
-                for action in actions
-                if (value := action_value(state, action)) is not None
-            ]
-
-            updated_values[state] = (
-                max(action_values) if action_values else 0.0
-            )
-
-        residual = max(
-            abs(updated_values[state] - values[state])
-            for state in states
-        )
-
-        values = updated_values
-
-        convergence.append(
-            ConvergencePoint(index=sweep, value=residual)
-        )
-
-        if residual <= tolerance:
-            break
-
-    # Extract the greedy policy using the final state values.
-    policy_actions = {}
-
-    for state in states:
-        best_action = None
-        best_value = float("-inf")
-
-        for action in actions:
-            value = action_value(state, action)
-
-            if value is not None and value > best_value:
-                best_value = value
-                best_action = action
-
-        if best_action is not None:
-            policy_actions[state] = best_action
-
-    elapsed = perf_counter() - start_time
-
-    # Save convergence results.
-    out_dir = Path("artifacts")
+def save_result(
+    result: ValueIterationResult,
+    config: ProjectConfig,
+    out_dir: Path,
+) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    log_payload = {
-        "algorithm": "Value Iteration",
-        "convergence_metric": "bellman_residual",
-        "hyperparameters": {
-            "discount": discount,
-            "tolerance": tolerance,
-            "max_sweeps": max_sweeps,
-        },
-        "training_seconds": round(elapsed, 6),
-        "total_sweeps": len(convergence),
-        "converged": convergence[-1].value <= tolerance,
-        "convergence": [
+    policy = {
+        "agent": "value_iteration",
+        "map_id": config.grid.map_id,
+        "map_digest": config.grid.digest,
+        "policy": [
             {
-                "index": point.index,
-                "value": point.value,
+                "state": _state_to_json(state),
+                "action": action.name,
             }
-            for point in convergence
+            for state, action in result.policy.items()
         ],
     }
 
-    (out_dir / "value_iteration_results.json").write_text(
-        json.dumps(log_payload, indent=2),
+    log = {
+        "agent": "value_iteration",
+        "map_id": config.grid.map_id,
+        "hyperparameters": {
+            "gamma": result.gamma,
+            "theta": result.theta,
+        },
+        "num_states": result.num_states,
+        "sweeps": result.sweeps,
+        "final_residual": result.residuals[-1],
+        "residual_by_sweep": list(result.residuals),
+        "model_seconds": result.model_seconds,
+        "solve_seconds": result.solve_seconds,
+        "start_value": result.values[
+            State(config.grid.positions("S")[0])
+        ],
+    }
+
+    (out_dir / "policy.json").write_text(
+        json.dumps(policy, indent=2),
+        encoding="utf-8",
+    )
+    (out_dir / "training_log.json").write_text(
+        json.dumps(log, indent=2),
         encoding="utf-8",
     )
 
-    return TrainingResult(
-        policy=ValueIterationPolicy(policy_actions),
-        convergence_metric="bellman_residual",
-        convergence=tuple(convergence),
-        training_seconds=elapsed,
+
+def load_policy(path: Path) -> dict[State, Action]:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+
+    return {
+        State(
+            tuple(item["state"]["position"]),
+            item["state"]["collected_mask"],
+            item["state"]["hazard_phase"],
+        ): Action[item["action"]]
+        for item in data["policy"]
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Solve the haunted house with Value Iteration."
     )
+    parser.add_argument("--config", default="configs/base.json")
+    parser.add_argument("--gamma", type=float, default=0.99)
+    parser.add_argument("--theta", type=float, default=1e-8)
+    parser.add_argument("--out", default="artifacts/value_iteration")
+    args = parser.parse_args()
+
+    config = load_config(args.config)
+    result = value_iteration(
+        config,
+        gamma=args.gamma,
+        theta=args.theta,
+    )
+    save_result(result, config, Path(args.out))
+
+    print(
+        f"states={result.num_states} sweeps={result.sweeps} "
+        f"final_residual={result.residuals[-1]:.3e}"
+    )
+    print(
+        f"model_seconds={result.model_seconds:.6f} "
+        f"solve_seconds={result.solve_seconds:.6f}"
+    )
+    print(f"saved to {args.out}")
+
+
+if __name__ == "__main__":
+    main()
