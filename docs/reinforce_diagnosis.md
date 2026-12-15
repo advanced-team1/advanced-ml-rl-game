@@ -46,14 +46,7 @@ See the [recorded pilot results](../experiments/results/pilot/reinforce_diagnosi
 
 ## Compare the candidate on held-out episodes
 
-Use the separate plan to run the two-stage candidate alongside the standard Value Iteration and Q-learning settings. Run each command from the project root in order.
-
-```text
-python -B -m haunted.comparison --plan experiments/plan_reinforce_success.json --runs experiments/runs/reinforce-success train --phase final
-python -B -m haunted.comparison seeds --out experiments/local/final_seeds.json
-python -B -m haunted.comparison --plan experiments/plan_reinforce_success.json --runs experiments/runs/reinforce-success evaluate --phase final --seeds experiments/local/final_seeds.json
-python -B -m haunted.comparison --plan experiments/plan_reinforce_success.json --runs experiments/runs/reinforce-success report --phase final --out experiments/local/reinforce-success-final
-```
+Follow the [final evaluation commands](phase3_evaluation.md#run-order) to train and score the two-stage REINFORCE method alongside Value Iteration and Q-learning using the archived held-out seed release.
 
 The freeze records the training variant, the action rule and each policy digest before evaluation. The REINFORCE convergence plot tracks the original game return even during the success-only warm-up. The held-out episodes use the same original map, rewards and time limit for all three methods.
 

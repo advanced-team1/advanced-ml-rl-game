@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Config and map | `config.py`, `configs/base.json`, `assets/maps/` | A validated board with a map ID and SHA-256, reward settings, episode limit, and training and pilot seeds. |
 | Environment | `environment.py` | Construct `HauntedHouseEnv(config)`, then use `reset(seed=...) -> State` and `step(action) -> StepResult`. A result carries the next state, reward, terminal status, time-limit status, and success. |
-| Planning model | `environment.py` | `states()` enumerates states. `transitions(state, action)` returns the finite distribution of game outcomes for an action. |
+| Planning model | `planner.py` | `states()` enumerates states. `transitions(state, action)` returns the finite distribution of game outcomes for an action. |
 | Policies | `agents/__init__.py` | `policy(state, rng) -> Action`. Greedy and stochastic policies use the same evaluation interface. |
 | Agent training | `agents/` and `training.py` | Each method owns its training signature and returns a policy, a named convergence series, and elapsed training seconds. |
 | Evaluation | `evaluation.py` | `evaluate(env, policy, seeds=..., max_steps=...)` runs a frozen policy and returns episode records, mean total return, and success rate. |
@@ -20,7 +20,7 @@ Python modules are under `src/haunted/`. Headless checks use `python -m haunted 
 
 The episode limit is an external rollout cap. `step()` reports success or ghost failure as termination, and an otherwise unfinished episode at the cap as truncation. A terminal outcome on the last permitted action takes precedence. Reset before taking a step after either condition. Value Iteration plans the discounted game without a countdown state. The team should record the resulting planning/evaluation horizon difference. If time becomes part of the task itself, add it to `State` and to both model and simulator rules before training.
 
-Member 2 verifies the agreement by comparing model outcomes with the simulator on a small map. Start with deterministic transitions, then add seeded sampling parity if the team introduces random dynamics.
+The [planner tests](../tests/test_planner.py) verify agreement between the model and simulator for every state and action on manor-v1 and for seeded rollouts. The separate robustness evaluator applies stochastic actions only at test time.
 
 ## Training and evaluation flow
 

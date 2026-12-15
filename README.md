@@ -1,6 +1,6 @@
 # Haunted House Escape
 
-AIE322 Advanced Machine Learning project. In this 2D gridworld, an agent collects a key and reaches the exit while avoiding ghosts and walls. The planned experiment compares Value Iteration, Q-learning, and tabular REINFORCE on the same game.
+AIE322 Advanced Machine Learning project. In this 2D gridworld, an agent collects a key and reaches the exit while avoiding ghosts and walls. The held-out experiment compares Value Iteration, Q-learning, and tabular REINFORCE on the same game.
 
 The headless environment provides seeded reset, movement, rewards, and episode completion. The repository also provides a shared evaluation interface, keyboard play, and Pygame replay of trained policies.
 
@@ -83,6 +83,8 @@ On macOS or Linux, use `.venv/bin/python` in place of the PowerShell executable 
 - [Experiment protocol and run records](experiments/README.md)
 - [Phase 3 convergence analysis and PNG exports](docs/phase3_convergence.md)
 - [REINFORCE failure analysis and two-stage training experiment](docs/reinforce_diagnosis.md)
-- [Report outline](report/README.md) and [contribution log](report/contribution_log.md)
+- [Final report](report/README.md) and [contribution log](report/contribution_log.md)
+- [Robustness bonus](report/robustness_bonus.md)
+- [Presentation and submission handoff](docs/phase6_submission.md)
 
 Edit `configs/base.json` to change the rewards, step limit, or map. Map paths are relative to the config file. Track small configuration and map revisions together. Local run data lives under `experiments/runs/` and generated figures, checkpoints, and videos live under `artifacts/`.
