@@ -14,7 +14,7 @@ The status describes the evidence that exists in this checkout. Confirm the rema
 | 2.2 Three from-scratch RL methods | 2, 3, 4 | Implementations and checked updates for Value Iteration, Q-learning, and REINFORCE | Stubs |
 | 2.3 Shared game and rewards with comparable conditions | 1, 3, 5 | Versioned config, common policy evaluation, and a documented method-specific setup | Protocol drafted |
 | 2.4 Readable code, comments, and run instructions | 1–6 | Clean-clone verification, documented modules, and clear comments on rules, updates, and experiments | Setup and check ready |
-| 2.5 Visualization or demonstration | 6 | Playable game or policy replay and captioned screenshot or recorded demo | Static preview |
+| 2.5 Visualization or demonstration | 6 | Playable game or policy replay and captioned screenshot or recorded demo | [Manual play, three policy replays, and captured evidence](phase4_demo.md) |
 | 3.1 Held-out, shared evaluation episodes | 5 | Freeze record and matching evaluation episode seeds across agents | Protocol drafted |
 | 3.2 Mean reward, success, convergence, and training time or other justified efficiency measure | 2–5 | Per-run records, table, and plots, including planner sweep/residual data | Record format drafted |
 | 3.3 Run or episode counts and variability | 5 | Repetition and episode counts plus per-metric standard deviation or range when repeated | Record format drafted |

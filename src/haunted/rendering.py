@@ -1,11 +1,12 @@
-"""Pygame preview and frame rendering for the headless Haunted House game."""
+"""Play Haunted House Escape or watch a saved policy in Pygame."""
 
 import argparse
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from .config import GridMap, load_config
-from .environment import HauntedHouseEnv, State, StepResult
+from .demo import AGENT_LABELS, DemoSession, load_replay_policy
+from .environment import Action, HauntedHouseEnv, State, StepResult
 
 if TYPE_CHECKING:
     from pygame import Surface
@@ -40,12 +41,16 @@ class GameRenderer:
         }
         self._tile_font = pygame.font.Font(None, max(12, tile_size // 2))
         self._status_font = pygame.font.Font(None, 24)
+        self._detail_font = pygame.font.Font(None, 18)
 
     @property
     def size(self) -> tuple[int, int]:
         return max(260, self._board_width), self._board_height + _STATUS_HEIGHT
 
-    def draw(self, surface: "Surface", state: State, *, outcome: StepResult | None = None) -> None:
+    def draw(
+        self, surface: "Surface", state: State, *,
+        outcome: StepResult | None = None, detail: str | None = None,
+    ) -> None:
         """Draw a reset State or the state and outcome returned by env.step()."""
         pygame = self._pygame
         tile = self._tile_size
@@ -73,7 +78,13 @@ class GameRenderer:
         y = self._board_height
         surface.fill(tint, pygame.Rect(0, y, self.size[0], _STATUS_HEIGHT))
         text = self._status_font.render(label, True, "#ffffff")
-        surface.blit(text, text.get_rect(midleft=(14, y + _STATUS_HEIGHT // 2)))
+        surface.blit(text, text.get_rect(midleft=(14, y + (13 if detail else _STATUS_HEIGHT // 2))))
+        if detail:
+            subtext = self._detail_font.render(detail, True, "#ecf3f9")
+            available = self.size[0] - 28
+            if subtext.get_width() > available:
+                subtext = pygame.transform.smoothscale(subtext, (available, subtext.get_height()))
+            surface.blit(subtext, subtext.get_rect(midleft=(14, y + 32)))
 
     @staticmethod
     def _status(state: State, outcome: StepResult | None) -> tuple[str, str]:
@@ -86,14 +97,31 @@ class GameRenderer:
         return "Find the key", "#26344b"
 
 
+def draw_demo_frame(
+    renderer: GameRenderer, surface: "Surface", session: DemoSession, label: str, *, paused: bool = False,
+) -> None:
+    mode = f"{label} (paused)" if paused else label
+    detail = f"{mode} | Moves {session.steps} | Return {session.total_reward:+g}"
+    renderer.draw(surface, session.state, outcome=session.outcome, detail=detail)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m haunted.rendering", description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("configs/base.json"))
+    parser.add_argument("--agent", choices=AGENT_LABELS, default="manual")
+    parser.add_argument("--policy", type=Path, help="saved JSON policy for the selected agent")
+    parser.add_argument("--seed", type=int, help="episode seed (default: the first pilot seed)")
+    parser.add_argument("--step-ms", type=int, default=220, help="milliseconds between replay moves")
     args = parser.parse_args()
+    if args.policy is not None and args.agent == "manual":
+        parser.error("--policy requires a trained --agent")
+    if args.step_ms < 1:
+        parser.error("--step-ms must be positive")
     try:
         config = load_config(args.config)
-    except (OSError, ValueError) as error:
-        parser.error(f"{args.config}: {error}")
+        policy = None if args.agent == "manual" else load_replay_policy(args.agent, args.policy)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(f"Unable to load the game or policy: {error}")
     try:
         import pygame
     except ImportError:
@@ -107,16 +135,52 @@ def main() -> None:
         tile = max(1, min(64, 900 // width, 660 // height))
         renderer = GameRenderer(grid, tile)
         screen = pygame.display.set_mode(renderer.size)
-        pygame.display.set_caption(f"Haunted House Escape | {grid.map_id} | Esc to close")
-        state = HauntedHouseEnv(config).reset(seed=config.evaluation.training_seeds[0])
-        renderer.draw(screen, state)
+        label = AGENT_LABELS[args.agent]
+        controls = "Arrows/WASD to move" if policy is None else "Space to pause/resume"
+        pygame.display.set_caption(f"Haunted House Escape | {label} | {controls} | R reset | Esc quit")
+        seed = config.evaluation.pilot_seeds[0] if args.seed is None else args.seed
+        session = DemoSession(HauntedHouseEnv(config), seed, policy)
+        movement = {
+            pygame.K_UP: Action.UP, pygame.K_w: Action.UP,
+            pygame.K_RIGHT: Action.RIGHT, pygame.K_d: Action.RIGHT,
+            pygame.K_DOWN: Action.DOWN, pygame.K_s: Action.DOWN,
+            pygame.K_LEFT: Action.LEFT, pygame.K_a: Action.LEFT,
+        }
+        replay_tick = None
+        paused = False
+        if policy is not None:
+            replay_tick = pygame.event.custom_type()
+            pygame.time.set_timer(replay_tick, args.step_ms)
+
+        draw_demo_frame(renderer, screen, session, label)
         pygame.display.flip()
         while True:
             event = pygame.event.wait()
-            if event.type == pygame.QUIT or (
-                event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE
-            ):
+            if event.type == pygame.QUIT:
                 return
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    return
+                if event.key == pygame.K_r:
+                    session.reset()
+                    paused = False
+                elif policy is None and event.key in movement:
+                    if not session.advance(movement[event.key]):
+                        continue
+                elif policy is not None and event.key == pygame.K_SPACE and not session.finished:
+                    paused = not paused
+                else:
+                    continue
+            elif event.type == replay_tick and not paused:
+                try:
+                    if not session.advance():
+                        continue
+                except KeyError as error:
+                    parser.exit(1, f"Policy has no action for {error}. Check the policy and map.\n")
+            elif event.type != pygame.WINDOWEXPOSED:
+                continue
+            draw_demo_frame(renderer, screen, session, label, paused=paused)
+            pygame.display.flip()
     finally:
         pygame.quit()
 

@@ -10,9 +10,9 @@
 | Policies | `agents/__init__.py` | `policy(state, rng) -> Action`. Greedy and stochastic policies use the same evaluation interface. |
 | Agent training | `agents/` and `training.py` | Each method owns its training signature and returns a policy, a named convergence series, and elapsed training seconds. |
 | Evaluation | `evaluation.py` | `evaluate(env, policy, seeds=..., max_steps=...)` runs a frozen policy and returns episode records, mean total return, and success rate. |
-| Preview and demo | `rendering.py` | The separate preview command loads Pygame. `GameRenderer.draw(surface, state, outcome=...)` consumes the headless API and presents movement, key/exit state, and episode endings. Member 6 can reuse it for keyboard play and policy replay. |
+| Preview and demo | `rendering.py` | The separate Pygame command supports keyboard play and saved-policy replay. `demo.py` drives the headless environment and tracks moves and return. `GameRenderer.draw(...)` displays its state and episode outcome. |
 
-Python modules are under `src/haunted/`. Headless checks use `python -m haunted check`. The map preview uses `python -m haunted.rendering`.
+Python modules are under `src/haunted/`. Headless checks use `python -m haunted check`. The playable demo uses `python -m haunted.rendering`. See the [controls and evidence](phase4_demo.md).
 
 ## Environment and planner agreement
 
