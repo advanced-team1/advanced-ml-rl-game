@@ -1,0 +1,33 @@
+{
+  "description": "Held-out comparison plan for the success-warm-up REINFORCE candidate.",
+  "schema_version": 1,
+  "methods": {
+    "value_iteration": {
+      "solves": 3,
+      "hyperparameters": {
+        "gamma": 0.99,
+        "theta": 1e-08
+      }
+    },
+    "q_learning": {
+      "hyperparameters": {
+        "alpha": 0.1,
+        "gamma": 0.99,
+        "epsilon_start": 1.0,
+        "epsilon_decay": 0.995,
+        "min_epsilon": 0.01,
+        "episodes_per_seed": 1000
+      }
+    },
+    "reinforce": {
+      "episodes": 4000,
+      "evaluation_action_rule": "sampled",
+      "hyperparameters": {
+        "learning_rate": 0.0005,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "success_warmup_episodes": 2000
+    }
+  }
+}

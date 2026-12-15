@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "phase": "final",
+  "frozen_utc": "2026-12-15T19:28:16+00:00",
+  "git_commit": "0bdfa5344955113b08058ec99d106aa0e2a694b5",
+  "tracked_files_modified": false,
+  "config_sha256": "0f57cbae75208098b56dcd1e8bc1c7cc2601a48086c4555eea279e647c1c2f8f",
+  "map_sha256": "fb21dbe2c476bf64a0992de1526bda0f82542b049267534698980c7ba34815ac",
+  "plan_sha256": "97430b9a45e03ac9e025338f7550b2ad272d895268290449f73b7ac855f7a449",
+  "plan": {
+    "description": "Held-out comparison plan for the success-warm-up REINFORCE candidate.",
+    "schema_version": 1,
+    "methods": {
+      "value_iteration": {
+        "solves": 3,
+        "hyperparameters": {
+          "gamma": 0.99,
+          "theta": 1e-08
+        }
+      },
+      "q_learning": {
+        "hyperparameters": {
+          "alpha": 0.1,
+          "gamma": 0.99,
+          "epsilon_start": 1.0,
+          "epsilon_decay": 0.995,
+          "min_epsilon": 0.01,
+          "episodes_per_seed": 1000
+        }
+      },
+      "reinforce": {
+        "episodes": 4000,
+        "evaluation_action_rule": "sampled",
+        "hyperparameters": {
+          "learning_rate": 0.0005,
+          "gamma": 0.99,
+          "baseline_decay": 0.9
+        },
+        "success_warmup_episodes": 2000
+      }
+    }
+  },
+  "evaluation_action_rules": {
+    "value_iteration": "greedy table lookup; ties to the first action in UP, RIGHT, DOWN, LEFT order",
+    "q_learning": "greedy over the Q-table; ties broken with the policy RNG",
+    "reinforce": "sampled from the softmax action probabilities"
+  },
+  "max_steps": 80,
+  "runs": [
+    {
+      "run_id": "final-value_iteration-r1",
+      "algorithm": "value_iteration",
+      "policy_sha256": "2f1e06d6773acd39ef5a5ea157cf15a13129102685b54016e5cbfa58d2fff407"
+    },
+    {
+      "run_id": "final-value_iteration-r2",
+      "algorithm": "value_iteration",
+      "policy_sha256": "2f1e06d6773acd39ef5a5ea157cf15a13129102685b54016e5cbfa58d2fff407"
+    },
+    {
+      "run_id": "final-value_iteration-r3",
+      "algorithm": "value_iteration",
+      "policy_sha256": "2f1e06d6773acd39ef5a5ea157cf15a13129102685b54016e5cbfa58d2fff407"
+    },
+    {
+      "run_id": "final-q_learning-r1",
+      "algorithm": "q_learning",
+      "policy_sha256": "e1eca3cdc2dac8dea83e3bc7dc993fabef81b3de922a7e9e975f4eef735fe16d"
+    },
+    {
+      "run_id": "final-q_learning-r2",
+      "algorithm": "q_learning",
+      "policy_sha256": "f2f009962fb12f7cb8d35349cdd7ecc9ba68cfc8eb4f5b3a4dd91458f7591811"
+    },
+    {
+      "run_id": "final-q_learning-r3",
+      "algorithm": "q_learning",
+      "policy_sha256": "b0059a28f9b64b1d9fa65f0b4a096c6b79aaa4503c7dcc02f260f063995de09a"
+    },
+    {
+      "run_id": "final-reinforce-r1",
+      "algorithm": "reinforce",
+      "policy_sha256": "93955deaec0acfe143f5c5b91d390ba195a3c60765ebfbfc43e326e5ad17e95a"
+    },
+    {
+      "run_id": "final-reinforce-r2",
+      "algorithm": "reinforce",
+      "policy_sha256": "dd6f199202cd3caa7bd3874c5532e098244725842cd3ece9a4ba5f0d0c17a294"
+    },
+    {
+      "run_id": "final-reinforce-r3",
+      "algorithm": "reinforce",
+      "policy_sha256": "d3db3ad479950d9e889fb6ee7a47c1fe9c83ce79bdd2fa506baef6fee6022639"
+    }
+  ]
+}

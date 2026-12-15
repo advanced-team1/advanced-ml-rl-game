@@ -1,0 +1,721 @@
+{
+  "phase": "pilot",
+  "map_id": "manor-v1",
+  "map_digest": "fb21dbe2c476bf64a0992de1526bda0f82542b049267534698980c7ba34815ac",
+  "rewards": {
+    "step": -1.0,
+    "blocked_move": -10.0,
+    "collectible": 30.0,
+    "hazard": -30.0,
+    "exit": 100.0
+  },
+  "max_steps": 80,
+  "training_seeds": [
+    101,
+    102,
+    103
+  ],
+  "pilot_seeds": [
+    201,
+    202,
+    203
+  ],
+  "episodes_per_run": 4000,
+  "success_signal": 100.0,
+  "baseline_policy_file": "artifacts\\reinforce_state_baseline_policy.json",
+  "diagnosis": {
+    "uniform": {
+      "success_probability": 0.008895499214214982,
+      "ghost_probability": 0.4616303052493977,
+      "timeout_probability": 0.5294741955363872,
+      "mean_return": -358.9837098553514
+    },
+    "saved_baseline": {
+      "success_probability": 0.0037756125847125646,
+      "ghost_probability": 0.9826971072921865,
+      "timeout_probability": 0.013527280123101598,
+      "mean_return": -70.80828326746166
+    },
+    "after_key": {
+      "state": {
+        "position": [
+          5,
+          1
+        ],
+        "collected_mask": 1,
+        "hazard_phase": 0
+      },
+      "remaining_steps": 76,
+      "action_probabilities": {
+        "UP": 0.10451551183360237,
+        "RIGHT": 0.628873600557345,
+        "DOWN": 0.1343926797026324,
+        "LEFT": 0.13221820790642017
+      },
+      "forced_action_then_saved_policy": {
+        "UP": {
+          "success_probability": 0.024646700981582413,
+          "ghost_probability": 0.9209811525243741,
+          "timeout_probability": 0.054372146494043476,
+          "mean_return": -114.20000182813709
+        },
+        "RIGHT": {
+          "success_probability": 0.0009616845359415999,
+          "ghost_probability": 0.9965559895528574,
+          "timeout_probability": 0.002482325911201451,
+          "mean_return": -51.776264886000504
+        },
+        "DOWN": {
+          "success_probability": 0.00427821020059862,
+          "ghost_probability": 0.9854882034681302,
+          "timeout_probability": 0.010233586331271098,
+          "mean_return": -75.5956233053344
+        },
+        "LEFT": {
+          "success_probability": 0.00427821020059862,
+          "ghost_probability": 0.9854882034681302,
+          "timeout_probability": 0.010233586331271098,
+          "mean_return": -75.5956233053344
+        }
+      }
+    }
+  },
+  "summary": {
+    "legacy_return": {
+      "wins": 0,
+      "episodes": 9,
+      "pilot_mean_return": -33.44444444444444,
+      "exact_mean_success": 0.0011549873067798113,
+      "exact_mean_return": -29.66415614094905,
+      "exact_min_success": 0.0009127471489939036
+    },
+    "corrected_return": {
+      "wins": 0,
+      "episodes": 9,
+      "pilot_mean_return": -10.666666666666666,
+      "exact_mean_success": 5.828468642487699e-05,
+      "exact_mean_return": -9.414646974662636,
+      "exact_min_success": 2.003878175546034e-05
+    },
+    "success_then_return": {
+      "wins": 9,
+      "episodes": 9,
+      "pilot_mean_return": 106.22222222222223,
+      "exact_mean_success": 0.9971768489319354,
+      "exact_mean_return": 108.09448314904256,
+      "exact_min_success": 0.9959477982717991
+    }
+  },
+  "runs": [
+    {
+      "variant": "legacy_return",
+      "training_seed": 101,
+      "hyperparameters": {
+        "learning_rate": 0.001,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": false,
+      "stages": [
+        {
+          "training_signal": "return",
+          "episodes": 4000,
+          "training_wins": 25,
+          "training_seconds": 2.1486686998978257,
+          "exact_outcome": {
+            "success_probability": 0.0009127471489939036,
+            "ghost_probability": 0.9971314466085359,
+            "timeout_probability": 0.0019558062424706616,
+            "mean_return": -28.13464530054556
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": -42.0,
+          "success": false,
+          "steps": 12,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00016579986549913883
+        },
+        {
+          "seed": 202,
+          "episode_return": -40.0,
+          "success": false,
+          "steps": 10,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 8.5500068962574e-05
+        },
+        {
+          "seed": 203,
+          "episode_return": -22.0,
+          "success": false,
+          "steps": 12,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00010410021059215069
+        }
+      ],
+      "policy_file": "legacy_return-seed-101-policy.json"
+    },
+    {
+      "variant": "legacy_return",
+      "training_seed": 102,
+      "hyperparameters": {
+        "learning_rate": 0.001,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": false,
+      "stages": [
+        {
+          "training_signal": "return",
+          "episodes": 4000,
+          "training_wins": 19,
+          "training_seconds": 2.3853331999853253,
+          "exact_outcome": {
+            "success_probability": 0.0011458767714198459,
+            "ghost_probability": 0.9964583311120969,
+            "timeout_probability": 0.002395792116483031,
+            "mean_return": -30.26058200260425
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": -42.0,
+          "success": false,
+          "steps": 12,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00022320006974041462
+        },
+        {
+          "seed": 202,
+          "episode_return": -40.0,
+          "success": false,
+          "steps": 10,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00014430005103349686
+        },
+        {
+          "seed": 203,
+          "episode_return": -22.0,
+          "success": false,
+          "steps": 12,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00017539993859827518
+        }
+      ],
+      "policy_file": "legacy_return-seed-102-policy.json"
+    },
+    {
+      "variant": "legacy_return",
+      "training_seed": 103,
+      "hyperparameters": {
+        "learning_rate": 0.001,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": false,
+      "stages": [
+        {
+          "training_signal": "return",
+          "episodes": 4000,
+          "training_wins": 30,
+          "training_seconds": 2.7885972999501973,
+          "exact_outcome": {
+            "success_probability": 0.0014063379999256845,
+            "ghost_probability": 0.9960152652041037,
+            "timeout_probability": 0.0025783967959707864,
+            "mean_return": -30.597241119697344
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": -42.0,
+          "success": false,
+          "steps": 12,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00013539986684918404
+        },
+        {
+          "seed": 202,
+          "episode_return": -29.0,
+          "success": false,
+          "steps": 9,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 8.09000339359045e-05
+        },
+        {
+          "seed": 203,
+          "episode_return": -22.0,
+          "success": false,
+          "steps": 12,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00010389997623860836
+        }
+      ],
+      "policy_file": "legacy_return-seed-103-policy.json"
+    },
+    {
+      "variant": "corrected_return",
+      "training_seed": 101,
+      "hyperparameters": {
+        "learning_rate": 0.0005,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": true,
+      "stages": [
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 0,
+          "training_seconds": 0.7587756998836994,
+          "exact_outcome": {
+            "success_probability": 0.0001821483190930974,
+            "ghost_probability": 0.9996564297295233,
+            "timeout_probability": 0.0001614219513836585,
+            "mean_return": -11.922638590725716
+          }
+        },
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 0,
+          "training_seconds": 0.42408140003681183,
+          "exact_outcome": {
+            "success_probability": 6.739680421415163e-05,
+            "ghost_probability": 0.9998859319289218,
+            "timeout_probability": 4.667126686339088e-05,
+            "mean_return": -9.465261916687108
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": -18.0,
+          "success": false,
+          "steps": 8,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.0001026000827550888
+        },
+        {
+          "seed": 202,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 6.490014493465424e-05
+        },
+        {
+          "seed": 203,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 6.240000948309898e-05
+        }
+      ],
+      "policy_file": "corrected_return-seed-101-policy.json"
+    },
+    {
+      "variant": "corrected_return",
+      "training_seed": 102,
+      "hyperparameters": {
+        "learning_rate": 0.0005,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": true,
+      "stages": [
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 4,
+          "training_seconds": 0.7063602001871914,
+          "exact_outcome": {
+            "success_probability": 0.00019426684910965123,
+            "ghost_probability": 0.9996748448666898,
+            "timeout_probability": 0.00013088828419978636,
+            "mean_return": -12.076993277160105
+          }
+        },
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 0,
+          "training_seconds": 0.5541950999759138,
+          "exact_outcome": {
+            "success_probability": 8.741847330501899e-05,
+            "ghost_probability": 0.9998682688827512,
+            "timeout_probability": 4.4312643944053386e-05,
+            "mean_return": -9.486580292864161
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": -18.0,
+          "success": false,
+          "steps": 8,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00010710000060498714
+        },
+        {
+          "seed": 202,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 6.360001862049103e-05
+        },
+        {
+          "seed": 203,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 6.260001100599766e-05
+        }
+      ],
+      "policy_file": "corrected_return-seed-102-policy.json"
+    },
+    {
+      "variant": "corrected_return",
+      "training_seed": 103,
+      "hyperparameters": {
+        "learning_rate": 0.0005,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": true,
+      "stages": [
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 0,
+          "training_seconds": 0.7421971000730991,
+          "exact_outcome": {
+            "success_probability": 4.8304955852166505e-05,
+            "ghost_probability": 0.9998581790557638,
+            "timeout_probability": 9.351598838466482e-05,
+            "mean_return": -11.670156054496944
+          }
+        },
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 0,
+          "training_seconds": 0.47341280011460185,
+          "exact_outcome": {
+            "success_probability": 2.003878175546034e-05,
+            "ghost_probability": 0.9999573031531765,
+            "timeout_probability": 2.2658065068535482e-05,
+            "mean_return": -9.292098714436637
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": -18.0,
+          "success": false,
+          "steps": 8,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00015329988673329353
+        },
+        {
+          "seed": 202,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.0001012999564409256
+        },
+        {
+          "seed": 203,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 9.740004315972328e-05
+        }
+      ],
+      "policy_file": "corrected_return-seed-103-policy.json"
+    },
+    {
+      "variant": "success_then_return",
+      "training_seed": 101,
+      "hyperparameters": {
+        "learning_rate": 0.0005,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": true,
+      "stages": [
+        {
+          "training_signal": "success",
+          "episodes": 2000,
+          "training_wins": 688,
+          "training_seconds": 2.8364655000623316,
+          "exact_outcome": {
+            "success_probability": 0.9665290921469422,
+            "ghost_probability": 0.03164368231782785,
+            "timeout_probability": 0.0018272255352300194,
+            "mean_return": 9.701713671721816
+          }
+        },
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 1982,
+          "training_seconds": 0.8921986999921501,
+          "exact_outcome": {
+            "success_probability": 0.997336021922891,
+            "ghost_probability": 0.0026406001957071106,
+            "timeout_probability": 2.3377881402109786e-05,
+            "mean_return": 108.06298136179883
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": 94.0,
+          "success": true,
+          "steps": 16,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00024669989943504333
+        },
+        {
+          "seed": 202,
+          "episode_return": 116.0,
+          "success": true,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.0001313001848757267
+        },
+        {
+          "seed": 203,
+          "episode_return": 116.0,
+          "success": true,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00012039998546242714
+        }
+      ],
+      "policy_file": "success_then_return-seed-101-policy.json"
+    },
+    {
+      "variant": "success_then_return",
+      "training_seed": 102,
+      "hyperparameters": {
+        "learning_rate": 0.0005,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": true,
+      "stages": [
+        {
+          "training_signal": "success",
+          "episodes": 2000,
+          "training_wins": 624,
+          "training_seconds": 2.2709608001168817,
+          "exact_outcome": {
+            "success_probability": 0.9640892105685338,
+            "ghost_probability": 0.03427067359009162,
+            "timeout_probability": 0.001640115841375454,
+            "mean_return": 12.589400317361527
+          }
+        },
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 1985,
+          "training_seconds": 0.9479440001305193,
+          "exact_outcome": {
+            "success_probability": 0.9959477982717991,
+            "ghost_probability": 0.004013925632324568,
+            "timeout_probability": 3.827609587649304e-05,
+            "mean_return": 107.67322630424033
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": 94.0,
+          "success": true,
+          "steps": 16,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00037020002491772175
+        },
+        {
+          "seed": 202,
+          "episode_return": 116.0,
+          "success": true,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00020910007879137993
+        },
+        {
+          "seed": 203,
+          "episode_return": 105.0,
+          "success": true,
+          "steps": 15,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00018800003454089165
+        }
+      ],
+      "policy_file": "success_then_return-seed-102-policy.json"
+    },
+    {
+      "variant": "success_then_return",
+      "training_seed": 103,
+      "hyperparameters": {
+        "learning_rate": 0.0005,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": true,
+      "stages": [
+        {
+          "training_signal": "success",
+          "episodes": 2000,
+          "training_wins": 1068,
+          "training_seconds": 2.070437500020489,
+          "exact_outcome": {
+            "success_probability": 0.9788569758612213,
+            "ghost_probability": 0.020461422592204553,
+            "timeout_probability": 0.000681601546574372,
+            "mean_return": 33.32248521703867
+          }
+        },
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 1981,
+          "training_seconds": 0.8379472999367863,
+          "exact_outcome": {
+            "success_probability": 0.9982467266011159,
+            "ghost_probability": 0.0017457608422854981,
+            "timeout_probability": 7.5125565990435244e-06,
+            "mean_return": 108.54724178108852
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": 94.0,
+          "success": true,
+          "steps": 16,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.0002902999985963106
+        },
+        {
+          "seed": 202,
+          "episode_return": 116.0,
+          "success": true,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.0001976999919861555
+        },
+        {
+          "seed": 203,
+          "episode_return": 105.0,
+          "success": true,
+          "steps": 15,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00020070001482963562
+        }
+      ],
+      "policy_file": "success_then_return-seed-103-policy.json"
+    }
+  ],
+  "robustness": {
+    "method": "success_then_return",
+    "kind": "additional action RNG seeds, evaluated by exact transition probabilities",
+    "minimum_success": 0.9950373040596093,
+    "runs": [
+      {
+        "action_rng_seed": 104,
+        "exact_outcome": {
+          "success_probability": 0.9965036622206019,
+          "ghost_probability": 0.003484294903045716,
+          "timeout_probability": 1.2042876352724976e-05,
+          "mean_return": 107.80983438447406
+        }
+      },
+      {
+        "action_rng_seed": 105,
+        "exact_outcome": {
+          "success_probability": 0.9950373040596093,
+          "ghost_probability": 0.0049432203984476515,
+          "timeout_probability": 1.9475541944141804e-05,
+          "mean_return": 107.5828829424484
+        }
+      },
+      {
+        "action_rng_seed": 106,
+        "exact_outcome": {
+          "success_probability": 0.9968629681280516,
+          "ghost_probability": 0.0031066232844512063,
+          "timeout_probability": 3.0408587496931428e-05,
+          "mean_return": 107.93623117646356
+        }
+      },
+      {
+        "action_rng_seed": 107,
+        "exact_outcome": {
+          "success_probability": 0.9972589464857821,
+          "ghost_probability": 0.0027147970273230493,
+          "timeout_probability": 2.625648689450507e-05,
+          "mean_return": 108.2714256251355
+        }
+      },
+      {
+        "action_rng_seed": 108,
+        "exact_outcome": {
+          "success_probability": 0.9964292988943768,
+          "ghost_probability": 0.00355473300656809,
+          "timeout_probability": 1.5968099055195138e-05,
+          "mean_return": 108.04715111153354
+        }
+      }
+    ]
+  }
+}
