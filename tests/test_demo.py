@@ -116,3 +116,16 @@ def test_replay_timer_obeys_pause_resume_and_restart(preview, monkeypatch):
     assert "(paused)" in frames[2][1]
     assert "(paused)" not in frames[3][1]
     assert frames[-1][1] == "Q-learning | Moves 1 | Return -1"
+
+
+def test_default_reinforce_replay_escapes_on_documented_seed(preview, monkeypatch):
+    pygame, run = preview
+    tick = pygame.USEREVENT
+    monkeypatch.setattr(pygame.event, "custom_type", lambda: tick)
+    config = load_config(CONFIG)
+    events = [pygame.event.Event(tick) for _ in range(config.max_steps)]
+    events.append(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE))
+
+    frames, _ = run(events, "--agent", "reinforce", "--seed", "301")
+
+    assert frames[-1] == (config.grid.positions("E")[0], "REINFORCE | Moves 16 | Return +94")

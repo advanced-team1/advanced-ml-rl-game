@@ -11,7 +11,7 @@ from .environment import Action, Environment, StepResult
 POLICY_FILES = {
     "value-iteration": Path("artifacts/value_iteration_policy.json"),
     "q-learning": Path("artifacts/q_learning_policy.json"),
-    "reinforce": Path("artifacts/reinforce_state_baseline_policy.json"),
+    "reinforce": Path("artifacts/reinforce_diagnosis/success_then_return-seed-101-policy.json"),
 }
 AGENT_LABELS = {
     "manual": "Keyboard",
@@ -23,9 +23,13 @@ AGENT_LABELS = {
 
 def load_replay_policy(agent: str, path: Path | None = None) -> Policy:
     """Load a saved policy using the same action rule as shared evaluation."""
-    plan_path = Path("experiments/plan.json")
-    plan = load_plan(plan_path if plan_path.is_file() else None)
-    return load_frozen_policy(agent.replace("-", "_"), path or POLICY_FILES[agent], plan)
+    policy_path = path or POLICY_FILES[agent]
+    if agent == "reinforce" and policy_path.resolve() == POLICY_FILES[agent].resolve():
+        plan = load_plan(Path("experiments/plan_reinforce_success.json"))
+    else:
+        plan_path = Path("experiments/plan.json")
+        plan = load_plan(plan_path if plan_path.is_file() else None)
+    return load_frozen_policy(agent.replace("-", "_"), policy_path, plan)
 
 
 class DemoSession:
