@@ -2,7 +2,7 @@
 
 AIE322 Advanced Machine Learning project. In this 2D gridworld, an agent collects a key and reaches the exit while avoiding ghosts and walls. The planned experiment compares Value Iteration, Q-learning, and tabular REINFORCE on the same game.
 
-The headless environment provides seeded reset, movement, rewards, and episode completion. The repository also provides a shared evaluation interface and a Pygame state preview.
+The headless environment provides seeded reset, movement, rewards, and episode completion. The repository also provides a shared evaluation interface, keyboard play, and Pygame replay of trained policies.
 
 ## Setup and verification
 
@@ -48,7 +48,7 @@ for action in route:
         break
 ```
 
-### Optional map preview
+### Play or replay in Pygame
 
 On Windows, keep `PYTHONPATH` from the setup above and run:
 
@@ -56,7 +56,17 @@ On Windows, keep `PYTHONPATH` from the setup above and run:
 & .\.venv\Scripts\python.exe -B -m haunted.rendering --config .\configs\base.json
 ```
 
-On macOS or Linux, use `.venv/bin/python` in place of the PowerShell executable invocation. Press Esc or close the window to exit. The preview draws the starting state. `GameRenderer.draw(screen, outcome.state, outcome=outcome)` also draws movement, collected keys, exit status, and episode endings for callers that drive the environment. Member 6 owns the keyboard and policy-replay controls. [Pygame package and installation reference](https://pypi.org/project/pygame/2.6.1/).
+Use the arrow keys or **WASD** to move. Press **R** to restart, or **Esc** to close. The status panel shows the current objective or episode ending, moves taken, and cumulative return.
+
+Watch the saved Q-learning policy on the first pilot seed:
+
+```powershell
+& .\.venv\Scripts\python.exe -B -m haunted.rendering --agent q-learning --seed 201
+```
+
+Select `--agent value-iteration` or `--agent reinforce` to replay another saved policy. **Space** pauses or resumes replay. Use `--step-ms` to change the speed and `--policy` to load a compatible JSON policy file. Replay uses the same action selection and seed handling as the evaluator.
+
+On macOS or Linux, use `.venv/bin/python` in place of the PowerShell executable invocation. [Phase 4 screenshots and demo](docs/phase4_demo.md).
 
 ## Project guide
 
