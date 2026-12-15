@@ -16,6 +16,6 @@
 
 ## Integrated release candidate
 
-- The Phase 5 report and robustness supplement are both included. The final report is the package's primary PDF and the bonus is a separate supplement.
+- The Phase 5 report and robustness supplement are both included. The presentation adds an optional eleventh slide on the robustness experiment. The final report is the package's primary PDF and the bonus is a separate supplement.
 - The integrated worktree passed the manor-v1 config check and the full suite with 108 tests and 33 subtests. Tracked Markdown files were checked for broken relative links.
 - The release procedure starts from a clean clone of main. Validate the archive after it is built and preserve the source revision in the submission manifest.

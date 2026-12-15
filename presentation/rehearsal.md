@@ -11,7 +11,7 @@ Use [the PowerPoint deck](haunted_house_escape.pptx). The timings below are a re
 | 7–8. Held-out evaluation and comparison | Member 5 | 1:15 | Explain the freeze, repeated runs, variability, and limitations. |
 | 9–10. Demo and conclusions | Member 6 | 1:20 | Play the REINFORCE replay on seed 301, show the captured fallback, then close. |
 
-Total target is **7 minutes**, with individual discussion afterward. Every member should be ready to explain the whole project and open one artifact showing their own contribution. Record one remaining issue and one clear handoff after the first rehearsal.
+Total target is **7 minutes**, with individual discussion afterward. If the instructor asks about the optional bonus, Member 5 presents slide 11 after the core deck. Every member should be ready to explain the whole project and open one artifact showing their own contribution. Record one remaining issue and one clear handoff after the first rehearsal.
 
 ## Rehearsal checks
 
