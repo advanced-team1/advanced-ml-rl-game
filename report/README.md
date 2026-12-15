@@ -1,15 +1,20 @@
-# Final report outline
+# Final report
 
-Member 4 assembles one team report. Use the table to gather drafts and evidence. Label each figure and table and refer to it in the text.
+- [Word report](Haunted%20House%20Escape%20-%20Final%20Report.docx)
+- [Submission PDF](Haunted%20House%20Escape%20-%20Final%20Report.pdf)
 
-| Required section | Draft owners | Evidence |
-| --- | --- | --- |
-| Project objective and game description | 1 | Design goal, rules, map and player objective |
-| State, action, transition, reward, and termination | 1, 2 | MDP specification, assumptions, pseudocode, and time-limit treatment |
-| Algorithm descriptions and key update equations | 2, 3, 4 | Bellman update, Q-learning update, REINFORCE objective and update |
-| Implementation and training setup | 1–4 | Shared architecture, method-specific settings, budgets, seeds, and hyperparameter table |
-| Evaluation protocol, results and comparative analysis | 5 | Held-out evaluation summary, return and success table, training cost and variability, convergence plots, and comparisons by metric |
-| Challenges, limitations, conclusion and references | 4, with input from all | Observed tradeoffs, supported conclusions, and sources |
-| Team contribution table | 6, with verification from all | Specific member tasks and links to supporting work from the contribution log |
+The two files contain the same report for the required AIE322 work. The PDF is the formatted submission copy. The Word file remains editable for the team's final name and roster checks.
 
-Include captioned game or policy evidence from Member 6. Use completed experiments and verified run records when writing results and conclusions.
+| Required area | Report section |
+| --- | --- |
+| Objective and game description | Section 1, map and demo |
+| State, action, transition, reward and termination | Section 2, rules and pseudocode |
+| Algorithm descriptions and equations | Section 3, Value Iteration, Q-learning and REINFORCE |
+| Implementation and hyperparameters | Section 4, training and software structure |
+| Evaluation, results and comparison | Section 5, held-out protocol, metrics and convergence |
+| Challenges, limitations, conclusion and references | Section 6 and the reference list |
+| Contributions | Section 7, six documented member roles |
+
+The [official results](../experiments/results/final/results.md) use three runs and 90 held-out episodes per method on manor-v1. The [contribution log](contribution_log.md) lists supporting evidence. The separate [robustness bonus](https://github.com/advanced-team1/advanced-ml-rl-game/tree/experiment/robustness-bonus) has its own protocol, results and supplement.
+
+The [Phase 6 submission tool](https://github.com/advanced-team1/advanced-ml-rl-game/blob/feat/phase6-submission-handoff/docs/phase6_submission.md) accepts this PDF as the final report input.
