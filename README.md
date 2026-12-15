@@ -84,5 +84,6 @@ On macOS or Linux, use `.venv/bin/python` in place of the PowerShell executable 
 - [Phase 3 convergence analysis and PNG exports](docs/phase3_convergence.md)
 - [REINFORCE failure analysis and two-stage training experiment](docs/reinforce_diagnosis.md)
 - [Report outline](report/README.md) and [contribution log](report/contribution_log.md)
+- [Presentation and submission handoff](docs/phase6_submission.md)
 
 Edit `configs/base.json` to change the rewards, step limit, or map. Map paths are relative to the config file. Track small configuration and map revisions together. Local run data lives under `experiments/runs/` and generated figures, checkpoints, and videos live under `artifacts/`.
