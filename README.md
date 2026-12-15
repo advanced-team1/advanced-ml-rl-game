@@ -64,7 +64,13 @@ Watch the saved Q-learning policy on the first pilot seed:
 & .\.venv\Scripts\python.exe -B -m haunted.rendering --agent q-learning --seed 201
 ```
 
-Select `--agent value-iteration` or `--agent reinforce` to replay another saved policy. **Space** pauses or resumes replay. Use `--step-ms` to change the speed and `--policy` to load a compatible JSON policy file. Replay uses the same action selection and seed handling as the evaluator.
+Watch the REINFORCE checkpoint from the [held-out comparison](experiments/results/final/results.md) on seed 301:
+
+```powershell
+& .\.venv\Scripts\python.exe -B -m haunted.rendering --agent reinforce --seed 301
+```
+
+Select `--agent value-iteration` to replay the planner's saved policy. **Space** pauses or resumes replay. Use `--step-ms` to change the speed and `--policy` to load a compatible JSON policy file. Replay uses the same action selection and seed handling as the evaluator.
 
 On macOS or Linux, use `.venv/bin/python` in place of the PowerShell executable invocation. [Phase 4 screenshots and demo](docs/phase4_demo.md).
 
