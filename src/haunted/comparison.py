@@ -227,6 +227,11 @@ def load_plan(path: Path | None) -> dict:
         raise ValueError("reinforce evaluation_action_rule must be 'sampled' or 'greedy'")
     if type(methods["reinforce"]["episodes"]) is not int or methods["reinforce"]["episodes"] < 1:
         raise ValueError("reinforce episodes must be a positive integer")
+    reinforce = methods["reinforce"]
+    if "success_warmup_episodes" in reinforce:
+        warmup = reinforce["success_warmup_episodes"]
+        if type(warmup) is not int or not 0 < warmup < reinforce["episodes"]:
+            raise ValueError("reinforce success_warmup_episodes must be a positive integer below episodes")
     if type(methods["value_iteration"]["solves"]) is not int or methods["value_iteration"]["solves"] < 1:
         raise ValueError("value_iteration solves must be a positive integer")
     return plan
@@ -295,6 +300,30 @@ def _train_one(method: str, config: ProjectConfig, plan: dict, run_dir: Path, se
                                 "states": result.num_states},
             "policy_file": policy_file,
         }
+    if method == "reinforce" and "success_warmup_episodes" in spec:
+        from .reinforce_diagnosis import train_stages
+
+        warmup = spec["success_warmup_episodes"]
+        finetune = spec["episodes"] - warmup
+        episode_returns = []
+        policy, stages = train_stages(
+            config, ReinforceHyperparameters(**spec["hyperparameters"]), seed,
+            (("success", warmup), ("return", finetune)),
+            discounted_objective=True, episode_returns=episode_returns,
+        )
+        policy.save(policy_file)
+        return {
+            "convergence": _convergence("episode_return", episode_returns),
+            "training_seconds": sum(stage["training_seconds"] for stage in stages),
+            "model_build_seconds": None,
+            "training_budget": {"episodes": spec["episodes"], "success_warmup_episodes": warmup},
+            "training_stages": stages,
+            "timer_boundary": (
+                "training_seconds sums the two episode loops, including env stepping. "
+                "The between-stage exact outcome checks are excluded."
+            ),
+            "policy_file": policy_file,
+        }
     env = HauntedHouseEnv(config)
     if method == "q_learning":
         params = QLearningHyperparameters(**spec["hyperparameters"])
@@ -351,7 +380,7 @@ def train_stage(config: ProjectConfig, config_path: Path, plan: dict, phase: str
                 "config": config_snapshot(config, config_path),
                 "hyperparameters": {
                     **spec["hyperparameters"],
-                    **({"episodes": spec["episodes"]} if method == "reinforce" else {}),
+                    **{key: spec[key] for key in ("episodes", "success_warmup_episodes") if key in spec},
                     "evaluation_action_rule": action_rule(method, plan),
                 },
                 "repeat_index": index,
@@ -561,7 +590,11 @@ def _range(stat: dict, digits: int = 2, scale: float = 1.0, unit: str = "") -> s
 def _budget(budget: dict) -> str:
     if "sweeps" in budget:
         return f"{budget['solves_in_series']} solves, {budget['states']} states, {budget['sweeps']} sweeps"
-    return f"{budget['episodes']} training episodes per run"
+    episodes = budget["episodes"]
+    if "success_warmup_episodes" in budget:
+        warmup = budget["success_warmup_episodes"]
+        return f"{episodes} episodes per run ({warmup} success-only, {episodes - warmup} original rewards)"
+    return f"{episodes} training episodes per run"
 
 
 def table_rows(summary: dict) -> list[dict]:
@@ -689,6 +722,14 @@ def results_markdown(summary: dict) -> str:
                 f"- {m['label']}: every evaluation episode in every run was identical, so the evaluation "
                 "seeds add no variation. Variability comes from the independent training runs."
             )
+    reinforce = summary["methods"].get("reinforce")
+    if reinforce and "success_warmup_episodes" in reinforce["training_budget"]:
+        out += [
+            "",
+            "REINFORCE used a terminal success-only training signal during warm-up "
+            "and the original game rewards during fine-tuning. The convergence plot "
+            "uses the original game returns throughout. All evaluations use the original rewards.",
+        ]
     out += [
         "",
         "## Figures",

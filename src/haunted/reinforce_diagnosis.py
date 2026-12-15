@@ -103,6 +103,7 @@ def train_stages(
     stages: tuple[tuple[str, int], ...],
     *,
     discounted_objective: bool,
+    episode_returns: list[float] | None = None,
 ) -> tuple[ReinforceAgent, list[dict]]:
     """Train every episode from the original start, with a reward signal per stage."""
     env = HauntedHouseEnv(config)
@@ -118,7 +119,9 @@ def train_stages(
         wins = 0
         started = perf_counter()
         for _ in range(episodes):
-            trajectory, outcome, _ = collect_episode(env, agent, rng, seed=next(environment_seeds))
+            trajectory, outcome, episode_return = collect_episode(env, agent, rng, seed=next(environment_seeds))
+            if episode_returns is not None:
+                episode_returns.append(episode_return)
             wins += outcome.success
             if signal == "success":
                 # Use a terminal success signal only in the warm-up objective.

@@ -366,6 +366,29 @@ class PlanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "momentum"):
                 cmp.load_plan(path)
 
+    def test_success_warmup_plan_uses_two_stages_and_records_game_returns(self):
+        plan = tiny_plan()
+        plan["methods"]["reinforce"]["success_warmup_episodes"] = 8
+        config = load_config(BASE_CONFIG)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "plan.json"
+            path.write_text(json.dumps(plan), encoding="utf-8")
+            outcome = cmp._train_one("reinforce", config, cmp.load_plan(path), root, 101)
+            self.assertTrue(outcome["policy_file"].exists())
+            self.assertEqual(
+                [(stage["training_signal"], stage["episodes"]) for stage in outcome["training_stages"]],
+                [("success", 8), ("return", 12)],
+            )
+            points = outcome["convergence"]["points"]
+            self.assertEqual(len(points), 20)
+            self.assertTrue(any(point["value"] < 0 for point in points[:8]))
+
+            plan["methods"]["reinforce"]["success_warmup_episodes"] = 20
+            path.write_text(json.dumps(plan), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "success_warmup_episodes"):
+                cmp.load_plan(path)
+
     def test_bad_action_rule_is_rejected(self):
         plan = copy.deepcopy(cmp.DEFAULT_PLAN)
         plan["methods"]["reinforce"]["evaluation_action_rule"] = "random"

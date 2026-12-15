@@ -42,4 +42,17 @@ python -B -m haunted.reinforce_diagnosis --extra-action-seeds 104 105 106 107 10
 python -B -m haunted.rendering --agent reinforce --policy artifacts/reinforce_diagnosis/success_then_return-seed-101-policy.json --seed 201
 ```
 
-See the [recorded pilot results](../experiments/results/pilot/reinforce_diagnosis.json). The experimental command writes all policies and its report to `artifacts/reinforce_diagnosis/`. The two-stage candidate is an opt-in training variant. The shared comparison plan still identifies the original baseline.
+See the [recorded pilot results](../experiments/results/pilot/reinforce_diagnosis.json). The experimental command writes all policies and its report to `artifacts/reinforce_diagnosis/`. The shared comparison plan identifies the original baseline.
+
+## Compare the candidate on held-out episodes
+
+Use the separate plan to run the two-stage candidate alongside the standard Value Iteration and Q-learning settings. Run each command from the project root in order.
+
+```text
+python -B -m haunted.comparison --plan experiments/plan_reinforce_success.json --runs experiments/runs/reinforce-success train --phase final
+python -B -m haunted.comparison seeds --out experiments/local/final_seeds.json
+python -B -m haunted.comparison --plan experiments/plan_reinforce_success.json --runs experiments/runs/reinforce-success evaluate --phase final --seeds experiments/local/final_seeds.json
+python -B -m haunted.comparison --plan experiments/plan_reinforce_success.json --runs experiments/runs/reinforce-success report --phase final --out experiments/local/reinforce-success-final
+```
+
+The freeze records the training variant, the action rule and each policy digest before evaluation. The REINFORCE convergence plot tracks the original game return even during the success-only warm-up. The held-out episodes use the same original map, rewards and time limit for all three methods.
