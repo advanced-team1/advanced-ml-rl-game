@@ -1,0 +1,334 @@
+{
+  "phase": "pilot",
+  "source_revision": "c7307b934e054c9a9de8aba90d0c4f156fe4a2ff",
+  "provenance": "New pilot run for the proposed timeout change. No original timeout-specific experiment record was present.",
+  "map": {
+    "id": "manor-v1",
+    "sha256": "fb21dbe2c476bf64a0992de1526bda0f82542b049267534698980c7ba34815ac"
+  },
+  "evaluation_rewards": {
+    "step": -1.0,
+    "blocked_move": -10.0,
+    "collectible": 30.0,
+    "hazard": -30.0,
+    "exit": 100.0
+  },
+  "evaluation_max_steps": 80,
+  "action_rule": "sampled softmax",
+  "training_seeds": [
+    101,
+    102,
+    103
+  ],
+  "pilot_seeds": [
+    201,
+    202,
+    203
+  ],
+  "cases": {
+    "training_cap_80": {
+      "episodes": 2000,
+      "learning_rate": 0.001,
+      "training_max_steps": 80
+    },
+    "training_cap_120": {
+      "episodes": 2000,
+      "learning_rate": 0.001,
+      "training_max_steps": 120
+    },
+    "training_cap_160": {
+      "episodes": 2000,
+      "learning_rate": 0.001,
+      "training_max_steps": 160
+    }
+  },
+  "summary": {
+    "training_cap_80": {
+      "escapes": 0,
+      "evaluation_episodes": 9,
+      "mean_return": -90.33333333333333
+    },
+    "training_cap_120": {
+      "escapes": 0,
+      "evaluation_episodes": 9,
+      "mean_return": -81.11111111111111
+    },
+    "training_cap_160": {
+      "escapes": 0,
+      "evaluation_episodes": 9,
+      "mean_return": -77.0
+    }
+  },
+  "runs": [
+    {
+      "case": "training_cap_80",
+      "training_seed": 101,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -129.0,
+          "success": false,
+          "steps": 29,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "training_cap_80",
+      "training_seed": 102,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -120.0,
+          "success": false,
+          "steps": 30,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "training_cap_80",
+      "training_seed": 103,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -120.0,
+          "success": false,
+          "steps": 30,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "training_cap_120",
+      "training_seed": 101,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -83.0,
+          "success": false,
+          "steps": 23,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "training_cap_120",
+      "training_seed": 102,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -83.0,
+          "success": false,
+          "steps": 23,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "training_cap_120",
+      "training_seed": 103,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -120.0,
+          "success": false,
+          "steps": 30,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "training_cap_160",
+      "training_seed": 101,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -83.0,
+          "success": false,
+          "steps": 23,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "training_cap_160",
+      "training_seed": 102,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -83.0,
+          "success": false,
+          "steps": 23,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "training_cap_160",
+      "training_seed": 103,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -83.0,
+          "success": false,
+          "steps": 23,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    }
+  ]
+}
