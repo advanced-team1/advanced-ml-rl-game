@@ -1,6 +1,6 @@
 # Course requirements and acceptance evidence
 
-Source: AIE322 Advanced Machine Learning Project handout, pages 1–4. The handout specifies **five members** and prints **12 December 2025** as the submission deadline. The supplied filename says Fall 2026. The six-person internal plan needs instructor confirmation. Member 6 owns both confirmations.
+Source: AIE322 Advanced Machine Learning Project handout, pages 1–7. The handout specifies **five members** and prints **12 December 2025** as the submission deadline. The supplied filename says Fall 2026. The six-person internal plan needs instructor confirmation. Member 6 owns both confirmations.
 
 The status describes the evidence that exists in this checkout. Confirm the remaining rows before submission.
 
@@ -19,9 +19,11 @@ The status describes the evidence that exists in this checkout. Confirm the rema
 | 3.2 Mean reward, success, convergence, and training time or other justified efficiency measure | 2–5 | Per-run records, table, and plots, including planner sweep/residual data | [Metrics and convergence figures](../experiments/results/final/results.md) |
 | 3.3 Run or episode counts and variability | 5 | Repetition and episode counts plus per-metric standard deviation or range when repeated | [Repeated runs and between-run variation](../experiments/results/final/comparison_table.csv) |
 | 3.4 Compare algorithms with tables, plots, and evidence-based conclusions | 5, 4 | Labeled comparison table and convergence plots, with conclusions by metric | [Held-out comparison](../experiments/results/final/results.md) |
-| 3.5 Challenges, limitations, and effects of design and hyperparameters | 1–5 | Analysis of rewards, state encoding, hyperparameters, and method-specific differences | [Root-cause analysis and limitations](reinforce_diagnosis.md). Final report synthesis is pending. |
-| 4.1–4.7 One professional report with all seven named sections | 4, all | [Report outline](../report/README.md) filled with equations, actual results, labeled figures and tables, references, and the member contribution table | Awaiting the reviewed Phase 5 report |
+| 3.5 Challenges, limitations, and effects of design and hyperparameters | 1–5 | Analysis of rewards, state encoding, hyperparameters, and method-specific differences | [Final report](../report/README.md) and [root-cause analysis](reinforce_diagnosis.md) |
+| 4.1–4.7 One professional report with all seven named sections | 4, all | Complete report with equations, results, figures, references and team evidence | [Word and PDF](../report/README.md) |
 | 5.1–5.2 Team organization and contribution log | 6, all | Confirmed team size and dated entries linking each person's actual work | [Contribution log](../report/contribution_log.md). Instructor and member confirmations are pending. |
 | 5.3 Presentation and individual questions | 6, all | Rehearsal and individual explanations of the overall project and each member's work | [Deck and discussion guide](../presentation/rehearsal.md). Live rehearsal is pending. |
 
-The submission package contains source code with run instructions, a game visualization or demo, one report with experimental results, and the contribution log.
+| 6 Optional robustness bonus | Project integration | Three one-factor test variants with frozen checkpoints, 100 episodes per run per condition, variability, plots and two failure traces | [Bonus supplement and raw data](../report/robustness_bonus.md) |
+
+The [submission procedure](phase6_submission.md) archives the source, run instructions, demo, final report and contribution log.

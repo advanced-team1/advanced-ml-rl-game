@@ -4,9 +4,10 @@ Member 6 leads the release and coordinates the presentation. Member 2 verifies t
 
 | Deliverable | Evidence | Status |
 | --- | --- | --- |
-| Source code and run instructions | [README](../README.md) and [verification record](phase6_verification.md) | Ready for the final report handoff |
+| Source code and run instructions | [README](../README.md) and [verification record](phase6_verification.md) | Included in the release |
 | Game visualization and demo | [Controls, captured replay and screenshots](phase4_demo.md) | Ready |
-| Final written report | [Phase 5 outline](../report/README.md) | Awaiting the reviewed report |
+| Final written report | [Word and submission PDF](../report/README.md) | Included in the release |
+| Optional robustness bonus | [Supplement and experiment data](../report/robustness_bonus.md) | Included with separate analysis and frozen checkpoints |
 | Contribution log | [Evidence by member](../report/contribution_log.md) | Evidence collected. Each member confirms their final entry before submission. |
 | Presentation and individual questions | [PowerPoint](../presentation/haunted_house_escape.pptx) and [rehearsal guide](../presentation/rehearsal.md) | Materials ready. The live team rehearsal is pending. |
 
@@ -19,19 +20,13 @@ Member 6 leads the release and coordinates the presentation. Member 2 verifies t
 
 ## Build the archive
 
-Build from the commit that the team intends to submit. The command includes committed files and records the source revision in the package manifest.
+Build from the integrated release commit. This command includes the committed source, the report and the optional robustness evidence. The manifest records the revision and the report digest.
 
 ```powershell
-py -3.12 scripts/package_submission.py --draft
+py -3.12 scripts/package_submission.py --report ".\report\Haunted House Escape - Final Report.pdf"
 ```
 
-The draft is for verification and rehearsal while Phase 5 is in progress. When the reviewed report arrives, use its actual path.
-
-```powershell
-py -3.12 scripts/package_submission.py --report "C:\path\to\Haunted House Escape - Final Report.pdf"
-```
-
-The final command writes `dist/haunted-house-submission.zip`. The manifest records the report path and SHA-256. Open the archive and check the report, source code, run instructions, demo evidence, and contribution log before upload.
+The final command writes `dist/haunted-house-submission.zip`. The manifest records the report path and SHA-256. Open the archive and confirm the report, source code, run instructions, demo evidence, contribution log and bonus supplement before upload. Confirm the official team roster and course deadline separately.
 
 ## Record submission
 

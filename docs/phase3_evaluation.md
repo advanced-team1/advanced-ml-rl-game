@@ -1,6 +1,6 @@
 # Phase 3 evaluation protocol (Member 5)
 
-This document describes how the three methods are compared and what the Phase 3 harness checks. It holds no final results. The tables and figures come from run records, and `results.md` is generated from them.
+This document describes the Phase 3 harness and the settings for reproducing the [official held-out comparison](../experiments/results/final/results.md).
 
 ## What was added
 
@@ -23,13 +23,15 @@ $env:PYTHONPATH = (Resolve-Path .\src).Path
 & .\.venv\Scripts\python.exe -B -m haunted.comparison report --phase pilot
 ```
 
-When the team agrees on the final settings, train and freeze the policies, release the seed list once, then pass it to the evaluate stage:
+To reproduce the adopted comparison, train and freeze the three methods under the adopted plan. Pass the archived release of seeds 301–330 to evaluation. The output path keeps the published evidence available.
 
-```text
-& .\.venv\Scripts\python.exe -B -m haunted.comparison train --phase final
-& .\.venv\Scripts\python.exe -B -m haunted.comparison seeds
-& .\.venv\Scripts\python.exe -B -m haunted.comparison evaluate --phase final --seeds experiments\final_seeds.json
-& .\.venv\Scripts\python.exe -B -m haunted.comparison report --phase final
+```powershell
+$plan = 'experiments/plan_reinforce_success.json'
+$runs = 'experiments/runs/release-check'
+$seeds = 'experiments/results/final/final_seeds.json'
+& .\.venv\Scripts\python.exe -B -m haunted.comparison --plan $plan --runs $runs train --phase final
+& .\.venv\Scripts\python.exe -B -m haunted.comparison --plan $plan --runs $runs evaluate --phase final --seeds $seeds
+& .\.venv\Scripts\python.exe -B -m haunted.comparison --plan $plan --runs $runs report --phase final --out experiments/local/release-check
 ```
 
 Run all stages of one phase on the same machine with nothing else running, because the protocol compares training times.
@@ -40,13 +42,13 @@ The `train` stage trains every run, saves each policy, and writes `experiments/r
 
 The final seed list is released once by `seeds` (default 301 to 330). The command checks that it has the configured count, no duplicates and no overlap with the training or pilot seeds, then stores a digest. `evaluate` rejects an edited list, and every final record stores the list's digest. The seed list is not read during training.
 
-## Protocol choices to confirm with Members 2 to 4
+## Settings in the adopted plan
 
-| Choice | Default in `plan.json` | Why |
+| Choice | Setting | Why |
 | --- | --- | --- |
 | Independent runs | 3 for Q-learning and REINFORCE, with run seeds 101, 102, 103 | The base config proposes three independent training runs. |
 | Value Iteration repeats | 3 solves of the same model | The method is deterministic, so the repeats give timing only. The record states this. |
-| Training budget | Q-learning 3000 episodes, REINFORCE 2000 | These match the budgets in the Phase 2 artifacts. They are not equal, so change `plan.json` if the team wants equal budgets. |
+| Training budget | Q-learning 3,000 episodes, REINFORCE 4,000 episodes | REINFORCE uses 2,000 success-only episodes followed by 2,000 with the original rewards. Evaluation uses the original rewards for each method. |
 | Action rule at evaluation | Value Iteration: table lookup. Q-learning: greedy. REINFORCE: sampled from the softmax | This follows the example in `experiments/README.md`. `"greedy"` is also supported for REINFORCE. |
 | Variability statistic | Sample standard deviation (n-1) of the per-run metric, plus the range | With 3 runs the SD is a rough estimate. The tables also show the range. |
 | Timer boundary | Value Iteration: sweeps only, model build separate. Q-learning and REINFORCE: the training episode loop | Each record states its boundary. |
@@ -56,9 +58,9 @@ The final seed list is released once by `seeds` (default 301 to 330). The comman
 The rehearsal used the pilot seeds (201 to 203). The generated report records the machine used for its timing measurements.
 
 1. **Value Iteration and Q-learning solve the game.** All three solves of Value Iteration gave one identical policy with return 116. All three Q-learning runs gave return 116 in 14 steps, from three different policies.
-2. **REINFORCE does not solve it with the current settings.** All three runs scored 0% success on the pilot seeds, matching Member 4's own result (mean return -77, 0%). Its training curve is still rising at episode 2000.
+2. **The original REINFORCE baseline did not solve the pilot.** All three runs scored 0% success on the pilot seeds, matching Member 4's own result (mean return -77, 0%). Its training curve is still rising at episode 2000.
 3. **More training or a larger learning rate does not fix it.** `experiments/reinforce_pilot_sweep.py` tries learning rates 0.001 to 1.0 at 2000 and 10,000 episodes. No run succeeded on any pilot episode. At rates 0.01 and 0.1 the policies settle on returns of -7 or -37, which are the two cheapest ways to die to a ghost (with the key, and without it). At 0.5 and above they time out.
-4. **Likely cause.** A uniformly random policy reaches the exit in about 0.9% of episodes, so the +100 reward is rare early on. Meanwhile, dying to a ghost with the key (-7) scores better than wandering until the step cap (best -50). This is the ordering noted in `docs/phase1_validation.md`. A policy that explores little ends at the ghost. The [convergence handoff](phase3_convergence.md) records the decision to report the existing REINFORCE baseline.
+4. **Likely cause.** A uniformly random policy reaches the exit in about 0.9% of episodes, so the +100 reward is rare early on. Meanwhile, dying to a ghost with the key (-7) scores better than wandering until the step cap (best -50). This is the ordering noted in `docs/phase1_validation.md`. A policy that explores little ends at the ghost. The [REINFORCE investigation](reinforce_diagnosis.md) documents the later training fix and the held-out result.
 
 ## Other issues found
 

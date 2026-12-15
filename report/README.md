@@ -15,6 +15,6 @@ The two files contain the same report for the required AIE322 work. The PDF is t
 | Challenges, limitations, conclusion and references | Section 6 and the reference list |
 | Contributions | Section 7, six documented member roles |
 
-The [official results](../experiments/results/final/results.md) use three runs and 90 held-out episodes per method on manor-v1. The [contribution log](contribution_log.md) lists supporting evidence. The separate [robustness bonus](https://github.com/advanced-team1/advanced-ml-rl-game/tree/experiment/robustness-bonus) has its own protocol, results and supplement.
+The [official results](../experiments/results/final/results.md) use three runs and 90 held-out episodes per method on manor-v1. The [contribution log](contribution_log.md) lists supporting evidence. The separate [robustness bonus](robustness_bonus.md) has its own protocol, results and supplement.
 
-The [Phase 6 submission tool](https://github.com/advanced-team1/advanced-ml-rl-game/blob/feat/phase6-submission-handoff/docs/phase6_submission.md) accepts this PDF as the final report input.
+The [Phase 6 submission tool](../docs/phase6_submission.md) accepts this PDF as the final report input.

@@ -21,6 +21,8 @@ Each member adds one row per completed task with specific work, verification, an
 | --- | --- | --- |
 | [PR #12](https://github.com/advanced-team1/advanced-ml-rl-game/pull/12) and [held-out results](../experiments/results/final/results.md) | Integrated the successful REINFORCE plan and evaluated all three methods. Each method recorded 90/90 escapes. | Members 4–6 confirm individual contributions to the follow-up and evaluation. |
 | [PR #13](https://github.com/advanced-team1/advanced-ml-rl-game/pull/13) and [final replay](../docs/phase4_demo.md) | Bound the default replay to the evaluated checkpoint. Verified that seed 301 escapes in 16 moves with +94 return. | Member 6 confirms the demo handoff. |
+| [Phase 5 report](../report/README.md) and [PR #14](https://github.com/advanced-team1/advanced-ml-rl-game/pull/14) | Integrated the seven-section report and direct evidence links for the REINFORCE development work. | Members 1, 4 and 5 review the final contribution attribution. |
+| [Bonus supplement](../report/robustness_bonus.md) and [PR #15](https://github.com/advanced-team1/advanced-ml-rl-game/pull/15) | Integrated the frozen-policy protocol, all 6,000 outcomes and two concrete failure traces. | Members 5 and 6 coordinate the discussion and evidence handoff. |
 | [Release verification](../docs/phase6_verification.md) and [presentation rehearsal guide](../presentation/rehearsal.md) | Prepared the release checks and the speaker and question assignments. | Members 2 and 6 record the final clean-clone check and team rehearsal. |
 
 Members confirm the evidence tied to their names and add completed presentation and report contributions. The report uses the reviewed evidence for its team contribution table.
