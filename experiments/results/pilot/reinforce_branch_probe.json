@@ -1,0 +1,434 @@
+{
+  "phase": "pilot",
+  "source_revision": "c7307b934e054c9a9de8aba90d0c4f156fe4a2ff",
+  "provenance": "Reconstructed pilot probe. The earlier audit records an entropy-only screen, but its original coefficients and raw runs are unavailable.",
+  "map": {
+    "id": "manor-v1",
+    "sha256": "fb21dbe2c476bf64a0992de1526bda0f82542b049267534698980c7ba34815ac"
+  },
+  "evaluation_rewards": {
+    "step": -1.0,
+    "blocked_move": -10.0,
+    "collectible": 30.0,
+    "hazard": -30.0,
+    "exit": 100.0
+  },
+  "evaluation_max_steps": 80,
+  "action_rule": "sampled softmax",
+  "training_seeds": [
+    101,
+    102,
+    103
+  ],
+  "pilot_seeds": [
+    201,
+    202,
+    203
+  ],
+  "cases": {
+    "entropy_0": {
+      "episodes": 2000,
+      "learning_rate": 0.001,
+      "entropy_weight": 0
+    },
+    "entropy_0.01": {
+      "episodes": 2000,
+      "learning_rate": 0.001,
+      "entropy_weight": 0.01
+    },
+    "entropy_0.1": {
+      "episodes": 2000,
+      "learning_rate": 0.001,
+      "entropy_weight": 0.1
+    },
+    "entropy_1": {
+      "episodes": 2000,
+      "learning_rate": 0.001,
+      "entropy_weight": 1
+    }
+  },
+  "summary": {
+    "entropy_0": {
+      "escapes": 0,
+      "evaluation_episodes": 9,
+      "mean_return": -90.33333333333333
+    },
+    "entropy_0.01": {
+      "escapes": 0,
+      "evaluation_episodes": 9,
+      "mean_return": -90.33333333333333
+    },
+    "entropy_0.1": {
+      "escapes": 0,
+      "evaluation_episodes": 9,
+      "mean_return": -90.33333333333333
+    },
+    "entropy_1": {
+      "escapes": 0,
+      "evaluation_episodes": 9,
+      "mean_return": -83.88888888888889
+    }
+  },
+  "runs": [
+    {
+      "case": "entropy_0",
+      "training_seed": 101,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -129.0,
+          "success": false,
+          "steps": 29,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_0",
+      "training_seed": 102,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -120.0,
+          "success": false,
+          "steps": 30,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_0",
+      "training_seed": 103,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -120.0,
+          "success": false,
+          "steps": 30,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_0.01",
+      "training_seed": 101,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -129.0,
+          "success": false,
+          "steps": 29,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_0.01",
+      "training_seed": 102,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -120.0,
+          "success": false,
+          "steps": 30,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_0.01",
+      "training_seed": 103,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -120.0,
+          "success": false,
+          "steps": 30,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_0.1",
+      "training_seed": 101,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -129.0,
+          "success": false,
+          "steps": 29,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_0.1",
+      "training_seed": 102,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -120.0,
+          "success": false,
+          "steps": 30,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_0.1",
+      "training_seed": 103,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -120.0,
+          "success": false,
+          "steps": 30,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_1",
+      "training_seed": 101,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -129.0,
+          "success": false,
+          "steps": 29,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_1",
+      "training_seed": 102,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -64.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -70.0,
+          "success": false,
+          "steps": 20,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "entropy_1",
+      "training_seed": 103,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -106.0,
+          "success": false,
+          "steps": 16,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -70.0,
+          "success": false,
+          "steps": 20,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -84.0,
+          "success": false,
+          "steps": 14,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    }
+  ]
+}
