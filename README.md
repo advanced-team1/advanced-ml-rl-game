@@ -28,6 +28,11 @@ export PYTHONPATH="$PWD/src"
 .venv/bin/python -B -m pytest -q
 ```
 
+### Windows troubleshooting
+
+- If `py` is not recognized, install Python 3.12 from python.org with **Add python.exe to PATH** selected, close and reopen PowerShell, and use `python -m venv .venv` in place of `py -3.12 -m venv .venv`.
+- If Python cannot import `haunted`, set `$env:PYTHONPATH = (Resolve-Path .\src).Path` again in the same PowerShell window.
+
 ### Run the headless environment
 
 With `PYTHONPATH` set as above, run this Python example from the repository root. It follows the key and exit route on the default map.
@@ -47,6 +52,22 @@ for action in route:
         print(outcome.success, total_reward)  # True 116.0
         break
 ```
+
+### Solve with Value Iteration
+
+The planner (`src/haunted/planner.py`) turns the game rules into an explicit transition model, and Value Iteration (`src/haunted/agents/value_iteration.py`) solves it exactly with no training episodes. With `PYTHONPATH` set as above, run:
+
+```powershell
+& .\.venv\Scripts\python.exe -B -m haunted.agents.value_iteration --config .\configs\base.json --gamma 0.99 --theta 1e-8 --out artifacts\value_iteration
+```
+
+On macOS or Linux:
+
+```sh
+.venv/bin/python -B -m haunted.agents.value_iteration --config configs/base.json --gamma 0.99 --theta 1e-8 --out artifacts/value_iteration
+```
+
+The run prints the number of states, sweeps, the final Bellman residual, and the model and solve times. It writes `policy.json` and `training_log.json` into the `--out` folder. On the default map it uses 50 states and 23 sweeps. Use the same `--gamma` as the other methods when comparing results (see the [experiment protocol](experiments/README.md)).
 
 ### Play or replay in Pygame
 
@@ -78,6 +99,8 @@ On macOS or Linux, use `.venv/bin/python` in place of the PowerShell executable 
 
 - [Game design and rules](docs/game_design.md)
 - [Architecture and interface contracts](docs/architecture.md)
+- [MDP specification and planner transitions](docs/mdp_spec.md)
+- [Value Iteration method, equations and settings](docs/value_iteration.md)
 - [Team ownership and integration handoffs](docs/team_ownership.md)
 - [Handout requirements and acceptance evidence](docs/requirements_checklist.md)
 - [Experiment protocol and run records](experiments/README.md)
