@@ -16,4 +16,4 @@ Regenerate the [training-return plot](../artifacts/convergence_comparison.png) a
 python -B plot_convergence.py --phase pilot
 ```
 
-After Member 5 runs the held-out comparison, the report stage emits the leaders for mean return, success and end-to-end training time from the actual final run records. Run `python -B plot_convergence.py --phase final` to export the corresponding curves under `artifacts/final/`. The pilot results above describe the run record linked here.
+The [held-out comparison](../experiments/results/final/results.md) uses the [success-warm-up REINFORCE plan](../experiments/plan_reinforce_success.json) with the same Value Iteration and Q-learning settings. It records 90 escapes out of 90 episodes per method. Use the final report and its plots for the final comparison, and the pilot numbers above for historical context.

@@ -56,3 +56,5 @@ python -B -m haunted.comparison --plan experiments/plan_reinforce_success.json -
 ```
 
 The freeze records the training variant, the action rule and each policy digest before evaluation. The REINFORCE convergence plot tracks the original game return even during the success-only warm-up. The held-out episodes use the same original map, rewards and time limit for all three methods.
+
+The [held-out comparison](../experiments/results/final/results.md) records 90 escapes out of 90 episodes for this REINFORCE variant, with mean return 110.24. The evaluated checkpoints matched the three pilot checkpoints before the final seed release. See the [freeze manifest](../experiments/results/final/final-freeze.json) and the [seed release](../experiments/results/final/final_seeds.json) for provenance.
