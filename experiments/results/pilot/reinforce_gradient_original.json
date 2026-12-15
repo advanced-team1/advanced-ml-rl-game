@@ -1,0 +1,217 @@
+{
+  "source_commit": "b84852cf36653f65dba8781b36e99358c49875d7",
+  "map": "manor-v1",
+  "pilot_seeds": [
+    201,
+    202,
+    203
+  ],
+  "summary": {
+    "wins": 0,
+    "episodes": 9,
+    "pilot_mean_return": -10.666666666666666,
+    "exact_mean_success": 5.828468642487699e-05,
+    "exact_mean_return": -9.414646974662636,
+    "exact_min_success": 2.003878175546034e-05
+  },
+  "runs": [
+    {
+      "variant": "corrected_return",
+      "training_seed": 101,
+      "hyperparameters": {
+        "learning_rate": 0.0005,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": true,
+      "stages": [
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 0,
+          "training_seconds": 0.7587756998836994,
+          "exact_outcome": {
+            "success_probability": 0.0001821483190930974,
+            "ghost_probability": 0.9996564297295233,
+            "timeout_probability": 0.0001614219513836585,
+            "mean_return": -11.922638590725716
+          }
+        },
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 0,
+          "training_seconds": 0.42408140003681183,
+          "exact_outcome": {
+            "success_probability": 6.739680421415163e-05,
+            "ghost_probability": 0.9998859319289218,
+            "timeout_probability": 4.667126686339088e-05,
+            "mean_return": -9.465261916687108
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": -18.0,
+          "success": false,
+          "steps": 8,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.0001026000827550888
+        },
+        {
+          "seed": 202,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 6.490014493465424e-05
+        },
+        {
+          "seed": 203,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 6.240000948309898e-05
+        }
+      ],
+      "policy_file": "experiments/results/pilot/gradient_checkpoints/corrected_return-seed-101-policy.json"
+    },
+    {
+      "variant": "corrected_return",
+      "training_seed": 102,
+      "hyperparameters": {
+        "learning_rate": 0.0005,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": true,
+      "stages": [
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 4,
+          "training_seconds": 0.7063602001871914,
+          "exact_outcome": {
+            "success_probability": 0.00019426684910965123,
+            "ghost_probability": 0.9996748448666898,
+            "timeout_probability": 0.00013088828419978636,
+            "mean_return": -12.076993277160105
+          }
+        },
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 0,
+          "training_seconds": 0.5541950999759138,
+          "exact_outcome": {
+            "success_probability": 8.741847330501899e-05,
+            "ghost_probability": 0.9998682688827512,
+            "timeout_probability": 4.4312643944053386e-05,
+            "mean_return": -9.486580292864161
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": -18.0,
+          "success": false,
+          "steps": 8,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00010710000060498714
+        },
+        {
+          "seed": 202,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 6.360001862049103e-05
+        },
+        {
+          "seed": 203,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 6.260001100599766e-05
+        }
+      ],
+      "policy_file": "experiments/results/pilot/gradient_checkpoints/corrected_return-seed-102-policy.json"
+    },
+    {
+      "variant": "corrected_return",
+      "training_seed": 103,
+      "hyperparameters": {
+        "learning_rate": 0.0005,
+        "gamma": 0.99,
+        "baseline_decay": 0.9
+      },
+      "discounted_start_objective": true,
+      "stages": [
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 0,
+          "training_seconds": 0.7421971000730991,
+          "exact_outcome": {
+            "success_probability": 4.8304955852166505e-05,
+            "ghost_probability": 0.9998581790557638,
+            "timeout_probability": 9.351598838466482e-05,
+            "mean_return": -11.670156054496944
+          }
+        },
+        {
+          "training_signal": "return",
+          "episodes": 2000,
+          "training_wins": 0,
+          "training_seconds": 0.47341280011460185,
+          "exact_outcome": {
+            "success_probability": 2.003878175546034e-05,
+            "ghost_probability": 0.9999573031531765,
+            "timeout_probability": 2.2658065068535482e-05,
+            "mean_return": -9.292098714436637
+          }
+        }
+      ],
+      "pilot_episodes": [
+        {
+          "seed": 201,
+          "episode_return": -18.0,
+          "success": false,
+          "steps": 8,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.00015329988673329353
+        },
+        {
+          "seed": 202,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 0.0001012999564409256
+        },
+        {
+          "seed": 203,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false,
+          "elapsed_seconds": 9.740004315972328e-05
+        }
+      ],
+      "policy_file": "experiments/results/pilot/gradient_checkpoints/corrected_return-seed-103-policy.json"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "phase": "pilot",
+  "source_revision": "b84852cf36653f65dba8781b36e99358c49875d7",
+  "provenance": "Original audit evidence is archived alongside a reproduction checked against every saved pilot rollout.",
+  "map": {
+    "id": "manor-v1",
+    "sha256": "fb21dbe2c476bf64a0992de1526bda0f82542b049267534698980c7ba34815ac"
+  },
+  "evaluation_rewards": {
+    "step": -1.0,
+    "blocked_move": -10.0,
+    "collectible": 30.0,
+    "hazard": -30.0,
+    "exit": 100.0
+  },
+  "evaluation_max_steps": 80,
+  "action_rule": "sampled softmax",
+  "training_seeds": [
+    101,
+    102,
+    103
+  ],
+  "pilot_seeds": [
+    201,
+    202,
+    203
+  ],
+  "cases": {
+    "corrected_return": {
+      "episodes": 4000,
+      "learning_rate": 0.0005
+    }
+  },
+  "summary": {
+    "corrected_return": {
+      "escapes": 0,
+      "evaluation_episodes": 9,
+      "mean_return": -10.666666666666666
+    }
+  },
+  "runs": [
+    {
+      "case": "corrected_return",
+      "training_seed": 101,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -18.0,
+          "success": false,
+          "steps": 8,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "corrected_return",
+      "training_seed": 102,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -18.0,
+          "success": false,
+          "steps": 8,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "case": "corrected_return",
+      "training_seed": 103,
+      "episodes": [
+        {
+          "seed": 201,
+          "episode_return": -18.0,
+          "success": false,
+          "steps": 8,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 202,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false
+        },
+        {
+          "seed": 203,
+          "episode_return": -7.0,
+          "success": false,
+          "steps": 7,
+          "terminated": true,
+          "truncated": false
+        }
+      ]
+    }
+  ]
+}

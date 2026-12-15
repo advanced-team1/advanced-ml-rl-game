@@ -1,4 +1,3 @@
-
 """Tabular REINFORCE implementation for Haunted House Escape."""
 
 from collections.abc import Sequence
@@ -10,7 +9,7 @@ from random import Random
 import json
 import time
 
-from ..environment import Action, Environment, State
+from ..environment import Action, Environment, State, StepResult
 from ..training import ConvergencePoint, TrainingResult
 
 
@@ -114,8 +113,10 @@ class ReinforceAgent:
     def update_episode(
         self,
         trajectory: list[tuple[State, Action, float]],
+        *,
+        discounted_objective: bool = False,
     ) -> None:
-        """Update policy using Monte Carlo returns and state baselines."""
+        """Update the policy, optionally using the discounted start-state objective."""
 
         if not trajectory:
             raise ValueError("trajectory must not be empty")
@@ -140,9 +141,9 @@ class ReinforceAgent:
         # 4. Accumulate policy gradients.
         gradients: dict[State, dict[Action, float]] = {}
 
-        for (state, selected_action, _), advantage in zip(
-            trajectory, advantages
-        ):
+        for step, ((state, selected_action, _), advantage) in enumerate(zip(trajectory, advantages)):
+            if discounted_objective:
+                advantage *= self.params.gamma ** step
             probabilities = self.probabilities(state)
 
             if state not in gradients:
@@ -158,8 +159,11 @@ class ReinforceAgent:
                     * (indicator - probabilities[action])
                 )
 
-        # 5. Apply the averaged episode policy gradient.
-        scale = self.params.learning_rate / len(trajectory)
+        # The legacy scaling averages within an episode; the start-state objective
+        # sums the score terms and gives every sampled trajectory the same weight.
+        scale = self.params.learning_rate
+        if not discounted_objective:
+            scale /= len(trajectory)
 
         for state, action_gradients in gradients.items():
             for action in self.actions:
@@ -300,6 +304,23 @@ class ReinforceAgent:
         return agent
 
 
+def collect_episode(
+    env: Environment, agent: ReinforceAgent, rng: Random, *, seed: int,
+) -> tuple[list[tuple[State, Action, float]], StepResult, float]:
+    """Sample an episode through the environment's standard reset and step API."""
+    state = env.reset(seed=seed)
+    trajectory = []
+    total_reward = 0.0
+    while True:
+        action = agent.choose_action(state, rng)
+        outcome = env.step(action)
+        trajectory.append((state, action, outcome.reward))
+        total_reward += outcome.reward
+        if outcome.terminated or outcome.truncated:
+            return trajectory, outcome, total_reward
+        state = outcome.state
+
+
 def train(
     env: Environment,
     *,
@@ -323,22 +344,7 @@ def train(
     start_time = time.perf_counter()
 
     for episode in range(1, episodes + 1):
-        state = env.reset(seed=next(env_seeds))
-
-        trajectory = []
-        total_reward = 0.0
-        done = False
-
-        while not done:
-            action = agent.choose_action(state, rng)
-            outcome = env.step(action)
-
-            trajectory.append((state, action, outcome.reward))
-
-            total_reward += outcome.reward
-            state = outcome.state
-
-            done = outcome.terminated or outcome.truncated
+        trajectory, _, total_reward = collect_episode(env, agent, rng, seed=next(env_seeds))
 
         agent.update_episode(trajectory)
 
