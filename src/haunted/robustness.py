@@ -83,10 +83,12 @@ def inputs():
         raise ValueError("Use at least five distinct training action seeds.")
     if len(seeds) < 100 or set(seeds) & (set(training_seeds) | set(config.evaluation.pilot_seeds)):
         raise ValueError("Use at least 100 evaluation seeds distinct from training and pilot seeds.")
-    conditions = [Condition(name, **{**values, **(
-        {"start_positions": tuple(tuple(position) for position in values["start_positions"])}
-        if "start_positions" in values else {}
-    )}) for name, values in protocol["conditions"].items()]
+    conditions = []
+    for name, values in protocol["conditions"].items():
+        settings = dict(values)
+        if "start_positions" in settings:
+            settings["start_positions"] = tuple(tuple(position) for position in settings["start_positions"])
+        conditions.append(Condition(name, **settings))
     if [condition.name for condition in conditions] != ["original", "varied_start", "action_slip", "reduced_key_reward"]:
         raise ValueError("Expected the original condition and the three named variants.")
     if any(sum((bool(c.start_positions), bool(c.slip_probability), c.key_reward is not None)) != int(c.name != "original")
@@ -104,9 +106,15 @@ def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
 
+def plan_digest(path: Path) -> str:
+    # The published Windows freeze uses CRLF. Normalize input text to that form on any platform.
+    data = path.read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8")
+    return sha256(data).hexdigest()
+
+
 def hashes(config: ProjectConfig) -> dict:
-    return {"map": config.grid.digest, "base_config": digest(CONFIG), "training_plan": digest(TRAIN_PLAN),
-            "robustness_plan": digest(VARIANT_PLAN)}
+    return {"map": config.grid.digest, "base_config": plan_digest(CONFIG), "training_plan": plan_digest(TRAIN_PLAN),
+            "robustness_plan": plan_digest(VARIANT_PLAN)}
 
 
 def write_json(path: Path, data) -> None:

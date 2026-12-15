@@ -1,0 +1,238 @@
+{
+  "varied_start": {
+    "episode": {
+      "condition": "varied_start",
+      "method": "q_learning",
+      "run_id": "q_learning-101",
+      "training_seed_label": 101,
+      "seed": 1302,
+      "episode_return": -33.0,
+      "success": false,
+      "steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "start_row": 5,
+      "start_col": 7,
+      "slips": 0
+    },
+    "last_action_slipped": false,
+    "steps": [
+      {
+        "before": [
+          5,
+          7
+        ],
+        "intended": "LEFT",
+        "executed": "LEFT",
+        "after": [
+          5,
+          6
+        ],
+        "collected_mask": 0,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          5,
+          6
+        ],
+        "intended": "LEFT",
+        "executed": "LEFT",
+        "after": [
+          5,
+          5
+        ],
+        "collected_mask": 0,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          5,
+          5
+        ],
+        "intended": "LEFT",
+        "executed": "LEFT",
+        "after": [
+          5,
+          4
+        ],
+        "collected_mask": 0,
+        "reward": -31.0
+      }
+    ]
+  },
+  "action_slip": {
+    "episode": {
+      "condition": "action_slip",
+      "method": "q_learning",
+      "run_id": "q_learning-104",
+      "training_seed_label": 104,
+      "seed": 1312,
+      "episode_return": -11.0,
+      "success": false,
+      "steps": 11,
+      "terminated": true,
+      "truncated": false,
+      "start_row": 1,
+      "start_col": 1,
+      "slips": 1
+    },
+    "last_action_slipped": true,
+    "steps": [
+      {
+        "before": [
+          1,
+          1
+        ],
+        "intended": "DOWN",
+        "executed": "DOWN",
+        "after": [
+          2,
+          1
+        ],
+        "collected_mask": 0,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          2,
+          1
+        ],
+        "intended": "DOWN",
+        "executed": "DOWN",
+        "after": [
+          3,
+          1
+        ],
+        "collected_mask": 0,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          3,
+          1
+        ],
+        "intended": "DOWN",
+        "executed": "DOWN",
+        "after": [
+          4,
+          1
+        ],
+        "collected_mask": 0,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          4,
+          1
+        ],
+        "intended": "DOWN",
+        "executed": "DOWN",
+        "after": [
+          5,
+          1
+        ],
+        "collected_mask": 1,
+        "reward": 29.0
+      },
+      {
+        "before": [
+          5,
+          1
+        ],
+        "intended": "UP",
+        "executed": "UP",
+        "after": [
+          4,
+          1
+        ],
+        "collected_mask": 1,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          4,
+          1
+        ],
+        "intended": "UP",
+        "executed": "UP",
+        "after": [
+          3,
+          1
+        ],
+        "collected_mask": 1,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          3,
+          1
+        ],
+        "intended": "RIGHT",
+        "executed": "RIGHT",
+        "after": [
+          3,
+          2
+        ],
+        "collected_mask": 1,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          3,
+          2
+        ],
+        "intended": "RIGHT",
+        "executed": "RIGHT",
+        "after": [
+          3,
+          3
+        ],
+        "collected_mask": 1,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          3,
+          3
+        ],
+        "intended": "RIGHT",
+        "executed": "RIGHT",
+        "after": [
+          3,
+          4
+        ],
+        "collected_mask": 1,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          3,
+          4
+        ],
+        "intended": "RIGHT",
+        "executed": "RIGHT",
+        "after": [
+          3,
+          5
+        ],
+        "collected_mask": 1,
+        "reward": -1.0
+      },
+      {
+        "before": [
+          3,
+          5
+        ],
+        "intended": "RIGHT",
+        "executed": "DOWN",
+        "after": [
+          4,
+          5
+        ],
+        "collected_mask": 1,
+        "reward": -31.0
+      }
+    ]
+  }
+}
