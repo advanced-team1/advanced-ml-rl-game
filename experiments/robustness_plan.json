@@ -1,0 +1,43 @@
+{
+  "description": "Separate robustness bonus. Train and freeze on manor-v1 before evaluating one-factor changes.",
+  "training_action_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "evaluation_episode_seeds": {
+    "first": 1301,
+    "count": 100
+  },
+  "conditions": {
+    "original": {},
+    "varied_start": {
+      "start_positions": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          7
+        ]
+      ]
+    },
+    "action_slip": {
+      "slip_probability": 0.2
+    },
+    "reduced_key_reward": {
+      "key_reward": 10
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "source": {
+    "commit": "6528995b83c95842abfe3147aa6805c0e6e27f12",
+    "tracked_files_modified": false
+  },
+  "frozen_at_utc": "2026-12-15T20:40:45.777677+00:00",
+  "trained_on": "original manor-v1",
+  "training_environment_seeds": [
+    101,
+    102,
+    103
+  ],
+  "inputs_sha256": {
+    "map": "fb21dbe2c476bf64a0992de1526bda0f82542b049267534698980c7ba34815ac",
+    "base_config": "0f57cbae75208098b56dcd1e8bc1c7cc2601a48086c4555eea279e647c1c2f8f",
+    "training_plan": "57dc52d8cbdb2420c2f767656ac14359fe6865f0faf0fe91b60a2712afbc68b7",
+    "robustness_plan": "845f7f744e2cf8252cb67f450a4cfb1a05e2c464bf1a29230822f1b51790dc76"
+  },
+  "max_steps": 80,
+  "bundle_sha256": "402d7183d66593923a651316e63de74f93f4108050832cf05a064504e23f7ee7",
+  "runs": [
+    {
+      "method": "value_iteration",
+      "run_id": "value_iteration-101",
+      "seed_label": 101,
+      "file": "value_iteration-101.json",
+      "training_action_seed": null,
+      "policy_sha256": "2f1e06d6773acd39ef5a5ea157cf15a13129102685b54016e5cbfa58d2fff407",
+      "training_budget": {
+        "solves_in_series": 5,
+        "sweeps": 23,
+        "states": 50
+      },
+      "evaluation_action_rule": "greedy table lookup; ties to the first action in UP, RIGHT, DOWN, LEFT order"
+    },
+    {
+      "method": "value_iteration",
+      "run_id": "value_iteration-102",
+      "seed_label": 102,
+      "file": "value_iteration-102.json",
+      "training_action_seed": null,
+      "policy_sha256": "2f1e06d6773acd39ef5a5ea157cf15a13129102685b54016e5cbfa58d2fff407",
+      "training_budget": {
+        "solves_in_series": 5,
+        "sweeps": 23,
+        "states": 50
+      },
+      "evaluation_action_rule": "greedy table lookup; ties to the first action in UP, RIGHT, DOWN, LEFT order"
+    },
+    {
+      "method": "value_iteration",
+      "run_id": "value_iteration-103",
+      "seed_label": 103,
+      "file": "value_iteration-103.json",
+      "training_action_seed": null,
+      "policy_sha256": "2f1e06d6773acd39ef5a5ea157cf15a13129102685b54016e5cbfa58d2fff407",
+      "training_budget": {
+        "solves_in_series": 5,
+        "sweeps": 23,
+        "states": 50
+      },
+      "evaluation_action_rule": "greedy table lookup; ties to the first action in UP, RIGHT, DOWN, LEFT order"
+    },
+    {
+      "method": "value_iteration",
+      "run_id": "value_iteration-104",
+      "seed_label": 104,
+      "file": "value_iteration-104.json",
+      "training_action_seed": null,
+      "policy_sha256": "2f1e06d6773acd39ef5a5ea157cf15a13129102685b54016e5cbfa58d2fff407",
+      "training_budget": {
+        "solves_in_series": 5,
+        "sweeps": 23,
+        "states": 50
+      },
+      "evaluation_action_rule": "greedy table lookup; ties to the first action in UP, RIGHT, DOWN, LEFT order"
+    },
+    {
+      "method": "value_iteration",
+      "run_id": "value_iteration-105",
+      "seed_label": 105,
+      "file": "value_iteration-105.json",
+      "training_action_seed": null,
+      "policy_sha256": "2f1e06d6773acd39ef5a5ea157cf15a13129102685b54016e5cbfa58d2fff407",
+      "training_budget": {
+        "solves_in_series": 5,
+        "sweeps": 23,
+        "states": 50
+      },
+      "evaluation_action_rule": "greedy table lookup; ties to the first action in UP, RIGHT, DOWN, LEFT order"
+    },
+    {
+      "method": "q_learning",
+      "run_id": "q_learning-101",
+      "seed_label": 101,
+      "file": "q_learning-101.json",
+      "training_action_seed": 101,
+      "policy_sha256": "e1eca3cdc2dac8dea83e3bc7dc993fabef81b3de922a7e9e975f4eef735fe16d",
+      "training_budget": {
+        "episodes": 3000
+      },
+      "evaluation_action_rule": "greedy over the Q-table; ties broken with the policy RNG"
+    },
+    {
+      "method": "q_learning",
+      "run_id": "q_learning-102",
+      "seed_label": 102,
+      "file": "q_learning-102.json",
+      "training_action_seed": 102,
+      "policy_sha256": "f2f009962fb12f7cb8d35349cdd7ecc9ba68cfc8eb4f5b3a4dd91458f7591811",
+      "training_budget": {
+        "episodes": 3000
+      },
+      "evaluation_action_rule": "greedy over the Q-table; ties broken with the policy RNG"
+    },
+    {
+      "method": "q_learning",
+      "run_id": "q_learning-103",
+      "seed_label": 103,
+      "file": "q_learning-103.json",
+      "training_action_seed": 103,
+      "policy_sha256": "b0059a28f9b64b1d9fa65f0b4a096c6b79aaa4503c7dcc02f260f063995de09a",
+      "training_budget": {
+        "episodes": 3000
+      },
+      "evaluation_action_rule": "greedy over the Q-table; ties broken with the policy RNG"
+    },
+    {
+      "method": "q_learning",
+      "run_id": "q_learning-104",
+      "seed_label": 104,
+      "file": "q_learning-104.json",
+      "training_action_seed": 104,
+      "policy_sha256": "80926c7b6f046e4aaa516e24b101915422793805a4be6054f2f7ff6468cc99e3",
+      "training_budget": {
+        "episodes": 3000
+      },
+      "evaluation_action_rule": "greedy over the Q-table; ties broken with the policy RNG"
+    },
+    {
+      "method": "q_learning",
+      "run_id": "q_learning-105",
+      "seed_label": 105,
+      "file": "q_learning-105.json",
+      "training_action_seed": 105,
+      "policy_sha256": "c1ba6808d98bd3376d9483aab8d4bbc57af688c8ec8eedbb3b10a158619a1221",
+      "training_budget": {
+        "episodes": 3000
+      },
+      "evaluation_action_rule": "greedy over the Q-table; ties broken with the policy RNG"
+    },
+    {
+      "method": "reinforce",
+      "run_id": "reinforce-101",
+      "seed_label": 101,
+      "file": "reinforce-101.json",
+      "training_action_seed": 101,
+      "policy_sha256": "93955deaec0acfe143f5c5b91d390ba195a3c60765ebfbfc43e326e5ad17e95a",
+      "training_budget": {
+        "episodes": 4000,
+        "success_warmup_episodes": 2000
+      },
+      "evaluation_action_rule": "sampled from the softmax action probabilities"
+    },
+    {
+      "method": "reinforce",
+      "run_id": "reinforce-102",
+      "seed_label": 102,
+      "file": "reinforce-102.json",
+      "training_action_seed": 102,
+      "policy_sha256": "dd6f199202cd3caa7bd3874c5532e098244725842cd3ece9a4ba5f0d0c17a294",
+      "training_budget": {
+        "episodes": 4000,
+        "success_warmup_episodes": 2000
+      },
+      "evaluation_action_rule": "sampled from the softmax action probabilities"
+    },
+    {
+      "method": "reinforce",
+      "run_id": "reinforce-103",
+      "seed_label": 103,
+      "file": "reinforce-103.json",
+      "training_action_seed": 103,
+      "policy_sha256": "d3db3ad479950d9e889fb6ee7a47c1fe9c83ce79bdd2fa506baef6fee6022639",
+      "training_budget": {
+        "episodes": 4000,
+        "success_warmup_episodes": 2000
+      },
+      "evaluation_action_rule": "sampled from the softmax action probabilities"
+    },
+    {
+      "method": "reinforce",
+      "run_id": "reinforce-104",
+      "seed_label": 104,
+      "file": "reinforce-104.json",
+      "training_action_seed": 104,
+      "policy_sha256": "1474227f277968b9f5d3674d8bdfa301d22c37089f914a3df8aa010159bf01c0",
+      "training_budget": {
+        "episodes": 4000,
+        "success_warmup_episodes": 2000
+      },
+      "evaluation_action_rule": "sampled from the softmax action probabilities"
+    },
+    {
+      "method": "reinforce",
+      "run_id": "reinforce-105",
+      "seed_label": 105,
+      "file": "reinforce-105.json",
+      "training_action_seed": 105,
+      "policy_sha256": "51786c85fea8d39c911896a69eec491ca0718b61d1b6e44cd0c3676b98d4b62a",
+      "training_budget": {
+        "episodes": 4000,
+        "success_warmup_episodes": 2000
+      },
+      "evaluation_action_rule": "sampled from the softmax action probabilities"
+    }
+  ]
+}
